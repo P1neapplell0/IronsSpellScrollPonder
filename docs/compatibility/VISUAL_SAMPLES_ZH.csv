@@ -1,0 +1,86 @@
+﻿MC,模组,版本,法术名（*参考译名）,完整ID,等级,发行默认,默认观察,开启兼容,开启观察
+1.20.1,Alex 洞穴法术书,1.2.0,召唤暮蝠*,alexs_caves_spellbooks:summon_vesper,4,通过,红黑蝙蝠群,通过,红黑蝙蝠群
+1.20.1,Alshanex 魔宠,1.20.1_v4.1.2,颤栗音符,alshanex_familiars:default_note,5,未证实,未看清首发音符，也未进入末段,通过,连续金色音符，七段末尾出现黑音符
+1.20.1,Alshanex 魔宠,1.20.1_v4.1.2,暗影召唤,alshanex_familiars:summon_shadows,6,通过,成组暗影随从出现,通过,成组暗影随从出现
+1.20.1,灾变法术书,1.2.9-1.20.1,构造:观测者,cataclysm_spellbooks:construct_watchers,5,阻塞,上游联动未通过启动,通过,多只机械守卫出现
+1.20.1,灾变法术书,1.2.9-1.20.1,地狱魔刃,cataclysm_spellbooks:hellish_blade,5,阻塞,上游联动未通过启动,通过,巨剑落下，火柱和周围火焰
+1.20.1,灾变法术书,1.2.9-1.20.1,锁定目标,cataclysm_spellbooks:lock_on,5,阻塞,上游联动未通过启动,通过,红色锁定环绕靶
+1.20.1,灾变法术书,1.2.9-1.20.1,导弹齐射,cataclysm_spellbooks:missile_launch,8,阻塞,上游联动未通过启动,通过,复施后可见多枚导弹、尾烟及撞击
+1.20.1,灾变法术书,1.2.9-1.20.1,截停,cataclysm_spellbooks:shutdown,5,阻塞,上游联动未通过启动,通过,截停后僵尸向村民挥击，村民仍为 20，僵尸 1024→1023.06；需启动补丁
+1.20.1,灾变法术书,1.2.9-1.20.1,托特之庇护,cataclysm_spellbooks:thoths_witness,1,阻塞,上游联动未通过启动,通过,召出巨型远古幻象
+1.20.1,幽暗魔法,1.4.0-1.20.1,召唤监守者,darkermagic:summoned_warden,1,通过,从板下出土直至主体露出,通过,从板下出土直至主体露出
+1.20.1,地术扩展,2.0.0-1.20.1,磐土碾袭,gtbcs_geomancy_plus:chunker,6,通过,大土块升起并抛出,通过,大土块升起并抛出
+1.20.1,地术扩展,2.0.0-1.20.1,唤石造柱,gtbcs_geomancy_plus:geo_conductor,3,未证实,仅首发，未捕获可辨认的主效果,通过,分落点出现共鸣器
+1.20.1,地术扩展,2.0.0-1.20.1,震颤尖峰,gtbcs_geomancy_plus:tremor_spike,5,通过,地刺成片升起，开启后可见复施波次,通过,地刺成片升起，开启后可见复施波次
+1.20.1,Illage and Spell-age,1.5.0-1.20.1,万手涌现*,ias_spellbooks:handemic,5,通过,侧面浮现手掌,通过,侧面浮现手掌
+1.20.1,Illage and Spell-age,1.5.0-1.20.1,复苏之雨*,ias_spellbooks:restorative_rain,3,未证实,可见药水雨；未证实对受伤友军的治疗,通过,可见药水雨；半血施法者生命 10→20，已排除自然回血
+1.20.1,Illage and Spell-age,1.5.0-1.20.1,灵魂之选*,ias_spellbooks:spirits_chosen,5,通过,环绕红色小灵体，随后冲向靶,通过,环绕红色小灵体，随后冲向靶
+1.20.1,Illage and Spell-age,1.5.0-1.20.1,毒性重生*,ias_spellbooks:venomous_reborn,2,通过,黑色粒子后出现巨蛛,通过,黑色粒子后出现巨蛛
+1.20.1,铁魔法,1.20.1-3.16.4,火球术,irons_spellbooks:fireball,5,通过,火球、爆炸与命中；另测重播和切换,通过,火球、爆炸与命中；另测重播和切换
+1.20.1,铁魔法,1.20.1-3.16.4,霜步,irons_spellbooks:frost_step,8,通过,换位，原地冰像、雪花,通过,换位，原地冰像、雪花
+1.20.1,铁魔法,1.20.1-3.16.4,强效治疗,irons_spellbooks:greater_heal,1,通过,施法前10血，施法后20血和红色粒子,通过,施法前10血，施法后20血和红色粒子
+1.20.1,铁魔法,1.20.1-3.16.4,治疗,irons_spellbooks:heal,8,通过,心形粒子环，施法者10→20血,通过,心形粒子环，施法者10→20血
+1.20.1,铁魔法,1.20.1-3.16.4,橡肤,irons_spellbooks:oakskin,8,通过,树皮碎屑环，服务端有树皮增益,通过,树皮碎屑环，服务端有树皮增益
+1.20.1,铁魔法,1.20.1-3.16.4,传送门,irons_spellbooks:portal,3,限制,传送门安全策略禁止模拟,限制,传送门安全策略禁止模拟
+1.20.1,铁魔法,1.20.1-3.16.4,血吸光束,irons_spellbooks:ray_of_siphoning,10,通过,靶与施法者之间持续红色血束，分段伤害,通过,靶与施法者之间持续红色血束，分段伤害
+1.20.1,铁魔法,1.20.1-3.16.4,传送术,irons_spellbooks:teleport,5,通过,施法者移到靶侧，紫粒子两端出现,通过,施法者移到靶侧，紫粒子两端出现
+1.20.1,铁魔法,1.20.1-3.16.4,火墙术,irons_spellbooks:wall_of_fire,5,通过,三次落点，龙焰墙持续灼烧,通过,三次落点，龙焰墙持续灼烧
+1.20.1,传说法术书,0.4.1,湮灭光束,legendary_spellbooks:annihilation_beam,3,通过,绿色光束、圆环；远端延伸出画,通过,绿色光束、圆环；远端延伸出画
+1.20.1,传说法术书,0.4.1,湮灭泉涌,legendary_spellbooks:annihilation_geyser,1,失败,上游拒绝施法或施法失败,通过,绿色地表涡旋成片升起，部分出画
+1.20.1,传说法术书,0.4.1,天穹激光,legendary_spellbooks:energy_beam,3,失败,上游拒绝施法或施法失败,通过,升空、可见白色电束连靶、多段伤害
+1.20.1,传说法术书,0.4.1,噬焰术,legendary_spellbooks:flame_eater,6,未证实,仅首发，未捕获可辨认的主效果,通过,七次施法形成七个火柱，靶上火焰与烟雾
+1.20.1,传说法术书,0.4.1,召唤淬焰骑士,legendary_spellbooks:summon_flameborn_knights,5,通过,战士和守卫成组出现,通过,战士和守卫成组出现
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,巅峰收割,traveloptics:apex_harvest,1,失败,上游拒绝施法或施法失败,通过,青绿色镰光
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,水能连发,traveloptics:aqua_missiles,5,通过,蓝色水弹弹道,通过,蓝色水弹弹道
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,觐见死王,traveloptics:call_forth_the_dead_king,1,失败,上游拒绝施法或施法失败,通过,长蓄力后闪电和亡灵王实体
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,腐朽降临,traveloptics:descent_of_decay,1,失败,上游拒绝施法或施法失败,通过,巨大腐化树和范围冲击，边缘出画
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,深渊回声,traveloptics:echo_of_the_abyss,2,失败,上游拒绝施法或施法失败,通过,出现大型海兽，部分出画
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,灭绝,traveloptics:extinction,1,失败,上游拒绝施法或施法失败,通过,陨石直落靶心，冲击环、火花与熔坑；抬高靶位后实际伤害 64.11
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,方铅碎击,traveloptics:galena_shatter,1,失败,上游拒绝施法或施法失败,通过,红蓝电场
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,螺旋斩,traveloptics:gyro_slash,1,失败,上游拒绝施法或施法失败,通过,近身火弧、余烬、目标受击
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,蒸汽喷流,traveloptics:jet_steam,1,失败,上游拒绝施法或施法失败,通过,气泡水流，施法者上浮并获得状态
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,磁控机兵布署,traveloptics:magnetron_deployment,1,通过,召唤磁力实体,通过,召唤磁力实体
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,逆转,traveloptics:reversal,3,失败,上游拒绝施法或施法失败,通过,幽绿色火焰，反制无敌状态短暂出现
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,残月裂隙,traveloptics:rift_of_the_waning_moon,1,失败,上游拒绝施法或施法失败,通过,白色月裂与波浪，边缘出画
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,星流裁掠,traveloptics:shear_of_the_stars,1,失败,上游拒绝施法或施法失败,通过,紫色斩波，部分出画
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,刺裂苍穹,traveloptics:skypiercer,1,失败,上游拒绝施法或施法失败,通过,蓝色三叉戟与雷击
+1.20.1,T.O / Travel Optics,7.2.0-1.20.1,超新星,traveloptics:supernova,1,失败,上游拒绝施法或施法失败,通过,星体坍缩爆炸形成黑洞；6 次掉血合计 95.58，未验证完整吸附期
+1.20.1,风之法术书,1.0.3,铁斩,wind_spellbooks:iron_slash,5,通过,施法者突进越靶；动作过快，后段出画,通过,施法者突进越靶；动作过快，后段出画
+1.21.1,Alex 洞穴法术书,1.2.1,召唤暮蝠*,alexs_caves_spellbooks:summon_vesper,4,通过,红黑蝙蝠群,通过,红黑蝙蝠群
+1.21.1,Alshanex 魔宠,1.21.1_v5.1,暗影召唤,alshanex_familiars:summon_shadows,6,通过,成组暗影随从出现,通过,成组暗影随从出现
+1.21.1,Alshanex 魔宠,1.21.1_v5.1,移形换位*,alshanex_familiars:switcheroo,5,失败,上游拒绝施法或施法失败,通过,蓝色宠物与施法者对调位置，紫色粒子
+1.21.1,灾变法术书,1.1.15-1.21,构造:观测者*,cataclysm_spellbooks:construct_watchers,5,通过,多只机械守卫出现,通过,多只机械守卫出现
+1.21.1,灾变法术书,1.1.15-1.21,地狱魔刃*,cataclysm_spellbooks:hellish_blade,5,通过,巨剑落下，火柱和周围火焰,通过,巨剑落下，火柱和周围火焰
+1.21.1,灾变法术书,1.1.15-1.21,锁定目标*,cataclysm_spellbooks:lock_on,5,通过,红色锁定环绕靶,通过,红色锁定环绕靶
+1.21.1,灾变法术书,1.1.15-1.21,导弹齐射*,cataclysm_spellbooks:missile_launch,8,未证实,仅首发，未捕获可辨认的主效果,通过,复施后可见多枚导弹、尾烟及撞击
+1.21.1,灾变法术书,1.1.15-1.21,截停*,cataclysm_spellbooks:shutdown,5,上游阻塞,有真实截停状态，但攻击与用物受上游阻塞,上游阻塞,只展示真实截停状态与粒子；该版攻击未被拦截，重试使用物品触发上游空指针
+1.21.1,灾变法术书,1.1.15-1.21,托特之庇护*,cataclysm_spellbooks:thoths_witness,1,通过,召出巨型远古幻象,通过,召出巨型远古幻象
+1.21.1,幽暗魔法,1.3.3-1.21.1,召唤监守者*,darkermagic:summoned_warden,1,通过,从板下出土直至主体露出,通过,从板下出土直至主体露出
+1.21.1,GTBC 法术书,3.0.0-1.21.1,置换*,gametechbcs_spellbooks:displacement,3,通过,紫环扩散并抬起目标,通过,紫环扩散并抬起目标
+1.21.1,GTBC 法术书,3.0.0-1.21.1,心灵飞弹*,gametechbcs_spellbooks:psychic_bolt,3,未证实,仅首发，未捕获可辨认的主效果,通过,黑青粒子弹道穿过目标
+1.21.1,GTBC 法术书,3.0.0-1.21.1,反转*,gametechbcs_spellbooks:reversal,3,失败,上游拒绝施法或施法失败,通过,施法者周围灵魂粒子、短暂反制状态；未测全部反伤量
+1.21.1,地术扩展,1.1.0-1.21.1,磐土碾袭,gtbcs_geomancy_plus:chunker,6,通过,大土块升起并抛出,通过,大土块升起并抛出
+1.21.1,地术扩展,1.1.0-1.21.1,侵蚀土砾,gtbcs_geomancy_plus:eroding_boulder,5,通过,目标前出现扩张冲击环与地表碎屑,通过,目标前出现扩张冲击环与地表碎屑
+1.21.1,地术扩展,1.1.0-1.21.1,崩地岩刺,gtbcs_geomancy_plus:fissure,8,通过,裂隙与岩刺,通过,裂隙与岩刺
+1.21.1,地术扩展,1.1.0-1.21.1,唤石造柱,gtbcs_geomancy_plus:geo_conductor,3,未证实,仅首发，未捕获可辨认的主效果,通过,分落点出现共鸣器
+1.21.1,地术扩展,1.1.0-1.21.1,坚壁锢禁,gtbcs_geomancy_plus:petrivise,3,未证实,可见双墙，合击前结束，伤害 0,通过,两侧共 40 根石柱向中心合拢后碎裂，实伤 29.52
+1.21.1,地术扩展,1.1.0-1.21.1,共振巨柱,gtbcs_geomancy_plus:pillar_of_the_resounding_earth,6,通过,可见岩柱升起,通过,可见岩柱升起
+1.21.1,地术扩展,1.1.0-1.21.1,漫游飞岩,gtbcs_geomancy_plus:seismic_surf,3,未证实,生成岩板和计时状态，未挂载或升空,投影通过,客户端投影真实乘上岩板并升空；服务端假玩家禁止骑乘，未演示巡航与降落
+1.21.1,地术扩展,1.1.0-1.21.1,震颤尖峰,gtbcs_geomancy_plus:tremor_spike,5,通过,地刺成片升起，开启后可见复施波次,通过,地刺成片升起，开启后可见复施波次
+1.21.1,Hazen,1.4.0.14,忍法帖•缭乱破魔,hazennstuff:dazzling_obliteration,5,通过,蓝白闪电和飞刃，部分出画,通过,蓝白闪电和飞刃，部分出画
+1.21.1,Hazen,1.4.0.14,冰箭,hazennstuff:ice_arrow,10,通过,白色寒雾、雪花与冰云；单独箭体未逐帧核实,通过,白色寒雾、雪花与冰云；单独箭体未逐帧核实
+1.21.1,铁魔法,1.21.1-3.16.4,火球术,irons_spellbooks:fireball,5,通过,火球、爆炸与命中；另测重播和切换,通过,火球、爆炸与命中；另测重播和切换
+1.21.1,铁魔法,1.21.1-3.16.4,霜步,irons_spellbooks:frost_step,8,通过,换位，原地冰像、雪花,通过,换位，原地冰像、雪花
+1.21.1,铁魔法,1.21.1-3.16.4,强效治疗,irons_spellbooks:greater_heal,1,通过,施法前10血，施法后20血和红色粒子,通过,施法前10血，施法后20血和红色粒子
+1.21.1,铁魔法,1.21.1-3.16.4,治疗,irons_spellbooks:heal,8,通过,心形粒子环，施法者10→20血,通过,心形粒子环，施法者10→20血
+1.21.1,铁魔法,1.21.1-3.16.4,橡肤,irons_spellbooks:oakskin,8,通过,树皮碎屑环，服务端有树皮增益,通过,树皮碎屑环，服务端有树皮增益
+1.21.1,铁魔法,1.21.1-3.16.4,传送门,irons_spellbooks:portal,3,限制,传送门安全策略禁止模拟,限制,传送门安全策略禁止模拟
+1.21.1,铁魔法,1.21.1-3.16.4,血吸光束,irons_spellbooks:ray_of_siphoning,10,通过,靶与施法者之间持续红色血束，分段伤害,通过,靶与施法者之间持续红色血束，分段伤害
+1.21.1,铁魔法,1.21.1-3.16.4,传送术,irons_spellbooks:teleport,5,通过,施法者移到靶侧，紫粒子两端出现,通过,施法者移到靶侧，紫粒子两端出现
+1.21.1,铁魔法,1.21.1-3.16.4,火墙术,irons_spellbooks:wall_of_fire,5,通过,三次落点，龙焰墙持续灼烧,通过,三次落点，龙焰墙持续灼烧
+1.21.1,传说法术书,0.4.0,湮灭光束,legendary_spellbooks:annihilation_beam,3,通过,绿色光束、圆环；远端延伸出画,通过,绿色光束、圆环；远端延伸出画
+1.21.1,传说法术书,0.4.0,湮灭泉涌,legendary_spellbooks:annihilation_geyser,1,失败,上游拒绝施法或施法失败,通过,绿色地表涡旋成片升起，部分出画
+1.21.1,传说法术书,0.4.0,天穹激光,legendary_spellbooks:energy_beam,3,失败,上游拒绝施法或施法失败,通过,升空、可见白色电束连靶、多段伤害
+1.21.1,传说法术书,0.4.0,噬焰术,legendary_spellbooks:flame_eater,6,未证实,仅首发，未捕获可辨认的主效果,通过,七次施法形成七个火柱，靶上火焰与烟雾
+1.21.1,传说法术书,0.4.0,召唤淬焰骑士,legendary_spellbooks:summon_flameborn_knights,5,通过,战士和守卫成组出现,通过,战士和守卫成组出现
+1.21.1,风之法术书,1.0.5,铁斩,wind_spellbooks:iron_slash,5,通过,施法者突进越靶；动作过快，后段出画,通过,施法者突进越靶；动作过快，后段出画

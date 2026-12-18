@@ -22,9 +22,9 @@
         "monsters": {
           "slug": "legendary-monsters",
           "project": 944035,
-          "file": 8902349,
-          "filename": "legendarymonsters-2.2.3 MC 1.20.1.jar",
-          "sha256": "a90a3009e502ba4f235e5bd9a7493c2307e4060f0ee21fd02e62f9893912321c",
+          "file": 9301655,
+          "filename": "legendarymonsters-2.2.4 MC 1.20.1.jar",
+          "sha256": "e5910b0b0a7aa5442ec83a827d08e0609f20041a04e22a656835bb419bf042d9",
           "modId": "legendary_monsters"
         },
         "cataclysm": {
@@ -54,25 +54,25 @@
         "azurelib": {
           "slug": "azurelib",
           "project": 817423,
-          "file": 9213706,
-          "filename": "azurelib-neo-1.20.1-3.1.24.jar",
-          "sha256": "982bcf03d208c446baca002f8948fccbf853f71e2121f32b365f1565c4541add",
+          "file": 10130659,
+          "filename": "azurelib-neo-1.20.1-3.2.13.jar",
+          "sha256": "d888979190a5311c02bab3ca8b196772ed6d2f53fa3220f4d9c142261b8a78e3",
           "modId": "azurelib"
         },
         "familiars": {
           "slug": "alshanexs-familiars",
           "project": 1171602,
-          "file": 9052384,
-          "filename": "alshanex_familiars-1.20.1_v4.1.0.jar",
-          "sha256": "3393bf9d90e7a4368e078afd72660d3e19209375f18584a9a60b841aaa4475ae",
+          "file": 9762602,
+          "filename": "alshanex_familiars-1.20.1_v4.1.2.jar",
+          "sha256": "f064b070934492f83896471fc51128dedf5f8e1ea2034c12b1bfff5b4a099c24",
           "modId": "alshanex_familiars"
         },
         "familiarslib": {
           "slug": "familiarslib",
           "project": 1316458,
-          "file": 9052376,
-          "filename": "familiarslib-1.20.1-1.9.jar",
-          "sha256": "a9fab7cff07ff2300e3f20a7a07f5941ce61a1e28e63ebf400d51851ff2cea4f",
+          "file": 9762521,
+          "filename": "familiarslib-1.20.1-1.11.jar",
+          "sha256": "c49a41f9eebe6272fa630a37d8a9b294a5011371544cf68eb65bee9c879275a7",
           "modId": "familiarslib"
         },
         "geomancy": {
@@ -86,17 +86,17 @@
         "spelllib": {
           "slug": "gtbcs-spelllib",
           "project": 1194714,
-          "file": 7584987,
-          "filename": "gtbcs_spell_lib-1.5.0-1.20.1.jar",
-          "sha256": "33cf72f9863f1b601e9562a40f1bd3a15f799178dcd7918778e4df3ede3b921e",
+          "file": 9729885,
+          "filename": "gtbcs_spell_lib-3.0.0-1.20.1.jar",
+          "sha256": "d30dcef98ede47f65760abec1aa48184da752180d6d1bd3616fd495140cb9dbf",
           "modId": "gtbcs_spell_lib"
         },
         "traveloptics": {
           "slug": "to-tweaks-irons-spells",
           "project": 1046916,
-          "file": 7424522,
-          "filename": "traveloptics-6.3.0-1.20.1.jar",
-          "sha256": "878a0fb5a2057de530698fd63091b9fa1c23af0139054af108e9d566840a0fa9",
+          "file": 9588270,
+          "filename": "traveloptics-7.2.0-1.20.1.jar",
+          "sha256": "10d88807fbe2228c7d96c2b5f65fe19de627404911e9ea0feb4d1dc878179768",
           "modId": "traveloptics"
         },
         "attributes": {
@@ -142,17 +142,17 @@
         "bielgg": {
           "slug": "bielggs-spells-addon",
           "project": 1591540,
-          "file": 8859728,
-          "filename": "bielgg_spells-1.5-patchwork.jar",
-          "sha256": "6fa4dc388423911de350f37c25348f7ad5de7014502669dfdb59ee4aa15db740",
+          "file": 9876537,
+          "filename": "bielgg_spells-1.7-2-Hotfix2.jar",
+          "sha256": "0e943f3e4d5cc9b0519d436ea02f79c0a8494338b09d24de9f6566e9dd09a515",
           "modId": "bielgg_spells"
         },
         "deeper": {
           "slug": "deeper-and-darker-spellbooks",
           "project": 1432746,
-          "file": 7709065,
-          "filename": "darkermagic-1.3.1-1.20.1-ver.b.jar",
-          "sha256": "d3dfbafa13d8e7caf98882f76702c87a8a05f4c61b399021ffd1423cd391928a",
+          "file": 9326774,
+          "filename": "darkermagic-1.4.0-1.20.1.jar",
+          "sha256": "86d7625ba859b7aaad3f72e4e2d7457dbf90850000996c70724535bfbd8d0665",
           "modId": "darkermagic"
         },
         "deeper_base": {
@@ -166,9 +166,9 @@
         "illage": {
           "slug": "illage-and-spell-age",
           "project": 1152648,
-          "file": 7003776,
-          "filename": "ias_spellbooks-1.1.0-1.20.1.jar",
-          "sha256": "6fc4b4b498bff7ebfde388ae8c02a7795d9a7bd9e8a4f93decb74d4ef5ff7e3f",
+          "file": 9431540,
+          "filename": "ias_spellbooks-1.5.0-1.20.1.jar",
+          "sha256": "bbc8b2783be1af6eada6c7202b34711d0bb1b11f9f8ec02ee58ea8471c6aa53c",
           "modId": "ias_spellbooks"
         },
         "illage_base": {
@@ -182,26 +182,26 @@
         "mowzies": {
           "slug": "mowzies-mobs",
           "project": 250498,
-          "file": 6586086,
-          "filename": "mowziesmobs-1.7.3.jar",
-          "sha256": "4d54374808bb4c91dc2660d67a2558dd4a79eb56ae4eeeec4e4d7446973cb0ba",
+          "file": 7815705,
+          "filename": "mowziesmobs-1.8.2.jar",
+          "sha256": "e8ce1768cda6f1e1fadd2321c92921b473bd0cee45ba4b8387fb30f8326cb31c",
           "modId": "mowziesmobs"
         },
-        "cataclysm_traveloptics": {
-          "slug": "lendercataclysm",
-          "project": 551586,
-          "file": 6906993,
-          "filename": "L_Enders_Cataclysm-3.16.jar",
-          "sha256": "ac1028f4bfaa2629d80ce3c1f26e28ceec2e6f2aaaac3bb03dd8957856d2e7ca",
-          "modId": "cataclysm"
+        "patchouli": {
+          "slug": "patchouli",
+          "project": 306770,
+          "file": 7731017,
+          "filename": "Patchouli-1.20.1-85-FORGE.jar",
+          "sha256": "05f7b5d52f6b8f0fd7f8b4822fa07a192d1394d83a264309c9d221d6d4fd21c5",
+          "modId": "patchouli"
         },
-        "lionfish_traveloptics": {
-          "slug": "lionfish-api",
-          "project": 1001614,
-          "file": 7923140,
-          "filename": "lionfishapi-2.7.jar",
-          "sha256": "aa3191415ca5263a86b7baedead2aeaffaa94f093dcd42381e4b258e450130e3",
-          "modId": "lionfishapi"
+        "spelllib_traveloptics": {
+          "slug": "gtbcs-spelllib",
+          "project": 1194714,
+          "file": 10374189,
+          "filename": "gtbcs_spell_lib-3.2.0-1.20.1.jar",
+          "sha256": "f021c4ccb67da5e618a7d9d8fd3907963ac0cc365a5c5d69f7e216ad34079829",
+          "modId": "gtbcs_spell_lib"
         }
       },
       "profiles": {
@@ -237,8 +237,9 @@
         ],
         "traveloptics": [
           "traveloptics",
-          "cataclysm_traveloptics",
-          "lionfish_traveloptics",
+          "cataclysm_base",
+          "lionfish",
+          "spelllib_traveloptics",
           "alexscaves_base",
           "citadel",
           "attributes",
@@ -249,7 +250,8 @@
           "cataclysm_base",
           "lionfish",
           "azurelib",
-          "bielgg"
+          "bielgg",
+          "patchouli"
         ],
         "deeper": [
           "deeper",
@@ -279,25 +281,25 @@
         "legendary": {
           "slug": "legendary-spellbooks",
           "project": 1478875,
-          "file": 8255715,
-          "filename": "legendary_spellbooks-1.21.1+neo-0.3.2.jar",
-          "sha256": "c1e5421a621e87f82158ad1fc179277b7053e924fa71c1a8c36ee1e0249872a0",
+          "file": 10053502,
+          "filename": "legendary_spellbooks-neo-1.21.1-0.4.0.jar",
+          "sha256": "85c2c4bbbffe157544875c6660d96ce3f38fcbd31866fc7f0169a3d8522e021c",
           "modId": "legendary_spellbooks"
         },
         "monsters": {
           "slug": "legendary-monsters",
           "project": 944035,
-          "file": 8902342,
-          "filename": "legendary_monsters-2.2.3 MC 1.21.1.jar",
-          "sha256": "54ab1d14156d69505a26f389ec6dee8f1202724ef9fda556d40fcbc5abaad231",
+          "file": 9301784,
+          "filename": "legendary_monsters-2.2.4 MC 1.21.1.jar",
+          "sha256": "5a659453d7f439f36a1cdf0cb74eb29cfa98d2b6c693424157e2b67ecb16e136",
           "modId": "legendary_monsters"
         },
         "cataclysm": {
           "slug": "cataclysm-spellbooks",
           "project": 1099461,
-          "file": 8847070,
-          "filename": "cataclysm_spellbooks-1.1.14-1.21.jar",
-          "sha256": "a5a0dcad537954f488c862b3409831e0d12b4dfdc50bbfade298cb3d05dff2cf",
+          "file": 9332055,
+          "filename": "cataclysm_spellbooks-1.1.15-1.21.jar",
+          "sha256": "46e66d47204a5e4d68e146b23920255d6958a22b10371f7365716b427c75d290",
           "modId": "cataclysm_spellbooks"
         },
         "cataclysm_base": {
@@ -319,25 +321,25 @@
         "azurelib": {
           "slug": "azurelib",
           "project": 817423,
-          "file": 9202756,
-          "filename": "azurelib-neo-1.21.1-3.1.22.jar",
-          "sha256": "938e3ce0f38815ac9958d6265aa4c0110a2c6675e6cf561c044abba6537b0beb",
+          "file": 10130663,
+          "filename": "azurelib-neo-1.21.1-3.2.11.jar",
+          "sha256": "6831ada99154a0496972b3669eee1174e23ad22a5217873bac151d96315b0f2e",
           "modId": "azurelib"
         },
         "familiars": {
           "slug": "alshanexs-familiars",
           "project": 1171602,
-          "file": 9276628,
-          "filename": "alshanex_familiars-1.21.1_v5.0.jar",
-          "sha256": "4760c6aab4b97f01ff4f414042dc633d8fbab4df5f38fa7204cb85ead21cc299",
+          "file": 9681347,
+          "filename": "alshanex_familiars-1.21.1_v5.1.jar",
+          "sha256": "5044b0c905e73d3c986e395fa0e8c68eff509b4aba6e735c9639bb42d55d86d2",
           "modId": "alshanex_familiars"
         },
         "familiarslib": {
           "slug": "familiarslib",
           "project": 1316458,
-          "file": 9276592,
-          "filename": "familiarslib-1.21.1-2.0.jar",
-          "sha256": "0b7593ed3e97bcc7685b78f849082ef687592c4061fa052a2f818fa95a30c340",
+          "file": 9681334,
+          "filename": "familiarslib-1.21.1-2.1.jar",
+          "sha256": "473ea6eafbdaa70b56c323667d055d6960cea3336deadf15df8d47e71d6ae10d",
           "modId": "familiarslib"
         },
         "geomancy": {
@@ -351,9 +353,9 @@
         "spelllib": {
           "slug": "gtbcs-spelllib",
           "project": 1194714,
-          "file": 7584985,
-          "filename": "gtbcs_spell_lib-1.5.0-1.21.1.jar",
-          "sha256": "30dda968b0fbdd0bafebb76afa5630b9b03d49cef10292d6e66f388c8471b1c8",
+          "file": 8824651,
+          "filename": "gtbcs_spell_lib-2.2.0-1.21.1.jar",
+          "sha256": "a2a020b85abe9e5ad2ce9e760db57e9c79aa57cf6dae56bbfd4eb0ed5d5928f9",
           "modId": "gtbcs_spell_lib"
         },
         "hazen": {
@@ -367,9 +369,9 @@
         "hazenlib": {
           "slug": "hazentouvelib",
           "project": 1528722,
-          "file": 8977077,
-          "filename": "hazentouvelib-1.0.11.jar",
-          "sha256": "21e25bbcf78133fb9451339f3164eeeb55f2b98df78cdd42ce6a365da06a1325",
+          "file": 9617408,
+          "filename": "hazentouvelib-1.0.14.jar",
+          "sha256": "e58ab6fb2b60102fe9f6b4d6e98ec6ff9dfd7f9b69cb318805d074a2d34dd6f5",
           "modId": "hazentouvelib"
         },
         "caelus": {
@@ -391,9 +393,9 @@
         "aces": {
           "slug": "aces-spell-utils",
           "project": 1299492,
-          "file": 9136190,
-          "filename": "aces_spell_utils-1.2.7.4-1.21.1.jar",
-          "sha256": "6f727a6ff8f78e88f521734c1f6c0affeb3b3df549a310a3130079e743eedd83",
+          "file": 9300944,
+          "filename": "aces_spell_utils-1.2.7.5-1.21.1.jar",
+          "sha256": "8fac6ed778cbb6a7f2ba8ef80e5ca7c8585dabffcdd73b9402457b75f317ff14",
           "modId": "aces_spell_utils"
         },
         "alexscaves": {
@@ -439,9 +441,9 @@
         "mowzies": {
           "slug": "mowzies-mobs",
           "project": 250498,
-          "file": 6700443,
-          "filename": "mowziesmobs-1.21.1-1.7.5.jar",
-          "sha256": "2b149d01e883f119104e6a65e0c387040990f351ba9361a0f14ba6643483b14e",
+          "file": 7760267,
+          "filename": "mowziesmobs-1.21.1-1.8.2.jar",
+          "sha256": "b8e7e39fb6430326de7fbb193db56588ee8bd04d0054527924fe588f37131e4f",
           "modId": "mowziesmobs"
         },
         "prometheus": {

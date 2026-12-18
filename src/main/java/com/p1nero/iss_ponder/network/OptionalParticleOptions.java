@@ -1,6 +1,7 @@
 package com.p1nero.iss_ponder.network;
 
 import com.p1nero.iss_ponder.ISSPonderMod;
+import com.p1nero.iss_ponder.api.AdapterFailures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.phys.Vec3;
@@ -30,17 +31,17 @@ public final class OptionalParticleOptions {
         }
     }
 
+    @Nullable
     public static ParticleOptions project(ParticleOptions particle, Vec3 origin) {
         if (FAILED.contains(particle.getClass())) {
-            return particle;
+            return null;
         }
         try {
             if (particle.getClass().getName().equals(SOULFIRE)) {
                 Vec3 destination = destination(particle);
-                if (destination != null) {
-                    return (ParticleOptions) particle.getClass().getConstructor(Vec3.class)
-                            .newInstance(destination.subtract(origin));
-                }
+                if (destination == null) return null;
+                return (ParticleOptions) particle.getClass().getConstructor(Vec3.class)
+                        .newInstance(destination.subtract(origin));
             } else if (particle.getClass().getName().equals(BUBBLE)) {
                 BlockPos position = (BlockPos) particle.getClass().getMethod("cauldronPos").invoke(particle);
                 return (ParticleOptions) particle.getClass().getConstructor(BlockPos.class)
@@ -48,14 +49,16 @@ public final class OptionalParticleOptions {
             }
         } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
             failed(particle, exception);
+            return null;
         }
         return particle;
     }
 
     private static void failed(ParticleOptions particle, Throwable exception) {
+        Throwable cause = AdapterFailures.cause(exception);
         if (FAILED.add(particle.getClass())) {
-            ISSPonderMod.LOGGER.warn("Skipping unsupported embedded particle endpoints for {}",
-                    particle.getClass().getName(), exception);
+            ISSPonderMod.LOGGER.warn("Skipping irons_spellbooks {} embedded particle endpoint {}: {}",
+                    AdapterFailures.version("irons_spellbooks"), particle.getClass().getName(), cause.toString());
         }
     }
 }

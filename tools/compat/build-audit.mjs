@@ -82,6 +82,20 @@ for (const release of selected) {
             status = 'adapter: registry-resolved mage pet target with reflected owner UUID prerequisite';
         if (mc === '1.20.1' && ['ias_spellbooks:handemic', 'ias_spellbooks:spirits_chosen', 'ias_spellbooks:venomous_reborn'].includes(id))
             status = 'restricted when removed Iron OwnerGetter API is absent; upstream gameplay incompatible, not an effect-test pass';
+        if (mc === '1.20.1' && id === 'cataclysm_spellbooks:shutdown')
+            status = 'adapter: let the affected mob attack a nearby villager and observe redirected damage';
+        if (mc === '1.21.1' && id === 'cataclysm_spellbooks:shutdown')
+            status = 'generic status only: upstream checks the victim for incoming damage and throws on item use with Iron 3.16.4';
+        if (mc === '1.20.1' && id === 'ias_spellbooks:restorative_rain')
+            status = 'adapter: Illage 1.5.0 only; injured caster without natural regeneration, wait for healing potions';
+        if (mc === '1.21.1' && id === 'gtbcs_geomancy_plus:petrivise')
+            status = 'adapter: wait for the pillar walls to close and break';
+        if (mc === '1.21.1' && id === 'gtbcs_geomancy_plus:seismic_surf')
+            status = 'adapter: interact with the summoned boulder; mount the projected rider and show ascent';
+        if (mc === '1.20.1' && id === 'traveloptics:extinction')
+            status = 'adapter: equip the gauntlet and elevate the target for impact above the floor';
+        if (mc === '1.20.1' && id === 'traveloptics:supernova')
+            status = 'adapter: equip the wand and follow the dying star through black hole creation';
         inventory.push({artifact: release.slug, minecraft: mc, id: id || null, implementation,
             source: path.relative(base, file), flags, status});
     }

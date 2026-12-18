@@ -23,7 +23,7 @@ import java.util.UUID;
 
 public final class ModNetwork {
     // Registration order is the wire discriminator table. Bump this protocol whenever order or encoding changes.
-    private static final String PROTOCOL = "8";
+    private static final String PROTOCOL = "9";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(ISSPonderMod.MOD_ID, "main"),
             () -> PROTOCOL,
@@ -40,6 +40,8 @@ public final class ModNetwork {
                 .consumerMainThread(StartPreview::handle).add();
         CHANNEL.messageBuilder(EndPreview.class, packetId++).encoder(EndPreview::encode).decoder(EndPreview::decode)
                 .consumerMainThread(EndPreview::handle).add();
+        CHANNEL.messageBuilder(PausePreview.class, packetId++).encoder(PausePreview::encode).decoder(PausePreview::decode)
+                .consumerMainThread(PausePreview::handle).add();
         CHANNEL.messageBuilder(ReplayPreview.class, packetId++).encoder(ReplayPreview::encode).decoder(ReplayPreview::decode)
                 .consumerMainThread(ReplayPreview::handle).add();
         CHANNEL.messageBuilder(SwitchPreview.class, packetId++).encoder(SwitchPreview::encode).decoder(SwitchPreview::decode)
@@ -80,20 +82,25 @@ public final class ModNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), message);
     }
 
-    public record StartPreview(ResourceLocation spellId, int spellLevel) {
+    public record StartPreview(ResourceLocation spellId, int spellLevel, int requestId) {
+        public StartPreview(ResourceLocation spellId, int spellLevel) {
+            this(spellId, spellLevel, 0);
+        }
+
         private static void encode(StartPreview message, FriendlyByteBuf buffer) {
             buffer.writeResourceLocation(message.spellId);
             buffer.writeVarInt(message.spellLevel);
+            buffer.writeVarInt(message.requestId);
         }
 
         private static StartPreview decode(FriendlyByteBuf buffer) {
-            return new StartPreview(buffer.readResourceLocation(), buffer.readVarInt());
+            return new StartPreview(buffer.readResourceLocation(), buffer.readVarInt(), buffer.readVarInt());
         }
 
         private static void handle(StartPreview message, Supplier<NetworkEvent.Context> contextSupplier) {
             ServerPlayer player = contextSupplier.get().getSender();
             if (player != null) {
-                PreviewSessionManager.start(player, message.spellId, message.spellLevel);
+                PreviewSessionManager.start(player, message.spellId, message.spellLevel, message.requestId);
             }
         }
     }
@@ -114,6 +121,23 @@ public final class ModNetwork {
         }
     }
 
+    public record PausePreview(boolean paused) {
+        private static void encode(PausePreview message, FriendlyByteBuf buffer) {
+            buffer.writeBoolean(message.paused);
+        }
+
+        private static PausePreview decode(FriendlyByteBuf buffer) {
+            return new PausePreview(buffer.readBoolean());
+        }
+
+        private static void handle(PausePreview message, Supplier<NetworkEvent.Context> contextSupplier) {
+            ServerPlayer player = contextSupplier.get().getSender();
+            if (player != null) {
+                PreviewSessionManager.pause(player, message.paused);
+            }
+        }
+    }
+
     public record ReplayPreview() {
         private static void encode(ReplayPreview message, FriendlyByteBuf buffer) {
         }
@@ -130,26 +154,36 @@ public final class ModNetwork {
         }
     }
 
-    public record SwitchPreview(ResourceLocation spellId, int spellLevel) {
+    public record SwitchPreview(ResourceLocation spellId, int spellLevel, int requestId) {
+        public SwitchPreview(ResourceLocation spellId, int spellLevel) {
+            this(spellId, spellLevel, 0);
+        }
+
         private static void encode(SwitchPreview message, FriendlyByteBuf buffer) {
             buffer.writeResourceLocation(message.spellId);
             buffer.writeVarInt(message.spellLevel);
+            buffer.writeVarInt(message.requestId);
         }
 
         private static SwitchPreview decode(FriendlyByteBuf buffer) {
-            return new SwitchPreview(buffer.readResourceLocation(), buffer.readVarInt());
+            return new SwitchPreview(buffer.readResourceLocation(), buffer.readVarInt(), buffer.readVarInt());
         }
 
         private static void handle(SwitchPreview message, Supplier<NetworkEvent.Context> contextSupplier) {
             ServerPlayer player = contextSupplier.get().getSender();
             if (player != null) {
-                PreviewSessionManager.switchSpell(player, message.spellId, message.spellLevel);
+                PreviewSessionManager.switchSpell(player, message.spellId, message.spellLevel, message.requestId);
             }
         }
     }
 
     public record PreviewReady(ResourceLocation spellId, int spellLevel, boolean simulationAllowed,
-                               double projectionX, double projectionY, double projectionZ) {
+                               double projectionX, double projectionY, double projectionZ, int requestId) {
+        public PreviewReady(ResourceLocation spellId, int spellLevel, boolean simulationAllowed,
+                            double projectionX, double projectionY, double projectionZ) {
+            this(spellId, spellLevel, simulationAllowed, projectionX, projectionY, projectionZ, 0);
+        }
+
         public PreviewReady(ResourceLocation spellId, int spellLevel, boolean simulationAllowed) {
             this(spellId, spellLevel, simulationAllowed, 0, 0, 0);
         }
@@ -161,18 +195,19 @@ public final class ModNetwork {
             buffer.writeDouble(message.projectionX);
             buffer.writeDouble(message.projectionY);
             buffer.writeDouble(message.projectionZ);
+            buffer.writeVarInt(message.requestId);
         }
 
         private static PreviewReady decode(FriendlyByteBuf buffer) {
             return new PreviewReady(buffer.readResourceLocation(), buffer.readVarInt(), buffer.readBoolean(),
-                    buffer.readDouble(), buffer.readDouble(), buffer.readDouble());
+                    buffer.readDouble(), buffer.readDouble(), buffer.readDouble(), buffer.readVarInt());
         }
 
         private static void handle(PreviewReady message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.ClientPreviewController.open(
+                    com.p1nero.iss_ponder.client.ClientPreviewController.acceptReady(
                             message.spellId, message.spellLevel, message.simulationAllowed,
-                            message.projectionX, message.projectionY, message.projectionZ));
+                            message.projectionX, message.projectionY, message.projectionZ, message.requestId));
         }
     }
 
@@ -191,12 +226,13 @@ public final class ModNetwork {
         }
 
         private static void handle(PreviewStatus message, Supplier<NetworkEvent.Context> contextSupplier) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-                com.p1nero.iss_ponder.client.ClientPreviewController.setStatus(message.status);
-                if (message.previewComplete) {
-                    com.p1nero.iss_ponder.client.ClientPreviewController.previewComplete();
-                }
-            });
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() -> {
+                        com.p1nero.iss_ponder.client.ClientPreviewController.setStatus(message.status);
+                        if (message.previewComplete) {
+                            com.p1nero.iss_ponder.client.ClientPreviewController.previewComplete();
+                        }
+                    }));
         }
     }
 
@@ -212,16 +248,8 @@ public final class ModNetwork {
         }
 
         private static void handle(ProjectionStart message, Supplier<NetworkEvent.Context> contextSupplier) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-                try {
-                    com.p1nero.iss_ponder.client.ClientPreviewController.replayStarted();
-                    com.p1nero.iss_ponder.client.PreviewProjection.resetForReplay(message.x, message.y, message.z);
-                } catch (RuntimeException exception) {
-                    ISSPonderMod.LOGGER.error("Could not recreate the virtual spell preview", exception);
-                    com.p1nero.iss_ponder.client.PreviewProjection.clear();
-                    net.minecraft.client.Minecraft.getInstance().setScreen(null);
-                }
-            });
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                    com.p1nero.iss_ponder.client.ClientPreviewController.replayStarted(message.x, message.y, message.z));
         }
     }
 
@@ -275,16 +303,17 @@ public final class ModNetwork {
         }
 
         private static void handle(ProjectionEntity message, Supplier<NetworkEvent.Context> contextSupplier) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> {
-                if (message.removed) {
-                    com.p1nero.iss_ponder.client.ClientPreviewController.removeProjectionEntity(message.id);
-                } else {
-                    com.p1nero.iss_ponder.client.ClientPreviewController.spawnProjectionEntity(
-                            message.id, message.uuid, message.typeId, message.name,
-                            message.x, message.y, message.z, message.yaw, message.pitch, message.health,
-                            message.hurtTime, message.swinging, message.data, message.spawnData, message.syncedData);
-                }
-            });
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() -> {
+                        if (message.removed) {
+                            com.p1nero.iss_ponder.client.ClientPreviewController.removeProjectionEntity(message.id);
+                        } else {
+                            com.p1nero.iss_ponder.client.ClientPreviewController.spawnProjectionEntity(
+                                    message.id, message.uuid, message.typeId, message.name,
+                                    message.x, message.y, message.z, message.yaw, message.pitch, message.health,
+                                    message.hurtTime, message.swinging, message.data, message.spawnData, message.syncedData);
+                        }
+                    }));
         }
     }
 
@@ -301,8 +330,9 @@ public final class ModNetwork {
 
         private static void handle(ProjectionEntityEvent message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.handleVanillaEntityEvent(
-                            message.id, message.eventId));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.handleVanillaEntityEvent(
+                                    message.id, message.eventId)));
         }
     }
 
@@ -316,7 +346,7 @@ public final class ModNetwork {
 
         private static void handle(ProjectionEnd message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.clear());
+                    com.p1nero.iss_ponder.client.ClientPreviewController.serverEnded());
         }
     }
 
@@ -332,8 +362,9 @@ public final class ModNetwork {
 
         private static void handle(ProjectionBlock message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.updateBlock(
-                            net.minecraft.core.BlockPos.of(message.position), message.stateId));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.updateBlock(
+                                    net.minecraft.core.BlockPos.of(message.position), message.stateId)));
         }
     }
 
@@ -371,9 +402,10 @@ public final class ModNetwork {
 
         private static void handle(ProjectionParticle message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.addParticle(message.particle, message.longDistance,
-                            message.x, message.y, message.z, message.count, message.xOffset, message.yOffset,
-                            message.zOffset, message.speed));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.addParticle(message.particle, message.longDistance,
+                                    message.x, message.y, message.z, message.count, message.xOffset, message.yOffset,
+                                    message.zOffset, message.speed)));
         }
     }
 
@@ -389,7 +421,8 @@ public final class ModNetwork {
 
         private static void handle(ProjectionCastStarted message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.castStarted(message.spellId, message.spellLevel));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.castStarted(message.spellId, message.spellLevel)));
         }
     }
 
@@ -404,7 +437,8 @@ public final class ModNetwork {
 
         private static void handle(ProjectionCastProgress message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.updateCastProgress(message.progress));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.updateCastProgress(message.progress)));
         }
     }
 
@@ -439,7 +473,8 @@ public final class ModNetwork {
 
         private static void handle(ProjectionCastEffect message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.castEffect(message.spellId, message.spellLevel, message.castData));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.castEffect(message.spellId, message.spellLevel, message.castData)));
         }
     }
 
@@ -455,7 +490,8 @@ public final class ModNetwork {
 
         private static void handle(ProjectionCastFinished message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewProjection.castFinished(message.spellId, message.cancelled));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewProjection.castFinished(message.spellId, message.cancelled)));
         }
     }
 
@@ -472,7 +508,8 @@ public final class ModNetwork {
 
         private static void handle(ProjectionIronPacket message, Supplier<NetworkEvent.Context> contextSupplier) {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                    com.p1nero.iss_ponder.client.PreviewPacketBridge.handle(message.index, message.payload));
+                    com.p1nero.iss_ponder.client.ClientPreviewController.receive(() ->
+                            com.p1nero.iss_ponder.client.PreviewPacketBridge.handle(message.index, message.payload)));
         }
     }
 }

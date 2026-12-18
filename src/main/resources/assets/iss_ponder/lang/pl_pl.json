@@ -2,6 +2,8 @@
   "tooltip.iss_ponder.hold_to_preview": "Przytrzymaj [%s], aby wyświetlić podgląd zaklęcia",
   "gui.iss_ponder.title": "Podgląd zaklęcia",
   "gui.iss_ponder.play": "Odtwórz",
+  "gui.iss_ponder.play_loop": "Odtwarzaj w pętli",
+  "gui.iss_ponder.paused": "Wstrzymano",
   "gui.iss_ponder.pause": "Pauza",
   "gui.iss_ponder.preparing": "Przygotowywanie podglądu",
   "gui.iss_ponder.casting": "Rzucanie zaklęcia",

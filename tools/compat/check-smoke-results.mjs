@@ -5,7 +5,11 @@ const directory = process.argv[2];
 if (!directory) throw new Error('Usage: node tools/compat/check-smoke-results.mjs run/compat/<profile>-<mode>');
 const log = fs.readFileSync(path.join(directory, 'logs/latest.log'), 'utf8');
 const complete = log.match(/\[ISS-COMPAT-TEST\] FINISHED (\d+) cases;/);
-if (!complete || /\bFATAL\b|Stopped experimental adapter|\[ISS-COMPAT-TEST\] Runner failed/.test(log)) {
+const probePassed = log.includes('[ISS-COMPAT-TEST] PASS adapter isolation');
+const expectedProbeWarning = /Stopped preview adapter(?: discovery| registration)? for (?:iss_probe test:|iss_probe:explicit |legendary_spellbooks:iss_probe_(?:factory|hook) )/;
+const unexpectedAdapter = log.split('\n').some(line => /Stopped (?:experimental|preview) adapter/.test(line)
+    && !(probePassed && expectedProbeWarning.test(line)));
+if (!complete || unexpectedAdapter || /\bFATAL\b|\[ISS-COMPAT-TEST\] Runner failed/.test(log)) {
     throw new Error('Latest game log has no clean completed smoke suite (check FML, crash reports and adapter warnings)');
 }
 const report = JSON.parse(fs.readFileSync(path.join(directory, 'compat-test-results.json')));

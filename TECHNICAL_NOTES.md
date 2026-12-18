@@ -1,5 +1,7 @@
 # Technical Notes
 
+> [常速实机对照、修正结果与生命周期实测](docs/compatibility/VISUAL_LIFECYCLE_ZH.md) · [按法术筛选](docs/compatibility/VISUAL_SAMPLES_ZH.csv)。此前批次的结果保留作历史基线。
+
 ## Additional real-client findings in 1.1.0
 
 `SpellPreviewAdapter#castSource` defaults to COMMAND. Legendary's book-exclusive
@@ -71,13 +73,15 @@ continues in a new session.
 | Component | Development baseline | Where it is pinned |
 | --- | --- | --- |
 | Minecraft | `1.20.1` | `gradle.properties` |
-| Forge | `47.4.4` | `gradle.properties` |
+| Forge | `47.4.29` | `gradle.properties` |
 | Parchment | `2023.09.03-1.20.1` | `gradle.properties` |
-| Iron's Spellbooks | CurseForge file `8680180`, mod `3.16.3` | `build.gradle`, `mods.toml` |
+| Iron's Spellbooks | CurseForge file `9702213`, mod `3.16.4` | `build.gradle`, `mods.toml` |
 | Ponder | `1.0.92` | `gradle.properties`, Jar-in-Jar |
-| Flywheel | `1.0.0-215` | `gradle.properties`, Jar-in-Jar |
+| Flywheel | `1.0.6` | `gradle.properties`, Jar-in-Jar |
 | Player Animator | CurseForge file `4587214` | `build.gradle` |
-| GeckoLib | `4.8.4` (Familiars 4.1.0 minimum) | `build.gradle` |
+| Iron's Lib | CurseForge file `10346675`, mod `1.20.1-2.5.0` | `build.gradle` |
+| Curios | CurseForge file `6418456`, mod `5.14.1` | `build.gradle` |
+| GeckoLib | `4.8.6` | `build.gradle` |
 
 Do not assume packet discriminators, private field names, Mixin descriptors, or
 animation-layer behavior are stable across upgrades.
@@ -101,11 +105,14 @@ Spellbooks includes MC suffixes). This strict *integration* gate does not change
 the permissive mandatory dependency ranges introduced in 1.0.3.
 
 Selection order is explicit registration/builtin adapter, optional provider,
-then generic adapter. `GuardedAdapter` wraps every lifecycle callback and
-quarantines `RuntimeException`/`LinkageError` (including `NoSuchMethodError`)
-for the preview. The loader separately quarantines failed provider modules.
-The loader runs on the server thread; it is not a concurrent global registry
-for client rendering. Disabling a rule does not sandbox or fix upstream spell
+then generic adapter. `SpellPreviewAdapters.get` retains explicit object identity;
+`forSimulation(id, spell)` uses the resolved spell and a lifecycle guard. Providers
+are published only after successful construction and version validation. Each
+exact rule constructs its delegate lazily. Discovery failure disables one module;
+registration or callback failure disables one rule for the process. Failures log
+the mod, version and cause once. Preparation failure stops the current cast;
+future optional lookups fall back to the generic path. Explicit rules remain
+authoritative and fail closed until replaced. Wrapped fatal errors propagate. Disabling a rule does not sandbox or fix upstream spell
 logic that already ran through the normal generic casting path.
 
 New API hook: `SpellPreviewAdapter#beforeCast` runs immediately before normal
@@ -195,7 +202,7 @@ is a Forge `FakePlayer` placed in a per-player cell in the preview dimension.
    is empty; `doTick()` reaches the vanilla player tick and Iron's
    `MagicManager`/`MagicData` lifecycle.
 5. Synchronize `MagicData.getCastCompletionPercent()` for non-instant spells.
-6. Cancel casts still active after 15 seconds through
+6. Cancel casts still active after 400 ticks through
    `Utils.serverSideCancelCast`.
 
 ### FakePlayer Network Compatibility
@@ -283,13 +290,19 @@ same as the original `7 x 7` scene. Projection and cleanup bounds are larger.
 Do not shrink those bounds to match the visible floor: large projectiles,
 summons, area effects, and particles need room outside the plate.
 
-The screen starts in playing mode and loops completed previews. Its play/pause
-control changes only whether another replay is requested; it never stops Ponder
-ticks or the server simulation. The server marks only the final `PreviewStatus`
-for a completed lifecycle, rather than each `ProjectionCastFinished`, because
-adapters may recast several times before their follow-up is complete. Playing
-mode waits 20 ticks before requesting a replay and pauses that countdown while
-the spell selection menu is open.
+Opening or switching starts one demonstration. Play, P and the status line
+share one toggle. Play opts into a loop, with a 20-tick gap after the final
+`PreviewStatus` (not an intermediate recast). The selector holds that countdown.
+Pause freezes scene time and interpolation, and holds up to 256 in-flight
+projection updates in order. Switching or closing discards them. A fresh
+request ID gates `PreviewReady`; the ordered projection stream resumes only
+after the matching ready or an expected replay start.
+
+`PausePreview` affects the sender's simulation only. `ServerLevelProjectionMixin`
+stops owned entities, while `MagicManagerPlaybackMixin` skips the paused caster
+in Iron's independent level-wide player loop. Resume shifts the cast, follow-up
+and tail deadlines. At 1,200 paused server ticks the server releases the scene;
+Play then starts a fresh run. World time and third-party clocks are not paused.
 
 ### Upstream Ponder References
 
@@ -362,20 +375,10 @@ Never leave the global Minecraft player or level swapped outside the narrow
 
 ## Custom Packet Bridge
 
-Forge custom packets sent to the simulated player are captured at Iron's
-`PacketDistributor#sendToPlayer`, then encoded through Iron's own
-`SimpleChannel`. This interception point matters: Forge's
-`PacketDistributor#playerConsumer` writes directly to
-`player.connection.connection`, bypassing both
-`ServerGamePacketListenerImpl#send(Packet)` and FakePlayer's no-op listener
-override. Only packets on Iron's `irons_spellbooks:messages` channel are
-forwarded. Their numeric discriminator and raw payload are preserved.
-
-`PreviewPacketBridge` intentionally replays only an allowlist of visual packet
-layouts. Forge's play custom packet returns `Integer.MAX_VALUE` from
-`getIndex()`; the actual SimpleChannel discriminator is the first byte of
-`getInternalData()`. The server strips that byte, and the client synchronously
-decodes the remaining body. Most handlers run inside the projected context.
+The Forge bridge intercepts typed messages at Iron’s `PacketDistributor`,
+serializes allowlisted bodies with their own encoders and uses stable projection
+IDs rather than channel registration offsets. Tracking and self-send hooks are
+mutually exclusive for each message type, including dual-delivery spells.
 
 Packet `22` is deliberately different. `BloodSiphonParticlesPacket` already
 contains both required positions, so its adapter decodes them without a global
@@ -427,7 +430,7 @@ client then follows `ClientPacketListener#handleEntityEvent` by invoking
 sound. Event projection is therefore necessary for both `fang_strike` and
 `fang_ward`.
 
-These additions changed the wire format/order, so `ModNetwork.PROTOCOL` is `8`.
+Request IDs and pause control require `ModNetwork.PROTOCOL` `9` on both ends.
 
 ## Mixin Maintenance
 

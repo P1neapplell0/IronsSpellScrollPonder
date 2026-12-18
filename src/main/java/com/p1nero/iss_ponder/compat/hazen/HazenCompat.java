@@ -10,6 +10,6 @@ import com.p1nero.iss_ponder.compat.support.PreviewActions;
 public final class HazenCompat extends CompatModule {
     public HazenCompat() {
         super("1.1.2", "1.4.0.14");
-        rule("dazzling_obliteration", "net.hazen.hazennstuff.Spells.Schools.Lightning.DazzlingObliterationSpell", PreviewActions.recasts(12, 3));
+        rule("dazzling_obliteration", "net.hazen.hazennstuff.Spells.Schools.Lightning.DazzlingObliterationSpell", () -> PreviewActions.recasts(12, 3));
     }
 }

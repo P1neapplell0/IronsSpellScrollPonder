@@ -10,6 +10,6 @@ import com.p1nero.iss_ponder.compat.support.PreviewActions;
 public final class AlexsCavesCompat extends CompatModule {
     public AlexsCavesCompat() {
         super("1.2.0", "1.2.1");
-        rule("aspect_of_tremorsaurus", "net.temporal.alexs_caves_spellbooks.core.spells.nature.AspectOfTremorsaurusSpell", PreviewActions.fleeingTarget());
+        rule("aspect_of_tremorsaurus", "net.temporal.alexs_caves_spellbooks.core.spells.nature.AspectOfTremorsaurusSpell", () -> PreviewActions.fleeingTarget());
     }
 }

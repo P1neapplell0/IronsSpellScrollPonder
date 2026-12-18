@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.p1nero.iss_ponder.ISSPonderMod;
+import com.p1nero.iss_ponder.PreviewArena;
 import dev.kosmx.playerAnim.api.TransformType;
 import dev.kosmx.playerAnim.api.layered.IAnimation;
 import dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer;
@@ -21,12 +22,15 @@ import io.redspace.ironsspellbooks.particle.SwirlingParticleOptions;
 import io.redspace.ironsspellbooks.particle.TraceParticleOptions;
 import io.redspace.ironsspellbooks.particle.ZapParticleOption;
 import io.redspace.ironsspellbooks.util.ParticleHelper;
+import net.createmod.catnip.data.Pair;
 import net.createmod.catnip.levelWrappers.WrappedClientLevel;
 import net.createmod.catnip.render.DefaultSuperRenderTypeBuffer;
+import net.createmod.catnip.render.SuperByteBufferCache;
 import net.createmod.catnip.render.SuperRenderTypeBuffer;
 import net.createmod.ponder.api.level.PonderLevel;
 import net.createmod.ponder.foundation.PonderScene;
 import net.createmod.ponder.foundation.SelectionImpl;
+import net.createmod.ponder.foundation.element.WorldSectionElementImpl;
 import net.createmod.ponder.foundation.registration.PonderLocalization;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -45,7 +49,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
@@ -67,17 +70,13 @@ public final class PreviewProjection {
     private static final int MAX_Y = 24;
     private static final int MIN_Z = -24;
     private static final int MAX_Z = 24;
-    private static final int FLOOR_MIN_X = -3;
-    private static final int FLOOR_MAX_X = 3;
-    private static final int FLOOR_MIN_Z = -5;
-    private static final int FLOOR_MAX_Z = 5;
-    private static final float TARGET_HEALTH = 2_048.0F;
     private static final Vec3 DIFFUSE_LIGHT_0 = new Vec3(-0.2, 1.0, 0.7).normalize();
     private static final Vec3 DIFFUSE_LIGHT_1 = new Vec3(0.2, 1.0, -0.7).normalize();
     private static final int BLOOD_SIPHON_PARTICLES_PER_PACKET = 40;
     private static final int BLOOD_SIPHON_BEAM_TICKS = 3;
     private static final double MAX_PROJECTED_PARTICLE_DISTANCE_SQR = 128.0 * 128.0;
 
+    private static final Map<UUID, Float> LAST_TARGET_HEALTH = new HashMap<>();
     private static final Map<Integer, Entity> ENTITIES = new HashMap<>();
     private static final java.util.Set<EntityType<?>> UNRENDERED_TYPES = new java.util.HashSet<>();
     private static PonderLevel level;
@@ -91,6 +90,7 @@ public final class PreviewProjection {
     private static float yaw;
     private static float pitch;
     private static float zoom;
+    private static float observedDamage;
     private static float castProgress = -1.0F;
     private static ResourceLocation pendingAnimationDiagnostic;
     private static int animationDiagnosticTicks;
@@ -100,8 +100,20 @@ public final class PreviewProjection {
     private static int bloodSiphonPacketCount;
     private static int bloodSiphonParticleSubmissions;
     private static boolean active;
+    private static boolean frozen;
+    private static int sceneTicks;
+    private static float frameFraction;
+    private static boolean warnedParticle;
 
     private PreviewProjection() {
+    }
+
+    public static boolean isProjectedClientLevel(Object candidate) {
+        return candidate == projectedClientLevel;
+    }
+
+    public static Entity findEntity(int id) {
+        return ENTITIES.get(id);
     }
 
     public static boolean isProjectionLevel(PonderLevel candidate) {
@@ -118,6 +130,7 @@ public final class PreviewProjection {
 
         // PonderLevel is a renderable client schematic, not a ServerLevel. Never execute server spell logic here.
         level = new PonderLevel(BlockPos.ZERO, source);
+        level.popLight();
         projectedClientLevel = WrappedClientLevel.of(level);
         if (minecraft.getConnection() != null && minecraft.player != null) {
             contextPlayer = new LocalPlayer(minecraft, projectedClientLevel, minecraft.getConnection(),
@@ -132,14 +145,14 @@ public final class PreviewProjection {
                 java.util.List.of(), java.util.List.of());
         // Keep the original 7x7 camera basis; the longer custom floor must not change the default framing height.
         scene.builder().configureBasePlate(-3, -3, 7);
-        scene.builder().scaleSceneView(0.82F);
+        zoom = 0.82F;
+        scene.builder().scaleSceneView(zoom);
         scene.builder().removeShadow();
         scene.begin();
         scene.getBaseWorldSection().set(SelectionImpl.of(new BoundingBox(MIN_X, MIN_Y, MIN_Z, MAX_X, MAX_Y, MAX_Z)));
 
         yaw = 145.0F;
-        pitch = -50.0F;
-        zoom = 0.82F;
+        pitch = -35.0F;
         pan = Vec3.ZERO;
         castProgress = -1.0F;
         scene.getTransform().yRotation.startWithValue(yaw);
@@ -148,18 +161,12 @@ public final class PreviewProjection {
     }
 
     private static void installBlocks(PonderLevel target) {
-        for (int x = FLOOR_MIN_X; x <= FLOOR_MAX_X; x++) {
-            for (int z = FLOOR_MIN_Z; z <= FLOOR_MAX_Z; z++) {
+        for (int x = -PreviewArena.HALF_WIDTH; x <= PreviewArena.HALF_WIDTH; x++) {
+            for (int z = -PreviewArena.HALF_DEPTH; z <= PreviewArena.HALF_DEPTH; z++) {
                 BlockPos floor = new BlockPos(x, 0, z);
-                boolean border = x == FLOOR_MIN_X || x == FLOOR_MAX_X
-                        || z == FLOOR_MIN_Z || z == FLOOR_MAX_Z;
-                target.setBlock(floor, (border ? Blocks.POLISHED_DEEPSLATE : Blocks.DEEPSLATE_TILES).defaultBlockState(), 19);
+                target.setBlock(floor, PreviewArena.floor(x, z), 19);
             }
         }
-        for (int z = FLOOR_MIN_Z; z <= FLOOR_MAX_Z; z++) {
-            target.setBlock(new BlockPos(0, 0, z), Blocks.POLISHED_BLACKSTONE.defaultBlockState(), 19);
-        }
-        target.setBlock(new BlockPos(0, 0, FLOOR_MAX_Z), Blocks.CHISELED_DEEPSLATE.defaultBlockState(), 19);
     }
 
     public static void resetForReplay(double x, double y, double z) {
@@ -167,9 +174,14 @@ public final class PreviewProjection {
             start(x, y, z);
             return;
         }
-        level.getEntityList().forEach(Entity::discard);
+        discardEntities();
+        frozen = false;
+        sceneTicks = 0;
+        frameFraction = 0;
         level.restore();
         ENTITIES.clear();
+        LAST_TARGET_HEALTH.clear();
+        observedDamage = 0;
         caster = null;
         casterAnimationLayer = null;
         castProgress = -1.0F;
@@ -216,7 +228,8 @@ public final class PreviewProjection {
             if (data != null) {
                 try {
                     entity.load(data.copy());
-                } catch (RuntimeException exception) {
+                } catch (RuntimeException | LinkageError exception) {
+                    com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
                     ISSPonderMod.LOGGER.debug("Could not load preview entity data for {}", typeId, exception);
                 }
             }
@@ -228,7 +241,8 @@ public final class PreviewProjection {
                         io.netty.buffer.Unpooled.wrappedBuffer(spawnData));
                 try {
                     additionalSpawnData.readSpawnData(buffer);
-                } catch (RuntimeException exception) {
+                } catch (RuntimeException | LinkageError exception) {
+                    com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
                     ISSPonderMod.LOGGER.debug("Could not load preview spawn data for {}", typeId, exception);
                 } finally {
                     buffer.release();
@@ -242,12 +256,24 @@ public final class PreviewProjection {
         entity.setYRot(entityYaw);
         entity.setXRot(entityPitch);
         if (syncedData != null && !syncedData.isEmpty()) {
+            if (entity instanceof net.minecraft.world.entity.monster.warden.Warden warden
+                    && warden.emergeAnimationState.isStarted()) {
+                syncedData = syncedData.stream()
+                        .filter(value -> value.value() != net.minecraft.world.entity.Pose.EMERGING).toList();
+            }
             entity.getEntityData().assignValues(syncedData);
         }
         if (entity instanceof Mob mob) {
             mob.setNoAi(true);
         }
         if (entity instanceof LivingEntity living && Float.isFinite(health) && health >= 0) {
+            if (living.getTags().contains(PreviewArena.TARGET_TAG)) {
+                Float previous = LAST_TARGET_HEALTH.get(uuid);
+                if (previous == null || previous != health) {
+                    LAST_TARGET_HEALTH.put(uuid, health);
+                    if (previous != null && previous > health) observedDamage += previous - health;
+                }
+            }
             living.setYHeadRot(entityYaw);
             living.yHeadRotO = entityYaw;
             living.yBodyRot = entityYaw;
@@ -311,7 +337,8 @@ public final class PreviewProjection {
             data.set(SpellAnimations.ANIMATION_RESOURCE, layer);
             PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(42, layer);
             casterAnimationLayer = layer;
-        } catch (RuntimeException exception) {
+        } catch (RuntimeException | LinkageError exception) {
+            com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
             ISSPonderMod.LOGGER.debug("Could not initialize the preview player animation layer", exception);
         }
     }
@@ -332,15 +359,20 @@ public final class PreviewProjection {
         }
         Vec3 embeddedDestination = embeddedParticleDestination(particle);
         Vec3 spawnPosition = new Vec3(x, y, z);
-        if (embeddedDestination != null && (!isFinite(embeddedDestination)
+        if (!isFinite(spawnPosition) || count < 0 || count > 4096 || !Float.isFinite(speed)
+                || !Float.isFinite(xOffset) || !Float.isFinite(yOffset) || !Float.isFinite(zOffset)
+                || embeddedDestination != null && (!isFinite(embeddedDestination)
                 || embeddedDestination.distanceToSqr(spawnPosition) > MAX_PROJECTED_PARTICLE_DISTANCE_SQR)) {
             // Iron's destination-bearing particles allocate geometry proportional to their length. Reject any
             // unprojected server-cell coordinate before it can grow Ponder's BufferBuilder without bound.
-            ISSPonderMod.LOGGER.warn("Dropped projected {} particle with invalid endpoint {} from {}",
-                    particle.getType(), embeddedDestination, spawnPosition);
+            if (!warnedParticle) {
+                warnedParticle = true;
+                ISSPonderMod.LOGGER.warn("Dropped invalid preview particle {} count={} endpoint={} from {}",
+                        particle.getType(), count, embeddedDestination, spawnPosition);
+            }
             return;
         }
-        net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create();
+        net.minecraft.util.RandomSource random = level.random;
         if (count == 0) {
             level.addParticle(particle, x, y, z, xOffset * speed, yOffset * speed, zOffset * speed);
             return;
@@ -401,12 +433,23 @@ public final class PreviewProjection {
         bloodSiphonParticleSubmissions += BLOOD_SIPHON_PARTICLES_PER_PACKET;
     }
 
+    static void setPaused(boolean paused) {
+        frozen = paused;
+    }
+
+    static void freeze() {
+        frozen = true;
+        castProgress = -1;
+        LAST_TARGET_HEALTH.clear();
+    }
+
     public static void tick() {
-        if (active && scene != null) {
+        if (active && scene != null && !frozen) {
             ModifierLayer<IAnimation> animationLayer = getAnimationLayer(false);
             IAnimation animation = animationLayer == null ? null : animationLayer.getAnimation();
             int animationTick = currentAnimationTick(animation);
             scene.tick();
+            sceneTicks++;
             if (bloodSiphonBeamTicks > 0) {
                 bloodSiphonBeamTicks--;
             }
@@ -426,7 +469,8 @@ public final class PreviewProjection {
             return;
         }
         SuperRenderTypeBuffer buffer = DefaultSuperRenderTypeBuffer.getInstance();
-        RenderSystemFacade.render(scene, buffer, graphics, sceneWidth, height, partialTick, pan);
+        if (!frozen) frameFraction = partialTick;
+        RenderSystemFacade.render(scene, buffer, graphics, sceneWidth, height, frameFraction, pan);
         traceRenderedAnimationPose();
     }
 
@@ -493,16 +537,7 @@ public final class PreviewProjection {
     }
 
     public static float observedDamage() {
-        if (level == null) {
-            return 0;
-        }
-        return (float) ENTITIES.values().stream()
-                .filter(entity -> entity instanceof net.minecraft.world.entity.monster.Zombie)
-                .map(entity -> (LivingEntity) entity)
-                .sorted((a, b) -> Double.compare(a.distanceToSqr(Vec3.ZERO), b.distanceToSqr(Vec3.ZERO)))
-                .limit(3)
-                .mapToDouble(zombie -> Math.max(0.0, TARGET_HEALTH - zombie.getHealth()))
-                .sum();
+        return observedDamage;
     }
 
     public static float castProgress() {
@@ -539,7 +574,8 @@ public final class PreviewProjection {
         withProjectionContext(() -> {
             try {
                 spell.onClientPreCast(level, spellLevel, caster, net.minecraft.world.InteractionHand.MAIN_HAND, data);
-            } catch (RuntimeException exception) {
+            } catch (RuntimeException | LinkageError exception) {
+                com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
                 ISSPonderMod.LOGGER.debug("Preview client pre-cast failed for {}", spellId, exception);
             }
         });
@@ -558,7 +594,8 @@ public final class PreviewProjection {
         withProjectionContext(() -> {
             try {
                 spell.onClientCast(level, spellLevel, caster, castData);
-            } catch (RuntimeException exception) {
+            } catch (RuntimeException | LinkageError exception) {
+                com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
                 ISSPonderMod.LOGGER.debug("Preview client cast effect failed for {}", spellId, exception);
             }
         });
@@ -587,17 +624,47 @@ public final class PreviewProjection {
                         bloodSiphonParticleSubmissions, bloodSiphonPacketCount);
                 bloodSiphonBeamTicks = 0;
             }
-        } catch (RuntimeException exception) {
+        } catch (RuntimeException | LinkageError exception) {
+            com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
             ISSPonderMod.LOGGER.debug("Preview client cast finish failed for {}", spellId, exception);
         }
     }
 
+    private static void discardEntities() {
+        PreviewPacketBridge.clear();
+        for (Entity entity : java.util.List.copyOf(level.getEntityList())) {
+            try {
+                entity.discard();
+            } catch (RuntimeException | LinkageError failure) {
+                var cause = com.p1nero.iss_ponder.api.AdapterFailures.cause(failure);
+                if (UNRENDERED_TYPES.add(entity.getType())) {
+                    ISSPonderMod.LOGGER.warn("Could not discard preview entity {}: {}", entity.getType(), cause.toString());
+                }
+            }
+        }
+        level.getEntityList().clear();
+        UNRENDERED_TYPES.clear();
+    }
+
     public static void clear() {
+        active = false;
+        frozen = false;
+        sceneTicks = 0;
+        frameFraction = 0;
+        warnedParticle = false;
+        if (scene != null && level != null) {
+            int key = scene.getBaseWorldSection().hashCode() ^ level.hashCode();
+            var cache = SuperByteBufferCache.getInstance();
+            for (int layer = 0; layer < RenderType.chunkBufferLayers().size(); layer++) {
+                cache.invalidate(WorldSectionElementImpl.PONDER_WORLD_SECTION, Pair.of(key, layer));
+            }
+        }
         if (level != null) {
-            level.getEntityList().forEach(Entity::discard);
-            level.getEntityList().clear();
+            discardEntities();
         }
         ENTITIES.clear();
+        LAST_TARGET_HEALTH.clear();
+        observedDamage = 0;
         caster = null;
         casterAnimationLayer = null;
         contextPlayer = null;
@@ -610,7 +677,6 @@ public final class PreviewProjection {
         pendingAnimationDiagnostic = null;
         animationDiagnosticTicks = 0;
         clearBloodSiphonVisual();
-        active = false;
     }
 
     private static void playPlayerAnimation(ResourceLocation animation) {
@@ -661,7 +727,8 @@ public final class PreviewProjection {
             }
             ensurePlayerAnimationLayer(caster);
             return casterAnimationLayer;
-        } catch (RuntimeException exception) {
+        } catch (RuntimeException | LinkageError exception) {
+            com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
             ISSPonderMod.LOGGER.debug("Could not access preview player animation layer", exception);
             return null;
         }
@@ -690,7 +757,8 @@ public final class PreviewProjection {
                         pendingAnimationDiagnostic);
                 pendingAnimationDiagnostic = null;
             }
-        } catch (RuntimeException exception) {
+        } catch (RuntimeException | LinkageError exception) {
+            com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
             ISSPonderMod.LOGGER.debug("Could not inspect the projected player animation pose", exception);
             pendingAnimationDiagnostic = null;
         }
@@ -726,8 +794,7 @@ public final class PreviewProjection {
         Vec3 reference = Math.abs(direction.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
         Vec3 side = direction.cross(reference).normalize();
         Vec3 vertical = direction.cross(side).normalize();
-        float pulse = 0.88F + 0.12F * Mth.sin((Minecraft.getInstance().level == null
-                ? partialTick : Minecraft.getInstance().level.getGameTime() + partialTick) * 1.7F);
+        float pulse = 0.88F + 0.12F * Mth.sin((sceneTicks + partialTick) * 1.7F);
         VertexConsumer vertices = buffer.getBuffer(RenderType.lightning());
 
         // Crossed ribbons stay visible from every Ponder camera angle. RenderType.lightning is untextured and
@@ -768,9 +835,10 @@ public final class PreviewProjection {
         // Preserve their projection/ticking/event state; hide them only for this drawing pass.
         var entities = level.getEntityList();
         var dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-        java.util.List<Entity> hidden = new java.util.ArrayList<>();
+        java.util.List<Entity> hidden = null;
         for (Entity entity : entities) {
             if (dispatcher.getRenderer(entity) == null) {
+                if (hidden == null) hidden = new java.util.ArrayList<>();
                 hidden.add(entity);
                 if (UNRENDERED_TYPES.add(entity.getType())) {
                     ISSPonderMod.LOGGER.debug("Keeping preview helper {} out of Ponder's render pass: no renderer",
@@ -778,11 +846,11 @@ public final class PreviewProjection {
                 }
             }
         }
-        entities.removeAll(hidden);
+        if (hidden != null) entities.removeAll(hidden);
         try {
             scene.renderScene(buffer, graphics, partialTick);
         } finally {
-            entities.addAll(hidden);
+            if (hidden != null) entities.addAll(hidden);
         }
     }
 
@@ -795,38 +863,35 @@ public final class PreviewProjection {
             com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
             com.mojang.blaze3d.systems.RenderSystem.backupProjectionMatrix();
             PoseStack pose = graphics.pose();
-            boolean pushed = false;
-            boolean sceneRenderCompleted = false;
+            PoseStack.Pose originalPose = pose.last();
             try {
                 com.mojang.blaze3d.systems.RenderSystem.setupLevelDiffuseLighting(
                         new org.joml.Vector3f((float) DIFFUSE_LIGHT_0.x, (float) DIFFUSE_LIGHT_0.y, (float) DIFFUSE_LIGHT_0.z),
                         new org.joml.Vector3f((float) DIFFUSE_LIGHT_1.x, (float) DIFFUSE_LIGHT_1.y, (float) DIFFUSE_LIGHT_1.z),
-                        pose.last().pose());
+                        new Matrix4f());
                 Matrix4f projection = new Matrix4f(com.mojang.blaze3d.systems.RenderSystem.getProjectionMatrix());
                 projection.translate(0, 0, 800);
                 com.mojang.blaze3d.systems.RenderSystem.setProjectionMatrix(projection, VertexSorting.DISTANCE_TO_ORIGIN);
                 pose.pushPose();
-                pushed = true;
-                pose.translate(0, 0, -800);
+                float fit = Math.min((width - 38) / 300.0F, (height - 64) / 262.0F);
+                float rise = caster == null ? 0 : (float) Math.max(0, Math.min(12, caster.getY() - 4));
+                if (caster != null && caster.getTags().contains(PreviewArena.WIDE_SHOT_TAG)) {
+                    rise = Math.max(rise, 10);
+                }
+                fit *= 262 / (262 + 15 * rise);
+                pose.translate(width * (1 - fit) / 2, height * (1 - fit) / 2 + (7.5 * rise - 9) * fit, -800);
+                pose.scale(fit, fit, fit);
                 scene.getTransform().updateScreenParams(width, height, 0);
                 scene.getTransform().apply(pose, partialTick);
                 pose.translate(pan.x, pan.y, pan.z);
                 scene.getTransform().updateSceneRVE(partialTick);
                 renderSceneWithAvailableRenderers(scene, buffer, graphics, partialTick);
                 renderBloodSiphon(pose, buffer, partialTick);
-                sceneRenderCompleted = true;
             } finally {
                 try {
                     buffer.draw();
                 } finally {
-                    if (pushed) {
-                        // PonderScene pushes the same PoseStack without a finally block.
-                        // If its render fails, remove that leaked pose before ours.
-                        if (!sceneRenderCompleted) {
-                            pose.popPose();
-                        }
-                        pose.popPose();
-                    }
+                    while (pose.last() != originalPose && !pose.clear()) pose.popPose();
                     minecraft.setCameraEntity(originalCamera);
                     com.mojang.blaze3d.systems.RenderSystem.restoreProjectionMatrix();
                 }

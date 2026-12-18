@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 public final class ClientPreviewController {
     private static Component status = Component.empty();
     private static boolean pending;
+    private static int requestId;
     private static long requestedAt;
 
     private ClientPreviewController() {
@@ -22,7 +23,7 @@ public final class ClientPreviewController {
         }
         pending = true;
         requestedAt = Util.getMillis();
-        ModNetwork.sendToServer(new ModNetwork.StartPreview(spellId, spellLevel));
+        ModNetwork.sendToServer(new ModNetwork.StartPreview(spellId, spellLevel, ++requestId));
         Minecraft.getInstance().setScreen(null);
     }
 
@@ -37,9 +38,11 @@ public final class ClientPreviewController {
                             double projectionX, double projectionY, double projectionZ) {
         Minecraft minecraft = Minecraft.getInstance();
         pending = false;
+        status = Component.empty();
         try {
             PreviewProjection.start(projectionX, projectionY, projectionZ);
-        } catch (RuntimeException exception) {
+        } catch (RuntimeException | LinkageError exception) {
+            com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
             ISSPonderMod.LOGGER.error("Could not create the virtual spell preview", exception);
             PreviewProjection.clear();
         }
@@ -60,8 +63,30 @@ public final class ClientPreviewController {
         }
     }
 
+    static void switchSpell(ResourceLocation spellId, int spellLevel) {
+        pending = true;
+        requestedAt = Util.getMillis();
+        ModNetwork.sendToServer(new ModNetwork.SwitchPreview(spellId, spellLevel, ++requestId));
+    }
+
+    public static void acceptReady(ResourceLocation spellId, int spellLevel, boolean allowed,
+                                   double x, double y, double z, int responseId) {
+        if (pending && requestId == responseId) open(spellId, spellLevel, allowed, x, y, z);
+    }
+
+    public static void receive(Runnable update) {
+        if (!pending && PreviewProjection.isActive() && Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) {
+            screen.receive(update);
+        }
+    }
+
     public static void setStatus(Component newStatus) {
         status = newStatus;
+        if (newStatus.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents translated
+                && (translated.getKey().equals("gui.iss_ponder.cast_failed") || translated.getKey().equals("gui.iss_ponder.restricted"))) {
+            PreviewProjection.freeze();
+            if (Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) screen.stopPlayback();
+        }
     }
 
     public static Component getStatus() {
@@ -70,19 +95,26 @@ public final class ClientPreviewController {
 
     public static void previewComplete() {
         if (Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) {
+            PreviewProjection.freeze();
             screen.onPreviewComplete();
         }
     }
 
-    public static void replayStarted() {
-        if (Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) {
-            screen.onReplayStarted();
+    public static void replayStarted(double originX, double originY, double originZ) {
+        if (!pending && PreviewProjection.isActive() && Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) {
+            screen.onReplayStarted(originX, originY, originZ);
         }
+    }
+
+    static void cancelPending() {
+        pending = false;
     }
 
     public static boolean isPending() {
         if (pending && Util.getMillis() - requestedAt > 5_000) {
             pending = false;
+            if (isPreviewOpen()) Minecraft.getInstance().setScreen(null);
+            else if (Minecraft.getInstance().getConnection() != null) ModNetwork.sendToServer(new ModNetwork.EndPreview());
         }
         return pending;
     }
@@ -91,7 +123,18 @@ public final class ClientPreviewController {
         return Minecraft.getInstance().screen instanceof SpellPreviewScreen;
     }
 
+    public static void serverEnded() {
+        if (Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) {
+            screen.serverEnded();
+        } else if (!pending) {
+            restoreCamera();
+        }
+    }
+
     public static void restoreCamera() {
+        if (Minecraft.getInstance().screen instanceof SpellPreviewScreen screen) screen.stopPlayback();
+        pending = false;
+        status = Component.empty();
         PreviewProjection.clear();
     }
 

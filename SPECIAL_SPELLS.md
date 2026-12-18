@@ -41,6 +41,7 @@ immediately consuming every recast.
 
 | Spell ID | Preparation | Test expectation |
 | --- | --- | --- |
+| `chain_lightning` | Adds two secondary zombies beside the main target. | The chain hits all three; ordinary casts keep just one target. |
 | `counterspell` | Places a stationary `MagicArrowProjectile` on the casting ray. | Counterspell recognizes an `AntiMagicSusceptible` target and removes it. |
 | `wololo` | Replaces the primary zombie with a sheep. | The cast succeeds, changes the sheep's color, and emits critical particles. |
 | `sacrifice` | Replaces the primary zombie with a summoned zombie owned by the caster. | The cast recognizes its own `IMagicSummon`, consumes it, and creates the blood explosion. |

@@ -1,5 +1,10 @@
 # Experimental add-on previews (1.1.0)
 
+> [常速实机对照、修正结果与生命周期实测](VISUAL_LIFECYCLE_ZH.md) · [按法术筛选](VISUAL_SAMPLES_ZH.csv)。此前批次的结果保留作历史基线。
+
+> [December 2026 update](DECEMBER_2026.md): current versions, exceptions and test results.
+> October versions and full-run counts below describe the previous baseline.
+
 See [Development testing](DEVELOPMENT_TESTING.md) for pinned optional runtime
 fixtures, isolated profiles, real-client smoke runs and current testing limits.
 The [real-client matrix](TEST_MATRIX.md) separates completed cases, blocked

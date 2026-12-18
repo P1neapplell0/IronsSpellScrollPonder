@@ -6,11 +6,15 @@
   "refmap": "iss_ponder.refmap.json",
   "mixins": [
     "ServerLevelProjectionMixin",
+    "MagicManagerPlaybackMixin",
     "AbstractSpellProjectionMixin",
-    "IronPacketDistributorProjectionMixin"
+    "IronPacketDistributorProjectionMixin",
+    "WallOfFireEntityAccessor"
   ],
   "client": [
-    "PonderLevelEntityTickMixin"
+    "PonderLevelEntityTickMixin",
+    "ProjectionParticleMixin",
+    "ProjectionEntityLookupMixin"
   ],
   "injectors": {
     "defaultRequire": 1

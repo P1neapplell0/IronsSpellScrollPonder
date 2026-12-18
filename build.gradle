@@ -176,11 +176,10 @@ dependencies {
 
     implementation fg.deobf("curse.maven:appleskin-248787:4770828")
     implementation fg.deobf("curse.maven:playeranimator-658587:4587214")
-    implementation fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:8680180")
+    implementation fg.deobf("curse.maven:irons-spells-n-spellbooks-855414:9702213")
     implementation fg.deobf("curse.maven:curios-309927:6418456")
-    implementation fg.deobf("curse.maven:irons-lib-1492763:8364892")
-    // Alshanex's Familiars 4.1.0 requires >=4.8.4; exercise its real runtime minimum.
-    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.4")
+    implementation fg.deobf("curse.maven:irons-lib-1492763:10346675")
+    implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:4.8.6")
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
@@ -209,7 +208,7 @@ tasks.named('jar', Jar).configure {
     manifest {
         attributes(["Specification-Title"     : mod_id,
                     "Specification-Vendor"    : mod_authors,
-                    "Specification-Version"   : "1", // We are version 1 of ourselves
+                    "Specification-Version"   : project.jar.archiveVersion,
                     "Implementation-Title"    : project.name,
                     "Implementation-Version"  : project.jar.archiveVersion,
                     "Implementation-Vendor"   : mod_authors,

@@ -1,6 +1,7 @@
 package com.p1nero.iss_ponder.compat.cataclysm.legacy;
 
 import com.p1nero.iss_ponder.ISSPonderMod;
+import com.p1nero.iss_ponder.api.AdapterFailures;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
@@ -9,7 +10,8 @@ import java.lang.reflect.Constructor;
 
 public final class CataclysmLegacyBridge {
     private static Constructor<?> ringConstructor;
-    private static boolean ringUnavailable;
+    private static volatile boolean ringUnavailable;
+    private static volatile boolean sleepUnavailable;
 
     private CataclysmLegacyBridge() {
     }
@@ -33,18 +35,24 @@ public final class CataclysmLegacyBridge {
             return (ParticleOptions) ringConstructor.newInstance(yaw, pitch, duration, color(red), color(green),
                     color(blue), alpha, scale, facesCamera, ordinal);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
+            Throwable cause = AdapterFailures.cause(exception);
             ringUnavailable = true;
-            ISSPonderMod.LOGGER.warn("Disabled experimental Cataclysm legacy ring factory", exception);
+            ISSPonderMod.LOGGER.warn("Disabled cataclysm 3.31 legacy ring factory: {}", cause.toString());
             return ParticleTypes.END_ROD;
         }
     }
 
     public static void sleep(Object remnant, boolean sleeping) {
+        if (sleepUnavailable) return;
         try {
-            remnant.getClass().getMethod("setNecklace", boolean.class).invoke(remnant, !sleeping);
-            remnant.getClass().getMethod("setAttackState", int.class).invoke(remnant, sleeping ? 1 : 0);
+            var necklace = remnant.getClass().getMethod("setNecklace", boolean.class);
+            var attack = remnant.getClass().getMethod("setAttackState", int.class);
+            necklace.invoke(remnant, !sleeping);
+            attack.invoke(remnant, sleeping ? 1 : 0);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
-            ISSPonderMod.LOGGER.warn("Could not update experimental Cataclysm remnant sleep state", exception);
+            Throwable cause = AdapterFailures.cause(exception);
+            sleepUnavailable = true;
+            ISSPonderMod.LOGGER.warn("Disabled cataclysm 3.31 remnant sleep adapter: {}", cause.toString());
         }
     }
 

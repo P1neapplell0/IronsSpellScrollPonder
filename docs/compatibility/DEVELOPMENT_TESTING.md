@@ -1,5 +1,10 @@
 # Development fixtures and real-client preview tests
 
+> [常速实机对照、修正结果与生命周期实测](VISUAL_LIFECYCLE_ZH.md) · [按法术筛选](VISUAL_SAMPLES_ZH.csv)。此前批次的结果保留作历史基线。
+
+> [December 2026 update](DECEMBER_2026.md): current versions, exceptions and test results.
+> October versions and full-run counts below describe the previous baseline.
+
 **Real-client smoke coverage is recorded below; no full visual certification is claimed.**
 Compilation, dependency resolution, static review and bytecode checks are not rendering tests.
 The attempted Forge Wind's client run on October 23, 2026 stopped in Early
@@ -49,7 +54,7 @@ launch stopped at transient primary-monitor detection before mod loading; the
 serial retry entered a world and produced the finished report. Failed launches
 are never counted as completed cases.
 
-## Isolation and profiles
+## Isolation and profiles (October fixture history)
 
 Normal builds add no add-on dependencies or test source roots.
 `-PcompatTestProfile=...` enables development runtime fixtures and the appropriate
@@ -70,11 +75,11 @@ ModDevGradle uses `localRuntime` on NeoForge.
 | `legendary` | Legendary 0.4.1 | Legendary 0.3.2 | Legendary Monsters 2.2.3, including Forge's undeclared code dependency |
 | `cataclysm` | Spellbooks 1.2.9 | Spellbooks 1.1.14 | Cataclysm, Lionfish API, AzureLib (Forge 3.1.24); Ace's Spell Utils on NeoForge |
 | `familiars` | Familiars 4.1.0 | Familiars 5.0 | FamiliarsLib; Forge GeckoLib >=4.8.4; NeoForge >=21.1.244 for FamiliarsLib 2.0 |
-| `geomancy` | Geomancy 2.0.0 | Geomancy 1.1.0 | GTBC Spell Lib 1.5.0 and Mowzie's Mobs (undeclared upstream dependency) |
+| `geomancy` | Geomancy 2.0.0 | Geomancy 1.1.0 | GTBC Spell Lib 3.0.0 (Forge) / 2.2.0 (NeoForge) and Mowzie's Mobs (undeclared upstream dependency) |
 | `traveloptics` | T.O 6.3.0 | Excluded: deprecated | Separate Cataclysm 3.16, Lionfish API 2.7, Alex's Caves, Citadel, AttributesLib, Placebo |
 | `alexscaves` | Spellbooks 1.2.0 | Spellbooks 1.2.1 | Alex's Caves (unofficial NeoForge port), Citadel |
 | `hazen` | Not included | Hazen 1.4.0.14 | HazenTouvelib, Caelus, Prometheus 1.2.5, Cobweb 1.4.0 |
-| `gtbc` | Not included | GTBC Spellbooks 3.0.0 | GTBC Spell Lib 1.5.0 |
+| `gtbc` | Not included | GTBC Spellbooks 3.0.0 | GTBC Spell Lib 2.2.0 |
 | `bielgg` | BielGG 1.5-patchwork | Not included | Cataclysm profile plus BielGG, to test patch ownership yielding |
 | `deeper` | Darker Magic 1.3.1 | Darker Magic 1.3.3 | Deeper and Darker |
 | `illage` | Illage and Spell-age 1.1.0 | Not available | Illage and Spillage: Respillaged, GTBC Spell Lib |
@@ -197,3 +202,46 @@ loader checks; recorded results identify exactly which versions ran.
 Wind's NeoForge smoke coverage above is not dedicated-server or exhaustive
 visual certification. The monitor failure was not worked around by changing
 the user's desktop or modpack; macOS does report an online built-in main display.
+
+## Damage and default-path controls
+
+Use the disposable client and automatic world above with `-PcompatSmokeExit=true`.
+In a `smoke,wind` profile with `lang:zh_cn`, run `-PcompatDamageProbe=true` and
+`-PcompatSpells=irons_spellbooks:fireball,irons_spellbooks:chain_lightning,irons_spellbooks:wololo,irons_spellbooks:sacrifice,irons_spellbooks:flaming_barrage`.
+The first case checks zero before impact, requests a replay, opens the picker,
+types a Chinese name, selects Ray of Frost and switches via Enter. Its final
+damage is for the switched spell; `fireballBeforeReplay` is for the first hit.
+The other cases check target counts, independent health drops and chain totals.
+
+For an evidence run use `-PcompatEffectAudit=true` separately. It records the
+runtime registry, actual session adapter, health changes and projected entity
+types instead of writing repeated screenshots. To remove spell-specific casting
+rules, add `-PcompatTestMode=off -PcompatDefaultOnly=true`. This control removes
+explicit registrations in the disposable process except the three world-safety
+restrictions; do not reuse the client. The ordinary off profile alone does not
+remove built-ins. Prefer targeted `-PcompatSpells` runs: see the
+[observations and incompatible fixtures](PREVIEW_AUDIT_ZH.md) before running
+the full registry. A successful cast alone is not evidence of the expected effect.
+
+## Optional development probes
+
+Use `-PcompatVisual=true` in a smoke run for normal-speed frame samples, particle types,
+entity renderers, caster position, HP, effects and completed casts. Inspect the actual
+screenshots before classifying visual effects. `-PcompatPerf=true` instead runs the
+six-stage Fireball V lifecycle sample in an automatically created integrated world;
+read `PERF` in the log, not the ordinary smoke JSON. The two GC requests, timing
+collectors and reflective counters are development-only. Do not run these probes
+in a normal game instance. The environment used for the recorded measurements
+also suppressed GLFW visibility and focus and set the isolated master volume to 0.
+
+### Single play, pause and loop probe
+
+Use the `smoke,wind` isolated profile with Chinese (Simplified), GUI scale 3,
+`-PcompatSpells=irons_spellbooks:fireball -PcompatLevels=max` and
+`-PcompatPlaybackProbe=true` in the normal automatic smoke run. The probe needs
+the Chinese search term for Ray of Frost. Run separately from damage, visual
+or performance probes. It checks one-shot completion, multiple loops, pausing
+in mid-charge, P to resume, switching, closing with R in flight and reopening.
+Compare `PLAYBACK` clocks, `PAUSE` entity ages and remaining cast ticks at
+t410/t453, then check both `PERF closed` samples for retained resources.
+The schedule assumes an integrated server keeping up with the client.

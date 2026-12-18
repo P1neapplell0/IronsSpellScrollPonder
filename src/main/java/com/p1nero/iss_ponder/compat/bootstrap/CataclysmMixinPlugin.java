@@ -1,6 +1,7 @@
 package com.p1nero.iss_ponder.compat.bootstrap;
 
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
+import com.p1nero.iss_ponder.api.AdapterFailures;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.loading.LoadingModList;
 import org.objectweb.asm.tree.ClassNode;
@@ -34,8 +35,8 @@ public final class CataclysmMixinPlugin implements IMixinConfigPlugin {
                         && Boolean.TRUE.equals(config.get("experimental.cataclysmLegacyPatch"))
                         && (addon == null || Boolean.TRUE.equals(addon));
             }
-        } catch (RuntimeException exception) {
-            LOGGER.warn("Skipping experimental startup patch: unreadable compatibility config", exception);
+        } catch (RuntimeException | LinkageError exception) {
+            LOGGER.warn("Skipping experimental startup patch: unreadable compatibility config", AdapterFailures.cause(exception));
         }
     }
 
@@ -44,6 +45,17 @@ public final class CataclysmMixinPlugin implements IMixinConfigPlugin {
         if (!configured) {
             return false;
         }
+        try {
+            return matchesVersions();
+        } catch (RuntimeException | LinkageError failure) {
+            configured = false;
+            LOGGER.warn("Skipping cataclysm_spellbooks 1.2.9 / cataclysm 3.31 discovery: {}",
+                    AdapterFailures.cause(failure).toString());
+            return false;
+        }
+    }
+
+    private boolean matchesVersions() {
         LoadingModList list = LoadingModList.get();
         if (list == null) {
             return false;
@@ -75,7 +87,8 @@ public final class CataclysmMixinPlugin implements IMixinConfigPlugin {
                     .getMethod("rewrite", ClassNode.class).invoke(null, targetClass);
             LOGGER.info("Applied experimental Cataclysm legacy patch to {}", targetClassName);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
-            LOGGER.error("Skipped experimental Cataclysm legacy patch for {}", targetClassName, exception);
+            LOGGER.warn("Skipped cataclysm_spellbooks 1.2.9 / cataclysm 3.31 patch for {}: {}",
+                    targetClassName, AdapterFailures.cause(exception).toString());
         }
     }
 

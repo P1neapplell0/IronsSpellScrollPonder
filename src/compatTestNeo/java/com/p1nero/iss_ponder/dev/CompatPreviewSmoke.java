@@ -117,7 +117,6 @@ public final class CompatPreviewSmoke {
                 return;
             }
             if (minecraft.screen instanceof SpellPreviewScreen screen) {
-                field(SpellPreviewScreen.class, "playbackEnabled").setBoolean(screen, false);
                 peakEntities = Math.max(peakEntities, ((Map<?, ?>) field(PreviewProjection.class, "ENTITIES").get(null)).size());
                 int elapsed = tick - startedAt;
                 if (elapsed == 10 || elapsed == 40 || elapsed == 80 || elapsed == 120) {

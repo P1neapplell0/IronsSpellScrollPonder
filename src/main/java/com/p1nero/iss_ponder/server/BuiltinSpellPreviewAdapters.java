@@ -24,7 +24,6 @@ import java.util.Map;
 
 /** Built-in corrections derived from the corresponding Iron's Spellbooks 3.16.2 spell/effect classes. */
 public final class BuiltinSpellPreviewAdapters {
-    private static final Map<BlockPos, BlockState> STONE_TARGET_WALL = createStoneTargetWall();
     private static boolean registered;
 
     private BuiltinSpellPreviewAdapters() {
@@ -44,6 +43,20 @@ public final class BuiltinSpellPreviewAdapters {
         };
         register(restricted, "pocket_dimension", "recall", "portal");
 
+        register(new SpellPreviewAdapter() {
+            @Override
+            public void onSceneReady(SpellPreviewContext context) {
+                context.caster().getFoodData().setFoodLevel(16);
+                context.caster().setHealth(context.caster().getMaxHealth() / 2);
+            }
+        }, "heal", "greater_heal");
+        register(new SpellPreviewAdapter() {
+            @Override
+            public void beforeCast(SpellPreviewContext context) {
+                context.caster().setXRot(21);
+                context.rotateCaster(22);
+            }
+        }, "teleport", "frost_step");
         SpellPreviewAdapters.register(id("echoing_strikes"), followUp(10, 32,
                 context -> context.performPhysicalAttack(4.0F)));
         SpellPreviewAdapters.register(id("invisibility"), followUp(18, 28,
@@ -92,11 +105,17 @@ public final class BuiltinSpellPreviewAdapters {
         SpellPreviewAdapter blockTarget = new SpellPreviewAdapter() {
             @Override
             public Map<BlockPos, BlockState> initialBlocks(SpellPreviewContext context) {
-                return STONE_TARGET_WALL;
+                return StoneWall.BLOCKS;
             }
         };
         // SpectralHammerSpell requires its own mineable block tag; TouchDigSpell requires any harvestable block.
         register(blockTarget, "spectral_hammer", "touch_dig");
+        SpellPreviewAdapters.register(id("chain_lightning"), new SpellPreviewAdapter() {
+            @Override
+            public boolean needsSecondaryTargets() {
+                return true;
+            }
+        });
         SpellPreviewAdapters.register(id("wololo"), new SpellPreviewAdapter() {
             @Override
             public EntityType<? extends LivingEntity> primaryTargetType() {
@@ -110,7 +129,7 @@ public final class BuiltinSpellPreviewAdapters {
             }
 
             @Override
-            public void onSceneReady(SpellPreviewContext context) {
+            public void beforeCast(SpellPreviewContext context) {
                 if (context.primaryTarget() != null) {
                     SummonManager.setOwner(context.primaryTarget(), context.caster());
                 }
@@ -161,12 +180,17 @@ public final class BuiltinSpellPreviewAdapters {
             }
 
             @Override
-            public void beforeRecast(SpellPreviewContext context) {
+            public void beforeCast(SpellPreviewContext context) {
                 if (yawStep != 0.0F) {
-                    context.rotateCaster(yawStep * context.completedCasts());
+                    context.caster().setXRot(20);
+                    context.rotateCaster(yawStep * (context.completedCasts() - 1));
                 }
             }
         };
+    }
+
+    private static final class StoneWall {
+        private static final Map<BlockPos, BlockState> BLOCKS = createStoneTargetWall();
     }
 
     private static Map<BlockPos, BlockState> createStoneTargetWall() {

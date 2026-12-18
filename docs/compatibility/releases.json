@@ -702,5 +702,253 @@
         "required": true
       }
     ]
+  },
+  {
+    "artifact": "alshanexs-familiars",
+    "title": "Alshanex's Familiars",
+    "minecraft": "1.20.1",
+    "modId": "alshanex_familiars",
+    "runtimeVersion": "1.20.1_v4.1.2",
+    "projectDownloads": 6408362,
+    "file": 9762602,
+    "filename": "alshanex_familiars-1.20.1_v4.1.2.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars/files/9762602",
+    "sha256": "f064b070934492f83896471fc51128dedf5f8e1ea2034c12b1bfff5b4a099c24",
+    "dependencies": [
+      {
+        "mod": "forge",
+        "version": "[47,)",
+        "required": true
+      },
+      {
+        "mod": "minecraft",
+        "version": "[1.20.1,1.21)",
+        "required": true
+      },
+      {
+        "mod": "familiarslib",
+        "version": "[1.20.1-1.11,)",
+        "required": true
+      },
+      {
+        "mod": "irons_spellbooks",
+        "version": "[1.20.1-3.16.3,)",
+        "required": true
+      },
+      {
+        "mod": "geckolib",
+        "version": "[4.8.4,)",
+        "required": true
+      },
+      {
+        "mod": "curios",
+        "version": "[5.14.1,)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "artifact": "to-tweaks-irons-spells",
+    "title": "T.O Magic 'n Extras - Iron's Spells Addon",
+    "minecraft": "1.20.1",
+    "modId": "traveloptics",
+    "runtimeVersion": "7.2.0-1.20.1",
+    "projectDownloads": 9557562,
+    "file": 9588270,
+    "filename": "traveloptics-7.2.0-1.20.1.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/to-tweaks-irons-spells/files/9588270",
+    "sha256": "10d88807fbe2228c7d96c2b5f65fe19de627404911e9ea0feb4d1dc878179768",
+    "dependencies": [
+      {
+        "mod": "minecraft",
+        "version": "[1.20.1]",
+        "required": true
+      },
+      {
+        "mod": "irons_spellbooks",
+        "version": "[1.20.1-3.16.2,)",
+        "required": true
+      },
+      {
+        "mod": "cataclysm",
+        "version": "[3.31,)",
+        "required": true
+      },
+      {
+        "mod": "alexscaves",
+        "version": "[2.0.0,)",
+        "required": true
+      },
+      {
+        "mod": "gtbcs_spell_lib",
+        "version": "[2.2.0-1.20.1,)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "artifact": "deeper-and-darker-spellbooks",
+    "title": "Deeper and Darker: Spellbooks",
+    "minecraft": "1.20.1",
+    "modId": "darkermagic",
+    "runtimeVersion": "1.4.0-1.20.1",
+    "projectDownloads": 670864,
+    "file": 9326774,
+    "filename": "darkermagic-1.4.0-1.20.1.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/deeper-and-darker-spellbooks/files/9326774",
+    "sha256": "86d7625ba859b7aaad3f72e4e2d7457dbf90850000996c70724535bfbd8d0665",
+    "dependencies": [
+      {
+        "mod": "forge",
+        "version": "[47,)",
+        "required": true
+      },
+      {
+        "mod": "irons_spellbooks",
+        "version": "[1.20.1-3.15.0,)",
+        "required": true
+      },
+      {
+        "mod": "deeperdarker",
+        "version": "[1.3.3,)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "artifact": "illage-and-spell-age",
+    "title": "Illage and Spell-age: Iron's Spells Addon",
+    "minecraft": "1.20.1",
+    "modId": "ias_spellbooks",
+    "runtimeVersion": "1.5.0-1.20.1",
+    "projectDownloads": 2214110,
+    "file": 9431540,
+    "filename": "ias_spellbooks-1.5.0-1.20.1.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/illage-and-spell-age/files/9431540",
+    "sha256": "bbc8b2783be1af6eada6c7202b34711d0bb1b11f9f8ec02ee58ea8471c6aa53c",
+    "dependencies": [
+      {
+        "mod": "minecraft",
+        "version": "[1.20.1]",
+        "required": true
+      },
+      {
+        "mod": "irons_spellbooks",
+        "version": "[1.20.1-3.16.2,)",
+        "required": true
+      },
+      {
+        "mod": "illageandspillage",
+        "version": "[1.2.8,)",
+        "required": true
+      },
+      {
+        "mod": "gtbcs_spell_lib",
+        "version": "[2.2.0-1.20.1,)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "artifact": "legendary-spellbooks",
+    "title": "Legendary Spellbooks",
+    "minecraft": "1.21.1",
+    "modId": "legendary_spellbooks",
+    "runtimeVersion": "0.4.0",
+    "projectDownloads": 506241,
+    "file": 10053502,
+    "filename": "legendary_spellbooks-neo-1.21.1-0.4.0.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/legendary-spellbooks/files/10053502",
+    "sha256": "85c2c4bbbffe157544875c6660d96ce3f38fcbd31866fc7f0169a3d8522e021c",
+    "dependencies": [
+      {
+        "mod": "neoforge",
+        "version": "[21,)",
+        "required": true
+      },
+      {
+        "mod": "minecraft",
+        "version": "[1.21, 1.21.2)",
+        "required": true
+      },
+      {
+        "mod": "irons_spellbooks",
+        "version": "[1.21.1-3.15.0,)",
+        "required": true
+      },
+      {
+        "mod": "legendary_monsters",
+        "version": "[1.21.1]",
+        "required": true
+      }
+    ]
+  },
+  {
+    "artifact": "cataclysm-spellbooks",
+    "title": "Cataclysm: Spellbooks",
+    "minecraft": "1.21.1",
+    "modId": "cataclysm_spellbooks",
+    "runtimeVersion": "1.1.15-1.21",
+    "projectDownloads": 4299746,
+    "file": 9332055,
+    "filename": "cataclysm_spellbooks-1.1.15-1.21.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/cataclysm-spellbooks/files/9332055",
+    "sha256": "46e66d47204a5e4d68e146b23920255d6958a22b10371f7365716b427c75d290",
+    "dependencies": [
+      {
+        "mod": "neoforge",
+        "version": "[21.1.219,)",
+        "required": true
+      },
+      {
+        "mod": "minecraft",
+        "version": "[1.21.1]",
+        "required": true
+      },
+      {
+        "mod": "azurelib",
+        "version": "[3.1.0,)",
+        "required": true
+      },
+      {
+        "mod": "aces_spell_utils",
+        "version": "[1.1.6,)",
+        "required": true
+      }
+    ]
+  },
+  {
+    "artifact": "alshanexs-familiars",
+    "title": "Alshanex's Familiars",
+    "minecraft": "1.21.1",
+    "modId": "alshanex_familiars",
+    "runtimeVersion": "1.21.1_v5.1",
+    "projectDownloads": 6408362,
+    "file": 9681347,
+    "filename": "alshanex_familiars-1.21.1_v5.1.jar",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/alshanexs-familiars/files/9681347",
+    "sha256": "5044b0c905e73d3c986e395fa0e8c68eff509b4aba6e735c9639bb42d55d86d2",
+    "dependencies": [
+      {
+        "mod": "neoforge",
+        "version": "[21.1.0,)",
+        "required": true
+      },
+      {
+        "mod": "minecraft",
+        "version": "[1.21.1,1.22)",
+        "required": true
+      },
+      {
+        "mod": "familiarslib",
+        "version": "[1.0.0,)",
+        "required": true
+      },
+      {
+        "mod": "irons_spellbooks",
+        "version": "[1.21.1-3.14.0,)",
+        "required": true
+      }
+    ]
   }
 ]

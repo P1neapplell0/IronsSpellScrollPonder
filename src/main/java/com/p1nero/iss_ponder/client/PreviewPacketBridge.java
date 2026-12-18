@@ -12,7 +12,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Replays an allowlist of Iron's built-in client particle packets against the virtual level.
- * Packet indexes and payload layouts are tied to Iron's Spellbooks 3.16.2 and must be re-audited on upgrade.
+ * Visual IDs are independent of the upstream packet registration order.
  * Index 22 maps to BloodSiphonParticlesPacket; its dedicated adapter mirrors
  * ClientSpellCastHelper#handleClientboundBloodSiphonParticles directly in PonderLevel.
  */
@@ -20,6 +20,21 @@ public final class PreviewPacketBridge {
     private static final java.util.Set<Integer> VISUAL_PACKET_TYPES = java.util.Set.of(
             16, 17, 21, 22, 23, 26, 27, 31, 39, 40, 41, 42, 43);
     private static final java.util.Set<Integer> REPLAYED_PACKET_TYPES = new java.util.HashSet<>();
+
+    private static final java.util.Set<java.util.UUID> TRACKED_TARGETS = new java.util.HashSet<>();
+
+    static void clear() {
+        for (var target : TRACKED_TARGETS) {
+            try {
+                GuidingBoltManager.handleClientboundStopTracking(target);
+            } catch (RuntimeException | LinkageError failure) {
+                ISSPonderMod.LOGGER.warn("Failed to stop preview tracking: {}",
+                        com.p1nero.iss_ponder.api.AdapterFailures.cause(failure).toString());
+            }
+        }
+        TRACKED_TARGETS.clear();
+        REPLAYED_PACKET_TYPES.clear();
+    }
 
     private PreviewPacketBridge() {
     }
@@ -40,7 +55,8 @@ public final class PreviewPacketBridge {
             if (REPLAYED_PACKET_TYPES.add(index)) {
                 ISSPonderMod.LOGGER.debug("Replayed Iron preview packet {}", index);
             }
-        } catch (RuntimeException exception) {
+        } catch (RuntimeException | LinkageError exception) {
+            com.p1nero.iss_ponder.api.AdapterFailures.cause(exception);
             ISSPonderMod.LOGGER.debug("Could not replay Iron preview packet {}", index, exception);
         } finally {
             buffer.release();
@@ -48,7 +64,6 @@ public final class PreviewPacketBridge {
     }
 
     private static void decodeVisualPacket(int index, FriendlyByteBuf buffer) {
-        // Indexes follow Iron's Spellbooks 3.16.2 PacketDistributor#register in exact registration order.
         switch (index) {
             case 16 -> ClientSpellCastHelper.handleClientboundTeleport(readPosition(buffer), readPosition(buffer));
             case 17 -> ClientSpellCastHelper.handleClientboundFrostStep(readPosition(buffer), readPosition(buffer));
@@ -66,9 +81,13 @@ public final class PreviewPacketBridge {
                 for (int i = 0; i < count; i++) {
                     projectiles.add(buffer.readInt());
                 }
+                TRACKED_TARGETS.add(target);
                 GuidingBoltManager.handleClientboundStartTracking(target, projectiles);
             }
-            case 42 -> GuidingBoltManager.handleClientboundStopTracking(buffer.readUUID());
+            case 42 -> {
+                var target = buffer.readUUID();
+                if (TRACKED_TARGETS.remove(target)) GuidingBoltManager.handleClientboundStopTracking(target);
+            }
             case 43 -> {
                 Vec3 position = readPosition(buffer);
                 float radius = buffer.readFloat();
