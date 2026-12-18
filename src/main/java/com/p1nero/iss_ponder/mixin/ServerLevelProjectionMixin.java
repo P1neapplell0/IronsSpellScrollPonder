@@ -19,6 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelProjectionMixin {
+    @Inject(method = "tickNonPassenger", at = @At("HEAD"), cancellable = true)
+    private void issPonder$pauseProjection(Entity entity, CallbackInfo callback) {
+        if (PreviewSessionManager.isPausedEntity(entity)) callback.cancel();
+    }
+
     @Inject(method = "sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I", at = @At("HEAD"))
     private <T extends ParticleOptions> void issPonder$forwardParticles(T particle, double x, double y, double z,
                                                                        int count, double xOffset, double yOffset,

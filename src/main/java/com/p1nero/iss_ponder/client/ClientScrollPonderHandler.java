@@ -36,9 +36,9 @@ public final class ClientScrollPonderHandler {
     public static void onTooltip(ItemTooltipEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         ItemStack stack = event.getItemStack();
+        if (event.getEntity() == null || minecraft.screen == null || ClientPreviewController.isPreviewOpen()) return;
         SpellData spellData = getPreviewableSpell(stack);
-        if (event.getEntity() == null || minecraft.screen == null || ClientPreviewController.isPreviewOpen()
-                || spellData == null) {
+        if (spellData == null) {
             return;
         }
 
@@ -77,6 +77,7 @@ public final class ClientScrollPonderHandler {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
+        if (hoveredStack.isEmpty() && !ClientPreviewController.isPending()) return;
         if (ClientPreviewController.isPending() || ClientPreviewController.isPreviewOpen()) {
             holdTicks = 0;
             return;
@@ -99,6 +100,22 @@ public final class ClientScrollPonderHandler {
                 hoveredStack = ItemStack.EMPTY;
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onWorldUnload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() == Minecraft.getInstance().level) {
+            hoveredStack = ItemStack.EMPTY;
+            holdTicks = 0;
+            ClientPreviewController.restoreCamera();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLogout(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        hoveredStack = ItemStack.EMPTY;
+        holdTicks = 0;
+        ClientPreviewController.restoreCamera();
     }
 
     @SubscribeEvent

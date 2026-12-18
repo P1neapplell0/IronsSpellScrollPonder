@@ -1,0 +1,319 @@
+﻿MC / 加载器,模组,模组版本,法术名,完整 ID,游戏内名称,规则类型,变更时间,原因与处理,限定条件,默认路径结论,对照实际适配器,对照等级,对照证据（只记观测，不代表归因）,开启适配实测,开启路径证据,常速回归,对照来源,开启来源,规则类或预期实现
+1.21.1 NeoForge,Ace 法术工具,1.2.7.5-1.21.1,高级法术示例*,aces_spell_utils:example_advanced_spells,spell.aces_spell_utils.example_advanced_spells,通用模拟,—,,,未测：配置禁用,,,,未测,,,,,
+1.21.1 NeoForge,Ace 法术工具,1.2.7.5-1.21.1,高级传送示例*,aces_spell_utils:example_advanced_tp,spell.aces_spell_utils.example_advanced_tp,通用模拟,—,,,未测：配置禁用,,,,未测,,,,,
+1.21.1 NeoForge,Alex 洞穴法术书,1.2.1,震地暴龙之相*,alexs_caves_spellbooks:aspect_of_tremorsaurus,Aspect of Tremorsaurus,附属适配,已有,让目标启用 AI，等待 45 tick 展示恐惧逃跑,总开关＋分项；限定 1.2.1；核对实现类,有专门处理，不计原生,DEFAULT,6,仅完成，未检出可归因效果,附属：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE,audit21,compareall21,net.temporal.alexs_caves_spellbooks.core.spells.nature.AspectOfTremorsaurusSpell
+1.21.1 NeoForge,Alex 洞穴法术书,1.2.1,召唤洞穴角龙*,alexs_caves_spellbooks:summon_grottoceratops,Summon Grottoceratops,通用模拟,—,,,实测原生：召唤,DEFAULT,2,实体 alexs_caves_spellbooks:summoned_grottoceratops,未测,,,audit21,,
+1.21.1 NeoForge,Alex 洞穴法术书,1.2.1,召唤暮蝠*,alexs_caves_spellbooks:summon_vesper,Summon Vesper,通用模拟,—,,,实测原生：召唤,DEFAULT,4,实体 alexs_caves_spellbooks:summoned_vesper,未测,,,audit21,,
+1.21.1 NeoForge,Alshanex 魔宠,未注册,颤栗音符,alshanex_familiars:default_note,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次，末段为黑音符,"总开关＋分项；限定 1.21.1_v5.0,1.21.1_v5.1；核对实现类",未测：未注册,,,,未测,,,,,net.alshanex.alshanex_familiars.spells.DefaultNoteSpell
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,末地浩劫*,alshanex_familiars:end_mayhem,End's Mayhem,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,火拳*,alshanex_familiars:fire_fist,Fire Fist,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 11.84；实体 alshanex_familiars:hiken,未测,,,audit21,,
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,冰河时代*,alshanex_familiars:ice_age,Ice Age,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 52.99,未测,,,audit21,,
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,冰室*,alshanex_familiars:ice_chamber,Ice Chamber,通用模拟,—,,,待核：归因不清,DEFAULT,5,靶怪掉血 14.76,未测,,,audit21,,
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,雷雨*,alshanex_familiars:megido,Electric Rain,通用模拟,—,,,待核：归因不清,DEFAULT,10,"靶怪掉血 29.52；实体 irons_spellbooks:ball_lightning, irons_spellbooks:chain_lightning；常速复测（之前加速：CAST_FAILED）",未测,,,slowExtra21,,
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,暗影召唤,alshanex_familiars:summon_shadows,暗影召唤,通用模拟,—,,,实测原生：召唤,DEFAULT,6,实体 alshanex_familiars:summoned_shadow,未测,,,audit21,,
+1.21.1 NeoForge,Alshanex 魔宠,1.21.1_v5.1,移形换位*,alshanex_familiars:switcheroo,Switcheroo,附属适配,已有,必须是施法者自己的魔宠，换法师宠物并校验主人,"总开关＋分项；限定 1.21.1_v5.0,1.21.1_v5.1；核对实现类",失败：施法未完成,DEFAULT,5,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,附属：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE,slowExtra21,compareall21,net.alshanex.alshanex_familiars.spells.SwitcherooSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,绽裂辉光*,cataclysm_spellbooks:abyss_fireball,Unfolding Coruscation,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,8,实体 cataclysm:ignis_fireball,附属：RENDERED_COMPLETE,"靶怪掉血 368.30；实体 cataclysm:ignis_abyss_fireball, cataclysm:ignis_fireball",,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.fire.AbyssFireballSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,深渊烈火*,cataclysm_spellbooks:abyssal_blast,Abyssal Blast,通用模拟,—,,,实测原生：掉血,DEFAULT,3,"靶怪掉血 72.22；实体 cataclysm:screen_shake, cataclysm_spellbooks:extended_abyss_blast",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,深渊捕食者*,cataclysm_spellbooks:abyssal_predator,Abyssal Predator,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,潮汐之泪*,cataclysm_spellbooks:abyssal_slash,Tidal Tear,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,空袭*,cataclysm_spellbooks:aerial_assault,Aerial Assault,通用模拟,—,,,待核：效果未证实,DEFAULT,10,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,紫晶穿刺*,cataclysm_spellbooks:amethyst_puncture,Amethyst Puncture,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,5,靶怪掉血 4.92,附属：RENDERED_COMPLETE,实体 cataclysm:amethyst_cluster_projectile,,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.nature.AmethystPunctureSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,灰烬吐息*,cataclysm_spellbooks:ashen_breath,Ashen Breath,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 108.00；实体 cataclysm:ashen_breath,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,原子激光*,cataclysm_spellbooks:atomic_laser,Atomic Laser,通用模拟,—,,,实测原生：掉血,DEFAULT,3,"靶怪掉血 211.72；实体 cataclysm:screen_shake, cataclysm_spellbooks:extended_death_laser_beam",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,骸骨风暴*,cataclysm_spellbooks:bone_storm,Bone Storm,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 36.90；实体 cataclysm:blazing_bone,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,彗星阵雨*,cataclysm_spellbooks:comet_shower,Comet Shower,通用模拟,—,,,待核：归因不清,DEFAULT,8,"靶怪掉血 8.89；实体 cataclysm:flame_jet, cataclysm:flare_bomb",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,召唤：紫水晶巨蟹*,cataclysm_spellbooks:conjure_amethyst_crab,Conjure: Amethyst Crab,通用模拟,—,,,待核：归因不清,DEFAULT,1,"靶怪掉血 25.66；实体 cataclysm:flame_jet, cataclysm_spellbooks:summoned_amethyst_crab",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,燃焰援军*,cataclysm_spellbooks:conjure_ignited_reinforcement,Ignited Reinforcements,通用模拟,—,,,待核：归因不清,DEFAULT,3,"靶怪掉血 15.78；实体 cataclysm:flame_jet, cataclysm:flare_bomb, cataclysm_spellbooks:summoned_ignited_berserker, cataclysm_spellbooks:summoned_ignited_revenant",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,召唤：骸龙斗士*,cataclysm_spellbooks:conjure_koboldiator,Conjure: Koboldiator,通用模拟,—,,,待核：归因不清,DEFAULT,1,"靶怪掉血 19.78；实体 cataclysm:flame_jet, cataclysm:flare_bomb, cataclysm_spellbooks:summoned_kobolediator",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,召唤：亡灵仆从*,cataclysm_spellbooks:conjure_thralls,Conjure: Undead Thralls,通用模拟,—,,,待核：归因不清,DEFAULT,10,"靶怪掉血 10.89；实体 cataclysm:flame_jet, cataclysm:flare_bomb, cataclysm_spellbooks:summoned_draugr, cataclysm_spellbooks:summoned_elite_draugr, cataclysm_spellbooks:summoned_royal_draugr",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,构造:徘徊者*,cataclysm_spellbooks:construct_prowler,Construct: Prowler,通用模拟,—,,,实测原生：召唤,DEFAULT,1,实体 cataclysm_spellbooks:summoned_prowler,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,构造:观测者*,cataclysm_spellbooks:construct_watchers,Construct: Watchers,通用模拟,—,,,实测原生：召唤,DEFAULT,5,实体 cataclysm_spellbooks:summoned_watcher,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,未注册,寒冰贯穿者,cataclysm_spellbooks:cryopiercer,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",未测：未注册,,,,未测,,,,,net.acetheeldritchking.cataclysm_spellbooks.spells.ice.CryopiercerSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,诅咒冲锋*,cataclysm_spellbooks:cursed_rush,Cursed Rush,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 cataclysm:phantom_halberd,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,Ddos攻击*,cataclysm_spellbooks:ddos,Distributed Denial of Service,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 cataclysm:screen_shake,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,深水炸弹*,cataclysm_spellbooks:depth_charge,Depth Charge,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 cataclysm:abyss_mine,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,荒漠之风*,cataclysm_spellbooks:desert_winds,Desert Winds,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 39.36；实体 cataclysm:sandstorm_projectile,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,维度裂隙*,cataclysm_spellbooks:dimensional_rift,Dimensional Rift,通用模拟,—,,,实测原生：掉血,DEFAULT,6,靶怪掉血 20.00；实体 cataclysm:dimensional_rift,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,瘫痪猛击*,cataclysm_spellbooks:disabling_swipe,Disabling Swipe,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,附属：RENDERED_COMPLETE,仅完成，未检出可归因效果,,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.DisablingSwipeSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,蜂群攻击*,cataclysm_spellbooks:dos_swarm,DoS Swarm,通用模拟,—,,,待核：归因不清,DEFAULT,5,"实体 cataclysm_spellbooks:summoned_watcher, irons_spellbooks:target_area",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,电磁脉冲*,cataclysm_spellbooks:emp_blast,EMP,通用模拟,—,,,待核：归因不清,DEFAULT,5,"实体 cataclysm:screen_shake, cataclysm_spellbooks:summoned_watcher",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,未注册,终焉裁决,cataclysm_spellbooks:final_rend,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",未测：未注册,,,,未测,,,,,net.acetheeldritchking.cataclysm_spellbooks.spells.blood.FinalRendSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,闪光弹*,cataclysm_spellbooks:flash_bang,Flash Bang,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 cataclysm_spellbooks:flash_bang,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,往昔狂怒*,cataclysm_spellbooks:forgone_rage,Forgone Rage,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,换挡*,cataclysm_spellbooks:gear_shift,Gear Shift,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,引力牵引*,cataclysm_spellbooks:gravitation_pull,Gravitational Pull,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,重力风暴*,cataclysm_spellbooks:gravity_storm,Gravity Storm,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 cataclysm:void_vortex,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,核心升级*,cataclysm_spellbooks:hardware_update,Hardware Update,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,地狱魔刃*,cataclysm_spellbooks:hellish_blade,Hellish Blade,通用模拟,—,,,实测原生：掉血,DEFAULT,5,"靶怪掉血 2.91；实体 cataclysm_spellbooks:blazing_aoe, cataclysm_spellbooks:hellish_blade",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,劫持*,cataclysm_spellbooks:hijack,Hijack,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,腾炎焚葬*,cataclysm_spellbooks:incineration,Incineration,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 70.24；实体 cataclysm:flame_strike,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,炼狱打击*,cataclysm_spellbooks:infernal_strike,Infernal Strike,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 cataclysm_spellbooks:infernal_blade,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,入侵防御系统*,cataclysm_spellbooks:intrusion_prevention_system,Intrusion Prevention System,通用模拟,—,,,待核：效果未证实,DEFAULT,1,实体 irons_spellbooks:target_area,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,激光矢*,cataclysm_spellbooks:laserbolt,Laserbolt,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,10,实体 cataclysm_spellbooks:extended_laser_beam,附属：RENDERED_COMPLETE,靶怪掉血 58.58；实体 cataclysm_spellbooks:extended_laser_beam,,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.LaserboltSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,锁定目标*,cataclysm_spellbooks:lock_on,Lock-On,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果；常速复测（之前加速：CAST_FAILED）,未测,,,slowExtra21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,恶念战场*,cataclysm_spellbooks:malevolent_battlefield,Malevolent Battlefield,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 156.00；实体 cataclysm:phantom_halberd, cataclysm:screen_shake",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,流星喷涌*,cataclysm_spellbooks:meteor_spew,Meteor Spew,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,3,"靶怪掉血 12.18；实体 cataclysm:lava_bomb, cataclysm:screen_shake",附属：RENDERED_COMPLETE,"靶怪掉血 41.18；实体 cataclysm:lava_bomb, cataclysm:screen_shake",,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.fire.MeteorSpewSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,导弹齐射*,cataclysm_spellbooks:missile_launch,Missile Barrage,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果,附属：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.MissileLaunchSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,方碑陨落*,cataclysm_spellbooks:monolith_crash,Monolith Crash,通用模拟,—,,,实测原生：掉血,DEFAULT,8,靶怪掉血 15.74；实体 cataclysm:ancient_desert_stele,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,超载过载*,cataclysm_spellbooks:overcharged,Overcharged,通用模拟,—,,,待核：效果未证实,DEFAULT,1,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,幻影之刃*,cataclysm_spellbooks:phantasmal_blade,Phantasmal Blade,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,10,"靶怪掉血 27.16；实体 cataclysm:axe_blade, cataclysm:screen_shake, irons_spellbooks:earthquake_aoe",附属：RENDERED_COMPLETE,"靶怪掉血 81.48；实体 cataclysm:axe_blade, cataclysm:screen_shake, irons_spellbooks:earthquake_aoe",,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.ice.PhantasmalBladeSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,法老之怒*,cataclysm_spellbooks:pharaohs_wrath,Pharaoh's Wrath,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 cataclysm:sandstorm,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,穿刺骨矛*,cataclysm_spellbooks:piercing_bone,Piercing Bone,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,8,实体 cataclysm:blazing_bone,附属：RENDERED_COMPLETE,靶怪掉血 2.94；实体 cataclysm:blazing_bone,,audit21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.fire.BonePierceSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,窃取*,cataclysm_spellbooks:pilfer,Pilfer,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,未注册,强袭,cataclysm_spellbooks:quick_strike,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",未测：未注册,,,,未测,,,,,net.acetheeldritchking.cataclysm_spellbooks.spells.blood.QuickStrikeSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,重启*,cataclysm_spellbooks:reboot,Reboot,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,机能重构*,cataclysm_spellbooks:rewire,Rewire,附属适配,已有,要求己方召唤物，换为观测者并绑定主人,"总开关＋分项；限定 1.1.14-1.21,1.1.15-1.21；核对实现类",有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果；常速复测（之前加速：CAST_FAILED）,附属：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE,slowExtra21,compareall21,net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.RewireSpell
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,沙暴*,cataclysm_spellbooks:sandstorm,Sandstorm,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 28.00；实体 cataclysm:sandstorm,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,截停*,cataclysm_spellbooks:shutdown,Shutdown,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果；常速复测（之前加速：CAST_FAILED）,未测,,,slowExtra21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,软件更新*,cataclysm_spellbooks:software_update,Software Update,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,召唤：骸龙*,cataclysm_spellbooks:summon_koboleton,Conjure: Koboleton,通用模拟,—,,,实测原生：召唤,DEFAULT,5,实体 cataclysm_spellbooks:summoned_koboleton,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,构装：侦察无人机*,cataclysm_spellbooks:surveillance_drone,Construct: Surveillance Drone,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,地壳震颤*,cataclysm_spellbooks:tectonic_tremble,Tectonic Tremble,通用模拟,—,,,实测原生：掉血,DEFAULT,1,"靶怪掉血 13.28；实体 cataclysm:flame_jet, cataclysm:screen_shake, irons_spellbooks:earthquake_aoe",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,托特之庇护*,cataclysm_spellbooks:thoths_witness,Thoth's Witness,通用模拟,—,,,待核：归因不清,DEFAULT,1,"实体 cataclysm_spellbooks:phantom_ancient_remnant, irons_spellbooks:earthquake_aoe",未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,触腕撕裂*,cataclysm_spellbooks:tidal_grab,Tentacle Laceration,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 29.44；实体 cataclysm:tidal_tentacle,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,深渊激光束*,cataclysm_spellbooks:void_beam,Abyssal Beam,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 cataclysm:abyss_mark；常速复测（之前加速：CAST_FAILED）,未测,,,slowExtra21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,虚空壁垒*,cataclysm_spellbooks:void_bulwark,Void Bulwark,通用模拟,—,,,待核：归因不清,DEFAULT,5,靶怪掉血 24.00；实体 cataclysm:void_rune,未测,,,audit21,,
+1.21.1 NeoForge,灾变法术书,1.1.15-1.21,魔法召唤:虚空符文*,cataclysm_spellbooks:void_rune,Conjure: Void Rune,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 20.00；实体 cataclysm:void_rune,未测,,,audit21,,
+1.21.1 NeoForge,幽暗魔法,1.3.3-1.21.1,召唤幽匿蜈蚣*,darkermagic:summoned_sculk_centipede,Summon Sculk Centipede,通用模拟,—,,,实测原生：召唤,DEFAULT,4,实体 darkermagic:summoned_sculk_centipede,未测,,,audit21,,
+1.21.1 NeoForge,幽暗魔法,1.3.3-1.21.1,召唤幽匿啃咬者*,darkermagic:summoned_sculk_snapper,Summon Sculk Snapper,通用模拟,—,,,实测原生：召唤,DEFAULT,4,实体 darkermagic:summoned_sculk_snapper,未测,,,audit21,,
+1.21.1 NeoForge,幽暗魔法,1.3.3-1.21.1,召唤碎裂者*,darkermagic:summoned_shattered,Summon Shattered,通用模拟,—,,,实测原生：召唤,DEFAULT,4,实体 darkermagic:summoned_shattered,未测,,,audit21,,
+1.21.1 NeoForge,幽暗魔法,1.3.3-1.21.1,召唤监守者*,darkermagic:summoned_warden,Summon Warden,通用模拟,—,,,实测原生：召唤,DEFAULT,1,实体 darkermagic:summoned_warden,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,酸雨*,gametechbcs_spellbooks:acid_rain,Acid Rain,通用模拟,—,,,待核：效果未证实,DEFAULT,3,"实体 gametechbcs_spellbooks:acid_rain_aoe, irons_spellbooks:target_area",未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,空中崩塌*,gametechbcs_spellbooks:aerial_collapse,Aerial Collapse,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,灰烬吐息*,gametechbcs_spellbooks:ashen_breath,Ashen Breath,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 98.40；实体 gametechbcs_spellbooks:ashen_breath,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,星界感知*,gametechbcs_spellbooks:astral_sense,Astral Sense,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,暗幕*,gametechbcs_spellbooks:blackout,Blackout,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 gametechbcs_spellbooks:blackout_anti_magic_field,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,召唤亡灵国王*,gametechbcs_spellbooks:call_forth_the_dead_king,Call Forth The Dead King,通用模拟,—,,,待核：效果未证实,DEFAULT,1,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,猩红骤雨*,gametechbcs_spellbooks:crimson_downpour,Crimson Downpour,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 14.76；实体 gametechbcs_spellbooks:blood_rain_aoe,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,置换*,gametechbcs_spellbooks:displacement,Displacement,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,束缚*,gametechbcs_spellbooks:ensnare,Ensnare,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 gametechbcs_spellbooks:ensnare,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,浴火重生*,gametechbcs_spellbooks:flames_reborn,Flames Reborn,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,余威*,gametechbcs_spellbooks:lingering_strain,Lingering Strain,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,陨石风暴*,gametechbcs_spellbooks:meteor_storm,Meteor Storm,通用模拟,—,,,待核：效果未证实,DEFAULT,6,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,虚无耀斑*,gametechbcs_spellbooks:nullflare,Nullflare,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,总开关＋分项；限定 3.0.0-1.21.1；核对实现类,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,附属：RENDERED_COMPLETE,靶怪掉血 1.00,,audit21,compareall21,com.gametechbc.gametechbcsspellbooks.spells.holy.NullflareSpell
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,心灵飞弹*,gametechbcs_spellbooks:psychic_bolt,Psychic Bolt,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,总开关＋分项；限定 3.0.0-1.21.1；核对实现类,有专门处理，不计原生,DEFAULT,3,仅完成，未检出可归因效果,附属：RENDERED_COMPLETE,实体 gametechbcs_spellbooks:psychic_bolt_projectile,,audit21,compareall21,com.gametechbc.gametechbcsspellbooks.spells.eldritch.PsychicBoltSpell
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,反转*,gametechbcs_spellbooks:reversal,Reversal,附属适配,已有,持铁剑施法后由靶怪反击，触发逆转,总开关＋分项；限定 3.0.0-1.21.1；核对实现类,失败：施法未完成,DEFAULT,3,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,附属：RENDERED_COMPLETE,仅完成，未检出可归因效果,,slowExtra21,compareall21,com.gametechbc.gametechbcsspellbooks.spells.eldritch.ReversalSpell
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,破碎点*,gametechbcs_spellbooks:shatterpoint,Shatterpoint,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 31.49,未测,,,audit21,,
+1.21.1 NeoForge,GTBC 法术书,3.0.0-1.21.1,幻影闪现*,gametechbcs_spellbooks:spectral_blink,Spectral Blink,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,audit21,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,磐土碾袭,gtbcs_geomancy_plus:chunker,磐土碾袭,通用模拟,—,,,失败：上游缺类,DEFAULT,6,ChunkerSpell.onCast:84 缺 GSLScreenShakeEntity；集成服务器崩溃,未测,,,audit21,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,石锥飞弹,gtbcs_geomancy_plus:dripstone_bolt,石锥飞弹,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 gtbcs_geomancy_plus:dripstone_bolt,未测,,,auditMore21,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,侵蚀土砾,gtbcs_geomancy_plus:eroding_boulder,侵蚀土砾,通用模拟,—,,,未测：缺类风险,,,同一旧版地术依赖风险；未发起施法,未测,,,,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,崩地岩刺,gtbcs_geomancy_plus:fissure,崩地岩刺,通用模拟,—,,,未测：缺类风险,,,同一旧版地术依赖风险；未发起施法,未测,,,,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,唤石造柱,gtbcs_geomancy_plus:geo_conductor,唤石造柱,附属适配,已有,首发不展示完整连段；有剩余次数时每 8 tick 复施，最多 12 次,总开关＋分项；限定 1.1.0-1.21.1；核对实现类,有专门处理，不计原生,DEFAULT,3,仅完成，未检出可归因效果,附属：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,com.gametechbc.gtbcs_geomancy_plus.spells.geo.GeoConductorSpell
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,坚壁锢禁,gtbcs_geomancy_plus:petrivise,坚壁锢禁,通用模拟,—,,,未测：缺类风险,,,同一旧版地术依赖风险；未发起施法,未测,,,,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,共振巨柱,gtbcs_geomancy_plus:pillar_of_the_resounding_earth,共振巨柱,通用模拟,—,,,未测：缺类风险,,,同一旧版地术依赖风险；未发起施法,未测,,,,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,漫游飞岩,gtbcs_geomancy_plus:seismic_surf,漫游飞岩,通用模拟,—,,,未测：缺类风险,,,同一旧版地术依赖风险；未发起施法,未测,,,,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,阳炎光线,gtbcs_geomancy_plus:solar_beam,阳炎光线,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 9.63；实体 gtbcs_geomancy_plus:extended_solar_beam,未测,,,auditMore21,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,阳炎天暴,gtbcs_geomancy_plus:solar_storm,阳炎天暴,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,震颤尖峰,gtbcs_geomancy_plus:tremor_spike,震颤尖峰,附属适配,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,总开关＋分项；限定 1.1.0-1.21.1；核对实现类,未测：缺类风险,,,同一旧版地术依赖风险；未发起施法,未测,,,,,com.gametechbc.gtbcs_geomancy_plus.spells.geo.TremorSpikeSpell
+1.21.1 NeoForge,地术扩展,1.1.0-1.21.1,震颤步,gtbcs_geomancy_plus:tremor_step,震颤步,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,奥秘卡牌,hazennstuff:arcane_cards,奥秘卡牌,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 31.00；实体 hazennstuff:club, hazennstuff:heart, hazennstuff:spade",未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,骨箭,hazennstuff:bone_bolt,骨箭,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 10.33；实体 hazennstuff:bone_bolt,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,召唤泰拉棱镜,hazennstuff:call_forth_terraprisma,召唤泰拉棱镜,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 hazennstuff:terraprisma,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,灰烬之步,hazennstuff:cinderous_step,灰烬之步,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,宇宙射弹,hazennstuff:cosmic_bolt,宇宙射弹,通用模拟,—,,,实测原生：掉血,DEFAULT,6,靶怪掉血 8.36；实体 hazennstuff:cosmic_bolt,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,蜘蛛百合,hazennstuff:counterspell_spider_lily,蜘蛛百合,通用模拟,—,,,待核：归因不清,DEFAULT,5,靶怪掉血 34.44；实体 irons_spellbooks:poison_cloud,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,忍法帖•缭乱破魔,hazennstuff:dazzling_obliteration,忍法帖•缭乱破魔,附属适配,已有,首发不展示完整连段；有剩余次数时每 12 tick 复施，最多 3 次,总开关＋分项；限定 1.4.0.14；核对实现类,有专门处理，不计原生,DEFAULT,5,实体 hazennstuff:ningu_demonbane_petalblade,附属：RENDERED_COMPLETE,"靶怪掉血 282.36；实体 hazennstuff:ningu_demonbane_petalblade, hazennstuff:ningu_demonbane_petalblade_shuriken",,auditMore21,compareall21,net.hazen.hazennstuff.Spells.Schools.Lightning.DazzlingObliterationSpell
+1.21.1 NeoForge,Hazen,1.4.0.14,死刑判决,hazennstuff:death_sentence,死刑判决,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 12.60；实体 hazennstuff:death_sentence,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,龙之陨石,hazennstuff:endraconic_meteor,龙之陨石,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 hazennstuff:endraconic_meteor,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,能量爆发,hazennstuff:energy_burst,能量爆发,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 21.25,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,永恒彗星连射,hazennstuff:evercomet_barrage,永恒彗星连射,通用模拟,—,,,实测原生：掉血,DEFAULT,6,靶怪掉血 123.98；实体 hazennstuff:evercomet,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,烈火飞刀,hazennstuff:fiery_dagger,烈火飞刀,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 hazennstuff:fiery_dagger_magic_projectile,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,黄金雨,hazennstuff:golden_shower,黄金雨,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 hazennstuff:ichor_stream,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,雹灾,hazennstuff:hailstorm,雹灾,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 51.18；实体 hazennstuff:ice_chunk_a, hazennstuff:ice_chunk_b, hazennstuff:ice_chunk_c",未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,角贝猛击,hazennstuff:horn_shell,角贝猛击,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 4.92；实体 hazennstuff:horn_shell,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,高压水箭,hazennstuff:hydrobullet,高压水箭,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 hazennstuff:hydrobullet,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,冰箭,hazennstuff:ice_arrow,冰箭,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 19.68；实体 hazennstuff:ice_arrow, hazennstuff:ice_cloud",未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,等离子斩击,hazennstuff:ionic_slash,等离子斩击,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,月光之吻,hazennstuff:moonkissed,月光之吻,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,永夜斩击,hazennstuff:nights_edge_strike,永夜斩击,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 hazennstuff:nights_edge_after_slash,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,招架,hazennstuff:parry,招架,通用模拟,—,,,待核：效果未证实,DEFAULT,1,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,棱镜位移,hazennstuff:prismatic_shift,棱镜位移,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,利刃台风,hazennstuff:razorblade_typhoon,利刃台风,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 4.92；实体 hazennstuff:razorblade_typhoon,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,灼热斩击,hazennstuff:scorching_slash,灼热斩击,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 13.12,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,暗影掠夺者,hazennstuff:shadow_reaver,暗影掠夺者,通用模拟,—,,,实测原生：掉血,DEFAULT,6,靶怪掉血 34.44,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,碎剑斩,hazennstuff:shard_sword,碎剑斩,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,星射,hazennstuff:shooting_star,星射,通用模拟,—,,,待核：效果未证实,DEFAULT,10,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,灵魂火弹*,hazennstuff:soul_flame_bolt,Soul Flame Bolt,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 15.19；实体 hazennstuff:soul_flame_bolt,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,灵魂烈焰击*,hazennstuff:soul_flaming_strike,Soul Flaming Strike,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,灵魂追寻者,hazennstuff:soul_seekers,灵魂追寻者,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 11.07；实体 hazennstuff:soul_seeker,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,光谱斧,hazennstuff:spectral_axe,光谱斧,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 hazennstuff:spectral_axe,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,注射器齐射,hazennstuff:syringe_barrage,注射器齐射,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 26.60,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,泰拉棱镜飞击,hazennstuff:terraprismic_barrage,泰拉棱镜飞击,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 15.74,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,荆棘飞轮,hazennstuff:thorn_chakram,荆棘飞轮,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 9.35；实体 hazennstuff:thorn_chakram,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,三叉戟喷流,hazennstuff:trident_jetstream,三叉戟喷流,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 115.72；实体 hazennstuff:trident_jetstream,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,暗影位移,hazennstuff:umbrashift_barrage,暗影位移,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 hazennstuff:shadow_dagger,未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,呕心沥血,hazennstuff:violent_regurgitation,呕心沥血,通用模拟,—,,,实测原生：掉血,DEFAULT,5,"靶怪掉血 29.52；实体 hazennstuff:flesh_chunk, hazennstuff:flesh_piece",未测,,,auditMore21,,
+1.21.1 NeoForge,Hazen,1.4.0.14,水弹,hazennstuff:water_bolt,水弹,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 8.27；实体 hazennstuff:water_bolt,未测,,,auditMore21,,
+1.21.1 NeoForge,Illage and Spell-age,未注册,万手涌现*,ias_spellbooks:handemic,—,未匹配规则,已有,旧版缺 OwnerGetter 会在召唤时崩溃，缺类时只显示说明；不限制 1.5.0,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.iasspellbooks.spells.evocation.HandemicSpell
+1.21.1 NeoForge,Illage and Spell-age,未注册,灵魂之选*,ias_spellbooks:spirits_chosen,—,未匹配规则,已有,旧版缺 OwnerGetter 会在召唤时崩溃，缺类时只显示说明；不限制 1.5.0,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.iasspellbooks.spells.blood.SpiritsChosenSpell
+1.21.1 NeoForge,Illage and Spell-age,未注册,毒性重生*,ias_spellbooks:venomous_reborn,—,未匹配规则,已有,旧版缺 OwnerGetter 会在召唤时崩溃，缺类时只显示说明；不限制 1.5.0,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.iasspellbooks.spells.eldritch.VenomousRebornSpell
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,深渊庇佑,irons_spellbooks:abyssal_shroud,深渊庇佑,内置适配,已有,让靶怪打施法者以触发闪避,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,3,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,腐蚀喷吐,irons_spellbooks:acid_orb,腐蚀喷吐,通用模拟,—,,,待核：效果未证实,DEFAULT,8,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,猩红刺狱,irons_spellbooks:acupuncture,猩红刺狱,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 26.88,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,天使之翼,irons_spellbooks:angel_wing,天使之翼,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,奥术镣铐,irons_spellbooks:arcane_shackle,奥术镣铐,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 irons_spellbooks:ender_chain,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,万箭齐发,irons_spellbooks:arrow_volley,万箭齐发,通用模拟,—,,,实测原生：掉血,DEFAULT,6,"靶怪掉血 11.52；实体 irons_spellbooks:arrow_volley, irons_spellbooks:small_magic_arrow",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,飞升,irons_spellbooks:ascension,飞升,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 minecraft:lightning_bolt,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,闪电球,irons_spellbooks:ball_lightning,闪电球,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 9.35；实体 irons_spellbooks:ball_lightning,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,黑洞,irons_spellbooks:black_hole,黑洞,通用模拟,—,,,待核：效果未证实,DEFAULT,6,实体 irons_spellbooks:black_hole,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,烈焰风暴,irons_spellbooks:blaze_storm,烈焰风暴,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 117.88；实体 irons_spellbooks:small_fireball,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,生命祝福,irons_spellbooks:blessing_of_life,生命祝福,通用模拟,—,,,待核：效果未证实,DEFAULT,10,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,枯萎术,irons_spellbooks:blight,枯萎术,内置适配,已有,让被诅咒目标反击，展示伤害削弱,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果；常速复测（之前加速：CAST_FAILED）,内置：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE,normalOff21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,暴风雪,irons_spellbooks:blizzard,暴风雪,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 irons_spellbooks:blizzard_aoe,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,猩红之刺,irons_spellbooks:blood_needles,猩红之刺,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 irons_spellbooks:blood_needle,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,猩红斩击,irons_spellbooks:blood_slash,猩红斩击,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 13.78；实体 irons_spellbooks:blood_slash,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,血步,irons_spellbooks:blood_step,血步,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,烈焰冲锋,irons_spellbooks:burning_dash,烈焰冲锋,通用模拟,—,,,待核：效果未证实,DEFAULT,10,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,苦力怕之环,irons_spellbooks:chain_creeper,苦力怕之环,通用模拟,—,,,实测原生：掉血,DEFAULT,6,靶怪掉血 17.33；实体 irons_spellbooks:creeper_head,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,连锁闪电,irons_spellbooks:chain_lightning,连锁闪电,内置适配,本轮新增,默认只有一靶，额外放两只僵尸演示跳跃,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,10,靶怪掉血 14.76；实体 irons_spellbooks:chain_lightning；常速复测（之前加速：RENDERED_COMPLETE）,内置：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE；常速独立场景：RENDERED_COMPLETE；三靶合计 44.28,normalOff21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,超负荷,irons_spellbooks:charge,超负荷,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,净化,irons_spellbooks:cleanse,净化,通用模拟,—,,,待核：效果未证实,DEFAULT,1,实体 irons_spellbooks:target_area,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,再生云域,irons_spellbooks:cloud_of_regeneration,再生云域,投影专用,已有,再生云粒子,通用投影始终可用,未测：配置禁用,UNKNOWN,5,MISSING_OR_DISABLED_SPELL,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,刺骨寒风,irons_spellbooks:cone_of_cold,刺骨寒风,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 77.26；实体 irons_spellbooks:cone_of_cold,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,法术反制,irons_spellbooks:counterspell,法术反制,内置适配,已有,预放静止魔法箭作为反制对象,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,1,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,实体 irons_spellbooks:magic_arrow,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,嗜血啃咬,irons_spellbooks:devour,嗜血啃咬,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 14.76；实体 irons_spellbooks:devour_jaw,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,神圣打击,irons_spellbooks:divine_smite,神圣打击,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,龙息,irons_spellbooks:dragon_breath,龙息,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 106.76；实体 irons_spellbooks:dragon_breath, irons_spellbooks:dragon_breath_pool",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,地震,irons_spellbooks:earthquake,地震,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 4.18；实体 irons_spellbooks:earthquake_aoe,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,回响打击,irons_spellbooks:echoing_strikes,回响打击,内置适配,已有,增益后补一次近战以触发回响,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,靶怪掉血 9.33；实体 irons_spellbooks:echoing_sword,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,邪术冲击波,irons_spellbooks:eldritch_blast,邪术冲击波,内置适配,已有,连发弹体，间隔 8 tick，最多 12 次,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,靶怪掉血 44.28；实体 irons_spellbooks:eldritch_blast,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,电刑,irons_spellbooks:electrocute,电刑,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 25.09；实体 irons_spellbooks:electrocute,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,末影闪避,irons_spellbooks:evasion,末影闪避,内置适配,已有,让靶怪打施法者以触发闪现,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,唤魔尖牙,irons_spellbooks:fang_strike,唤魔尖牙,投影专用,已有,獠牙攻击时序依赖实体事件 4,通用投影始终可用,有专门处理，不计原生,DEFAULT,10,靶怪掉血 14.76；实体 minecraft:evoker_fangs,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,尖牙漩涡,irons_spellbooks:fang_swirl,尖牙漩涡,投影专用,已有,獠牙攻击时序依赖实体事件 4,通用投影始终可用,有专门处理，不计原生,DEFAULT,8,"靶怪掉血 28.78；实体 irons_spellbooks:fang_swirl, minecraft:evoker_fangs",未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,尖牙之环,irons_spellbooks:fang_ward,尖牙之环,投影专用,已有,獠牙攻击时序依赖实体事件 4,通用投影始终可用,有专门处理，不计原生,DEFAULT,8,靶怪掉血 14.76；实体 minecraft:evoker_fangs,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,爆裂炽焰箭,irons_spellbooks:fire_arrow,爆裂炽焰箭,投影专用,已有,跟踪通道转发火焰爆炸,通用投影始终可用,有专门处理，不计原生,DEFAULT,10,靶怪掉血 19.68,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,火焰吐息,irons_spellbooks:fire_breath,火焰吐息,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 78.26；实体 irons_spellbooks:fire_breath,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,火球术,irons_spellbooks:fireball,火球术,投影专用,已有,跟踪通道转发火焰爆炸,通用投影始终可用,有专门处理，不计原生,DEFAULT,5,靶怪掉血 28.40；实体 irons_spellbooks:fireball；常速复测（之前加速：RENDERED_COMPLETE）,默认：RENDERED_COMPLETE,靶怪掉血 28.40,常速蓄力 0，命中 28.40，重播归零,normalOff21,compareall21,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,火焰箭,irons_spellbooks:firebolt,火焰箭,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 12.33；实体 irons_spellbooks:firebolt,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,烟火四射,irons_spellbooks:firecracker,烟火四射,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 12.79,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,萤火虫群,irons_spellbooks:firefly_swarm,萤火虫群,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 14.76；实体 irons_spellbooks:firefly_swarm,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,炽焰追踪弹幕,irons_spellbooks:flaming_barrage,炽焰追踪弹幕,内置适配,已有,追踪弹幕，间隔 8 tick，最多 12 次,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,靶怪掉血 11.82；实体 irons_spellbooks:small_fireball；常速复测（之前加速：RENDERED_COMPLETE）,内置：RENDERED_COMPLETE,靶怪掉血 56.15；实体 irons_spellbooks:small_fireball,常速独立场景：RENDERED_COMPLETE；6 次掉血共 34.49,normalOff21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,炽焰斩击,irons_spellbooks:flaming_strike,炽焰斩击,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,神圣守护,irons_spellbooks:fortify,神圣守护,投影专用,已有,吸收与区域强化粒子,通用投影始终可用,有专门处理，不计原生,DEFAULT,10,实体 irons_spellbooks:target_area,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,霜步,irons_spellbooks:frost_step,霜步,投影专用,已有,冰霜步粒子双端点重定位,通用投影始终可用,有专门处理，不计原生,DEFAULT,8,实体 irons_spellbooks:frozen_humanoid,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,霜噬,irons_spellbooks:frostbite,霜噬,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,冰浪,irons_spellbooks:frostwave,冰浪,投影专用,已有,冲击波粒子转发,通用投影始终可用,有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,暴食,irons_spellbooks:gluttony,暴食,内置适配,已有,吃熟牛肉以触发法力恢复,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,引力分裂,irons_spellbooks:gravity_fissure,引力分裂,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 irons_spellbooks:black_hole,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,强效治疗,irons_spellbooks:greater_heal,强效治疗,投影专用,已有,治疗粒子,通用投影始终可用,有专门处理，不计原生,DEFAULT,1,仅完成，未检出可归因效果,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,曳光弹,irons_spellbooks:guiding_bolt,曳光弹,内置适配,已有,标记后发射偏轴魔法箭，展示追踪；标记追踪开始与结束消息,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,10,靶怪掉血 7.38,内置：RENDERED_COMPLETE,靶怪掉血 7.38；实体 irons_spellbooks:guiding_bolt,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,呼啸之风,irons_spellbooks:gust,呼啸之风,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 irons_spellbooks:gust,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,急迫,irons_spellbooks:haste,急迫,通用模拟,—,,,待核：效果未证实,DEFAULT,4,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,治疗,irons_spellbooks:heal,治疗,投影专用,已有,治疗粒子,通用投影始终可用,有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,治愈之环,irons_spellbooks:healing_circle,治愈之环,通用模拟,—,,,待核：效果未证实,DEFAULT,10,"实体 irons_spellbooks:healing_aoe, irons_spellbooks:target_area",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,止心术,irons_spellbooks:heartstop,止心术,内置适配,已有,保护期间受伤并移除效果，结算暂存伤害,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,焰涌,irons_spellbooks:heat_surge,焰涌,投影专用,已有,冲击波粒子转发,通用投影始终可用,有专门处理，不计原生,DEFAULT,6,靶怪掉血 3.00,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,霜降,irons_spellbooks:ice_block,霜降,通用模拟,—,,,实测原生：掉血,DEFAULT,6,靶怪掉血 11.81；实体 irons_spellbooks:ice_block_projectile,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,冰霜尖刺,irons_spellbooks:ice_spikes,冰霜尖刺,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 irons_spellbooks:ice_spike,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,冰霜之墓,irons_spellbooks:ice_tomb,冰霜之墓,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 irons_spellbooks:ice_tomb,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,冰锥,irons_spellbooks:icicle,冰锥,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 10.33；实体 irons_spellbooks:icicle,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,隐身术,irons_spellbooks:invisibility,隐身术,内置适配,已有,近战触发隐身解除,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,6,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,靶怪掉血 1.92,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,落雷,irons_spellbooks:lightning_bolt,落雷,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 27.55,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,雷鸣长枪,irons_spellbooks:lightning_lance,雷鸣长枪,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 31.49,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,苦力怕迫击炮,irons_spellbooks:lob_creeper,苦力怕迫击炮,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 9.36,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,魔法箭,irons_spellbooks:magic_arrow,魔法箭,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 27.55；实体 irons_spellbooks:magic_arrow；常速复测（之前加速：RENDERED_COMPLETE）,未测,,,normalOff21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,魔法飞弹,irons_spellbooks:magic_missile,魔法飞弹,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 10.33,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,岩浆炸弹,irons_spellbooks:magma_bomb,岩浆炸弹,通用模拟,—,,,实测原生：掉血,DEFAULT,8,靶怪掉血 18.49；实体 irons_spellbooks:fire_field,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,橡肤,irons_spellbooks:oakskin,橡肤,内置适配,已有,靶怪攻击施法者以触发减伤；树皮粒子,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,位面视觉,irons_spellbooks:planar_sight,位面视觉,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,口袋维度,irons_spellbooks:pocket_dimension,口袋维度,信息保护,已有,跨维度并写入持久管理器；仅显示说明,内置注册，不受附属开关影响,未测：安全限制,com.p1nero.iss_ponder.api.SafePreviewAdapter,1,SKIPPED_BY_SAFETY_POLICY,未测,,,auditMore21,,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,毒箭射击,irons_spellbooks:poison_arrow,毒箭射击,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 23.84；实体 irons_spellbooks:poison_cloud,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,毒雾喷射,irons_spellbooks:poison_breath,毒雾喷射,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 76.26；实体 irons_spellbooks:poison_breath,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,毒液飞溅,irons_spellbooks:poison_splash,毒液飞溅,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 23.22；实体 irons_spellbooks:poison_cloud, irons_spellbooks:poison_splash",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,传送门,irons_spellbooks:portal,传送门,信息保护,已有,创建持久传送门及配对状态；仅显示说明,内置注册，不受附属开关影响,未测：安全限制,com.p1nero.iss_ponder.api.SafePreviewAdapter,3,SKIPPED_BY_SAFETY_POLICY,未测,,,auditMore21,,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,驱役亡灵,irons_spellbooks:raise_dead,驱役亡灵,通用模拟,—,,,实测原生：召唤,DEFAULT,6,"实体 irons_spellbooks:summoned_skeleton, irons_spellbooks:summoned_zombie；常速复测（之前加速：RENDERED_COMPLETE）",未测,,,normalOff21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,地狱浮现,irons_spellbooks:raise_hell,地狱浮现,内置适配,已有,连续布置火焰，间隔 10 tick，最多 12 次,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,靶怪掉血 14.76；实体 irons_spellbooks:fire_eruption,内置：RENDERED_COMPLETE,靶怪掉血 47.30；实体 irons_spellbooks:fire_eruption,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,冰霜射线,irons_spellbooks:ray_of_frost,冰霜射线,投影专用,已有,额外生成数据同步光束长度,通用投影始终可用,有专门处理，不计原生,DEFAULT,5,实体 irons_spellbooks:ray_of_frost,未测,,常速中文搜索切换，首击 17.71，后续累计 18.71,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,血吸光束,irons_spellbooks:ray_of_siphoning,血吸光束,投影专用,已有,专用吸血光束、粒子与端点,通用投影始终可用,有专门处理，不计原生,DEFAULT,10,靶怪掉血 35.18,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,回溯,irons_spellbooks:recall,回溯,信息保护,已有,依赖存档位置传送；仅显示说明,内置注册，不受附属开关影响,未测：安全限制,com.p1nero.iss_ponder.api.SafePreviewAdapter,1,SKIPPED_BY_SAFETY_POLICY,未测,,,auditMore21,,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,纠缠根须,irons_spellbooks:root,纠缠根须,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 irons_spellbooks:root,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,献祭,irons_spellbooks:sacrifice,献祭,内置适配,已有，本轮修正归属时机,换为召唤僵尸；在施法校验前设置主人，供献祭判定,内置注册，不受附属开关影响,失败：施法未完成,DEFAULT,5,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,内置：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE；常速独立场景：RENDERED_COMPLETE,slowExtra21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,替罪羊,irons_spellbooks:scapegoat,替罪羊,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 irons_spellbooks:scapegoat,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,灼烧,irons_spellbooks:scorch,灼烧,通用模拟,—,,,实测原生：掉血,DEFAULT,10,"靶怪掉血 24.84；实体 irons_spellbooks:fire_field, irons_spellbooks:target_area",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,幽匿之触,irons_spellbooks:sculk_tentacles,幽匿之触,通用模拟,—,,,实测原生：掉血,DEFAULT,4,靶怪掉血 23.62；实体 irons_spellbooks:sculk_tentacle,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,暗影斩击,irons_spellbooks:shadow_slash,暗影斩击,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 8.86,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,护盾术,irons_spellbooks:shield,护盾术,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 irons_spellbooks:shield,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,震荡波,irons_spellbooks:shockwave,震荡波,通用模拟,—,,,实测原生：掉血,DEFAULT,8,靶怪掉血 15.01,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,迟缓,irons_spellbooks:slow,迟缓,通用模拟,—,,,待核：效果未证实,DEFAULT,4,仅完成，未检出可归因效果；常速复测（之前加速：CAST_FAILED）,未测,,,normalOff21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,雪球术,irons_spellbooks:snowball,雪球术,通用模拟,—,,,待核：效果未证实,DEFAULT,5,"实体 irons_spellbooks:frost_field, irons_spellbooks:snowball",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,音爆,irons_spellbooks:sonic_boom,音爆,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 35.42,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,幽冥锤,irons_spellbooks:spectral_hammer,幽冥锤,内置适配,已有,预置可开采的 5×5 石墙供锤击,内置注册，不受附属开关影响,失败：施法未完成,DEFAULT,5,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,内置：RENDERED_COMPLETE,实体 irons_spellbooks:spectral_hammer,,slowExtra21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,蛛毒之相,irons_spellbooks:spider_aspect,蛛毒之相,内置适配,已有,目标先中毒，再近战触发额外伤害,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,8,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,靶怪掉血 3.94,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,星海落瀑,irons_spellbooks:starfall,星海落瀑,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 100.37；实体 irons_spellbooks:comet,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,践踏,irons_spellbooks:stomp,践踏,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 15.74；实体 irons_spellbooks:stomp_aoe,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,召唤末影箱,irons_spellbooks:summon_ender_chest,召唤末影箱,通用模拟,—,,,待核：效果未证实,DEFAULT,1,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,召唤骏马,irons_spellbooks:summon_horse,召唤骏马,通用模拟,—,,,实测原生：召唤,DEFAULT,5,实体 irons_spellbooks:spectral_steed,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,召唤北极熊,irons_spellbooks:summon_polar_bear,召唤北极熊,通用模拟,—,,,实测原生：召唤,DEFAULT,10,实体 irons_spellbooks:summoned_polar_bear,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,召唤利剑,irons_spellbooks:summon_swords,召唤利剑,通用模拟,—,,,实测原生：召唤,DEFAULT,5,"实体 irons_spellbooks:summoned_claymore, irons_spellbooks:summoned_rapier, irons_spellbooks:summoned_sword",未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,召唤恼鬼,irons_spellbooks:summon_vex,召唤恼鬼,通用模拟,—,,,实测原生：召唤,DEFAULT,5,实体 irons_spellbooks:summoned_vex,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,烈阳射线,irons_spellbooks:sunbeam,烈阳射线,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 25.09；实体 irons_spellbooks:sunbeam,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,念力,irons_spellbooks:telekinesis,念力,通用模拟,—,,,待核：效果未证实,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,传送术,irons_spellbooks:teleport,传送术,投影专用,已有,传送粒子双端点重定位,通用投影始终可用,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,未测,,,auditMore21,,PreviewPacketBridge / PreviewProjection
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,投掷,irons_spellbooks:throw,投掷,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 4.92,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,未注册,雷霆步*,irons_spellbooks:thunder_step,—,未匹配规则,已有,等待雷球飞行，24 tick 后再施放，最多 3 次,内置注册，不受附属开关影响,未测：未注册,,,,未测,,,,,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,雷暴,irons_spellbooks:thunderstorm,雷暴,通用模拟,—,,,待核：效果未证实,DEFAULT,8,实体 irons_spellbooks:lightning_strike,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,点石成掘,irons_spellbooks:touch_dig,点石成掘,内置适配,已有,预置 5×5 石墙供采掘,内置注册，不受附属开关影响,失败：施法未完成,DEFAULT,3,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,内置：RENDERED_COMPLETE,实体 minecraft:item,,slowExtra21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,伏特打击,irons_spellbooks:volt_strike,伏特打击,内置适配,已有,向靶怪移动以触发碰撞,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,10,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,火墙术,irons_spellbooks:wall_of_fire,火墙术,内置适配,已有,每 8 tick 转向 24° 再放锚点，最多 4 次,内置注册，不受附属开关影响,有专门处理，不计原生,DEFAULT,5,仅完成，未检出可归因效果,内置：RENDERED_COMPLETE,仅完成，未检出可归因效果,,auditMore21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,圣灵,irons_spellbooks:wisp,圣灵,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 13.78；实体 irons_spellbooks:wisp；常速复测（之前加速：CAST_FAILED）,未测,,,normalOff21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,凋灵之首,irons_spellbooks:wither_skull,凋灵之首,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 10.33,未测,,,auditMore21,,
+1.21.1 NeoForge,铁魔法,1.21.1-3.16.4,变色术*,irons_spellbooks:wololo,Wololo,内置适配,已有,换成可染色的羊,内置注册，不受附属开关影响,失败：施法未完成,DEFAULT,1,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,内置：CAST_FAILED,CAST_FAILED,normal21 常速开启：RENDERED_COMPLETE；常速独立场景：RENDERED_COMPLETE,slowExtra21,compareall21,BuiltinSpellPreviewAdapters
+1.21.1 NeoForge,传说法术书,0.4.0,伏击荆棘,legendary_spellbooks:ambush_thorns,伏击荆棘,通用模拟,—,,,待核：效果未证实,DEFAULT,10,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,湮灭箭,legendary_spellbooks:annihilation_arrow,湮灭箭,通用模拟,—,,,实测原生：掉血,DEFAULT,8,"靶怪掉血 42.80；实体 legendary_spellbooks:spell_annihilation_explosion, legendary_spellbooks:spell_small_annihilation_bomb",未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,湮灭光束,legendary_spellbooks:annihilation_beam,湮灭光束,通用模拟,—,,,待核：归因不清,DEFAULT,3,"靶怪掉血 219.60；实体 legendary_monsters:camera_shake, legendary_spellbooks:spell_annihilation_beam, legendary_spellbooks:spell_annihilation_explosion, legendary_spellbooks:spell_small_annihilation_bomb",未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,湮灭炸弹,legendary_spellbooks:annihilation_bomb,湮灭炸弹,通用模拟,—,,,待核：效果未证实,DEFAULT,6,实体 legendary_spellbooks:spell_annihilation_bomb,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,湮灭泉涌,legendary_spellbooks:annihilation_geyser,湮灭泉涌,附属适配,已有,拒绝指令施法，改用法术书并装备湮灭协议，等待 65 tick,"总开关＋分项；限定 0.3.2,0.4.0；核对实现类",失败：施法未完成,DEFAULT,1,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,附属：RENDERED_COMPLETE,"靶怪掉血 216.50；实体 legendary_monsters:annihilation_ground_nuke_strike, legendary_monsters:annihilation_portal, legendary_monsters:camera_shake",,slowExtra21,compareall21,dev.higurashi.legendary_spellbooks.common.spells.annihilation.AnnihilationGeyserSpell
+1.21.1 NeoForge,传说法术书,0.4.0,湮灭共振,legendary_spellbooks:annihilation_resonance,湮灭共振,附属适配,已有,持铁剑模拟下落暴击，触发共振,"总开关＋分项；限定 0.3.2,0.4.0；核对实现类",有专门处理，不计原生,DEFAULT,6,仅完成，未检出可归因效果,附属：RENDERED_COMPLETE,靶怪掉血 6.64,,auditMore21,compareall21,dev.higurashi.legendary_spellbooks.common.spells.annihilation.AnnihilationResonanceSpell
+1.21.1 NeoForge,传说法术书,0.4.0,湮灭冲击波,legendary_spellbooks:annihilation_shockwave,湮灭冲击波,通用模拟,—,,,实测原生：掉血,DEFAULT,6,"靶怪掉血 47.72；实体 legendary_monsters:camera_shake, legendary_monsters:green_flame_strike",未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,云轨,legendary_spellbooks:cloud_rail,云轨,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 legendary_spellbooks:spell_cloud,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,云环,legendary_spellbooks:cloud_ring,云环,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 13.78；实体 legendary_spellbooks:spell_cloud,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,覆灭王朝军团,legendary_spellbooks:collapsed_kingdoms_legion,覆灭王朝军团,通用模拟,—,,,实测原生：召唤,DEFAULT,3,"实体 legendary_spellbooks:summoned_fractured_apostle, legendary_spellbooks:summoned_haunted_guard, legendary_spellbooks:summoned_haunted_knight",未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,积云冲击,legendary_spellbooks:cumulo_charge,积云冲击,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 25.58；实体 legendary_spellbooks:cumulo_charge,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,天穹激光,legendary_spellbooks:energy_beam,天穹激光,附属适配,已有,拒绝指令施法，改用法术书并等待 80 tick,"总开关＋分项；限定 0.3.2,0.4.0；核对实现类",失败：施法未完成,DEFAULT,3,CAST_FAILED；常速复测（之前加速：CAST_FAILED）,附属：RENDERED_COMPLETE,"靶怪掉血 226.20；实体 legendary_monsters:camera_shake, legendary_monsters:energy_beam",,slowExtra21,compareall21,dev.higurashi.legendary_spellbooks.common.spells.lightning.EnergyBeamSpell
+1.21.1 NeoForge,传说法术书,0.4.0,噬焰术,legendary_spellbooks:flame_eater,噬焰术,附属适配,已有,首发不展示完整连段；有剩余次数时每 5 tick 复施，最多 12 次,"总开关＋分项；限定 0.3.2,0.4.0；核对实现类",有专门处理，不计原生,DEFAULT,6,仅完成，未检出可归因效果；常速复测（之前加速：CAST_FAILED）,附属：RENDERED_COMPLETE,靶怪掉血 123.00；实体 legendary_spellbooks:spell_fire_column,,slowExtra21,compareall21,dev.higurashi.legendary_spellbooks.common.spells.fire.FlameEaterSpell
+1.21.1 NeoForge,传说法术书,0.4.0,烈焰环射,legendary_spellbooks:flame_sector,烈焰环射,通用模拟,—,,,待核：归因不清,DEFAULT,4,靶怪掉血 94.46；实体 legendary_spellbooks:spell_fire_column,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,淬焰冲刺,legendary_spellbooks:flameborn_drift,淬焰冲刺,通用模拟,—,,,待核：效果未证实,DEFAULT,7,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,化石狂怒,legendary_spellbooks:fossilized_fury,化石狂怒,通用模拟,—,,,实测原生：召唤,DEFAULT,6,实体 legendary_spellbooks:summoned_skeloraptor,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,冰川喷发,legendary_spellbooks:glacier_eruption,冰川喷发,通用模拟,—,,,实测原生：掉血,DEFAULT,7,靶怪掉血 17.71；实体 legendary_monsters:ice_spike,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,冰川环爆,legendary_spellbooks:glacier_ringburst,冰川环爆,通用模拟,—,,,待核：效果未证实,DEFAULT,4,实体 legendary_monsters:ice_spike,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,猩红血戟,legendary_spellbooks:hematite_trishula,猩红血戟,通用模拟,—,,,实测原生：掉血,DEFAULT,3,靶怪掉血 204.80；实体 legendary_monsters:soul_pillar_explosion,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,雨云阵列,legendary_spellbooks:nimbus_array,雨云阵列,通用模拟,—,,,待核：效果未证实,DEFAULT,7,实体 legendary_monsters:lightning_strike,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,蔓生冲击波,legendary_spellbooks:overgrown_shockwave,蔓生冲击波,附属适配,已有,石质大地面供冲击波延伸，间隔 8 tick 复施，最多 6 次,"总开关＋分项；限定 0.3.2,0.4.0；核对实现类",有专门处理，不计原生,DEFAULT,4,实体 legendary_spellbooks:spell_poisonous_shockwave,附属：RENDERED_COMPLETE,靶怪掉血 125.95；实体 legendary_spellbooks:spell_poisonous_shockwave,,auditMore21,compareall21,dev.higurashi.legendary_spellbooks.common.spells.nature.OvergrownShockwaveSpell
+1.21.1 NeoForge,传说法术书,0.4.0,堕落魂刃,legendary_spellbooks:possessed_soul_blade,堕落魂刃,通用模拟,—,,,待核：效果未证实,DEFAULT,4,"实体 legendary_monsters:camera_shake, legendary_monsters:underground_soul_blade",未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,恶魔之翼,legendary_spellbooks:possessed_wing,恶魔之翼,通用模拟,—,,,待核：效果未证实,DEFAULT,2,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,四重龙卷风,legendary_spellbooks:quad_tornado,四重龙卷风,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 legendary_monsters:tornado,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,释放裂隙行者协议,legendary_spellbooks:release_riftwalker_predator,释放裂隙行者协议,通用模拟,—,,,实测原生：召唤,DEFAULT,3,实体 legendary_spellbooks:summoned_annihilation_pursuer,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,哨兵饱和轰炸,legendary_spellbooks:sentinel_saturation,哨兵饱和轰炸,通用模拟,—,,,待核：效果未证实,DEFAULT,2,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,召唤淬焰骑士,legendary_spellbooks:summon_flameborn_knights,召唤淬焰骑士,通用模拟,—,,,实测原生：召唤,DEFAULT,5,"实体 legendary_spellbooks:summoned_flameborn_guard, legendary_spellbooks:summoned_flameborn_warrior",未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,雷霆扇形爆发,legendary_spellbooks:thunder_fanburst,雷霆扇形爆发,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 11.00；实体 legendary_monsters:electric_burst,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,龙卷风,legendary_spellbooks:tornado,龙卷风,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 legendary_monsters:tornado,未测,,,auditMore21,,
+1.21.1 NeoForge,传说法术书,0.4.0,三重雨云阵列,legendary_spellbooks:triple_nimbus_array,三重雨云阵列,通用模拟,—,,,实测原生：掉血,DEFAULT,5,靶怪掉血 33.00；实体 legendary_monsters:lightning_strike,未测,,,auditMore21,,
+1.21.1 NeoForge,T.O / Travel Optics,未注册,湮灭,traveloptics:annihilation,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.fire.AnnihilationSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,巅峰收割,traveloptics:apex_harvest,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:cursed_wraithblade,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.eldritch.ApexHarvestSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,猩红之嚎,traveloptics:blood_howl,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.blood.BloodHowlSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,觐见死王,traveloptics:call_forth_the_dead_king,—,未匹配规则,已有,仅接受卷轴来源，改用 SCROLL,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.blood.CallForthTheDeadKingSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,珊瑚弹幕,traveloptics:coral_barrage,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.aqua.CoralBarrageSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,死灰斩,traveloptics:despair,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.ice.DespairSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,深渊回声,traveloptics:echo_of_the_abyss,—,未匹配规则,已有,水槽覆盖眼部，预热流体状态,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.aqua.EchoOfTheAbyssSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,灭绝,traveloptics:extinction,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:gauntlet_of_extinction,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.fire.ExtinctionSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,方铅碎击,traveloptics:galena_shatter,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:galenic_polarizer,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.lightning.GalenaShatterSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,螺旋斩,traveloptics:gyro_slash,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:infernal_devastator,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.fire.GyroSlashSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,蒸汽喷流,traveloptics:jet_steam,—,未匹配规则,已有,需要浸没并处于游泳状态,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.aqua.JetSteamSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,夜影幽群,traveloptics:nocturnal_swarm,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.blood.NocturnalSwarmSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,零炽,traveloptics:nullflare,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.holy.NullflareSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,心灵飞弹,traveloptics:psychic_bolt,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.eldritch.PsychicBoltSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,逆转,traveloptics:reversal,—,未匹配规则,已有,持铁剑施法后由靶怪反击，触发逆转,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.eldritch.ReversalSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,星流裁掠,traveloptics:shear_of_the_stars,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:stellothorn,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.ender.ShearOfTheStarsSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,刺裂苍穹,traveloptics:skypiercer,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:trident_of_the_eternal_maelstrom,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.aqua.SkypiercerSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,超新星,traveloptics:supernova,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:wand_of_final_light,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.ender.SupernovaSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,地壳裂隙*,traveloptics:tectonic_rift,—,未匹配规则,已有,校验主手专属武器，临时装备 traveloptics:gauntlet_of_extinction,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.fire.TectonicRiftSpell
+1.21.1 NeoForge,T.O / Travel Optics,未注册,虚空喷薄,traveloptics:void_eruption,—,未匹配规则,已有,首发不展示完整连段；有剩余次数时每 6 tick 复施，最多 12 次,该版无兼容版本,未测：未注册,,,,未测,,,,,com.gametechbc.traveloptics.spells.ender.VoidEruptionSpell
+1.21.1 NeoForge,风之法术书,1.0.5,风旋击,wind_spellbooks:aeropic,风旋击,通用模拟,—,,,实测原生：掉血,DEFAULT,4,靶怪掉血 4.92,未测,,,auditMore21,,
+1.21.1 NeoForge,风之法术书,1.0.5,全能推击,wind_spellbooks:almighty_push,全能推击,通用模拟,—,,,待核：效果未证实,DEFAULT,10,实体 wind_spellbooks:almighty_push,未测,,,auditMore21,,
+1.21.1 NeoForge,风之法术书,1.0.5,铁斩,wind_spellbooks:iron_slash,铁斩,通用模拟,—,,,实测原生：掉血,DEFAULT,5,"靶怪掉血 13.78；实体 wind_spellbooks:dash_stop, wind_spellbooks:iron_slash, wind_spellbooks:slash_effect；常速复测（之前加速：RENDERED_COMPLETE）",默认：RENDERED_COMPLETE,"实体 wind_spellbooks:dash_stop, wind_spellbooks:iron_slash",,normalOff21,compareall21,
+1.21.1 NeoForge,风之法术书,1.0.5,顺风,wind_spellbooks:tailwind,顺风,通用模拟,—,,,待核：效果未证实,DEFAULT,3,仅完成，未检出可归因效果,未测,,,auditMore21,,
+1.21.1 NeoForge,风之法术书,1.0.5,龙卷风,wind_spellbooks:tornado,龙卷风,通用模拟,—,,,待核：效果未证实,DEFAULT,5,实体 wind_spellbooks:tornado,未测,,,auditMore21,,
+1.21.1 NeoForge,风之法术书,1.0.5,风刃,wind_spellbooks:wind_blade,风刃,通用模拟,—,,,实测原生：掉血,DEFAULT,10,靶怪掉血 9.35；实体 wind_spellbooks:wind_blade,未测,,,auditMore21,,
+1.21.1 NeoForge,风之法术书,1.0.5,风跃,wind_spellbooks:wind_jump,风跃,通用模拟,—,,,待核：效果未证实,DEFAULT,3,实体 irons_spellbooks:gust,未测,,,auditMore21,,

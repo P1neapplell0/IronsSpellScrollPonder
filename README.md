@@ -1,5 +1,7 @@
 # Iron's Spell Scroll Ponder
 
+> [常速实机对照、修正结果与生命周期实测](docs/compatibility/VISUAL_LIFECYCLE_ZH.md) · [按法术筛选](docs/compatibility/VISUAL_SAMPLES_ZH.csv)。此前批次的结果保留作历史基线。
+
 Iron's Spell Scroll Ponder adds an interactive spell preview to scrolls from
 [Iron's Spells 'n Spellbooks](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks).
 Hover a valid spell scroll and hold Ponder's configurable key (`W` by default)
@@ -11,6 +13,9 @@ dimension. Entities, blocks, particles, sounds, cast state, and selected Iron's
 Spellbooks client packets are projected into a Ponder virtual level. This gives
 built-in spells and many add-on spells a useful preview without per-spell scene
 code.
+
+See the [December dependency and compatibility report](docs/compatibility/DECEMBER_2026.md)
+for current fixture versions, real-client results and exclusions.
 
 ## Add-on Compatibility
 
@@ -99,10 +104,12 @@ for the complete API.
 - Hold the normal Ponder key while viewing a scroll tooltip to open the preview.
 - Display spell name, description, school, rarity, level, cast type, mana cost,
   cooldown, spell power, unique statistics, and observed target damage.
-- Render a compact `7 x 11` arena with two extra rows behind both the simulated
-  caster and the three targets.
-- Loop completed previews by default, with a play/pause control that does not
-  freeze the simulated scene.
+- Render a `7 x 11` checkerboard with one zombie by default. Adapters can replace
+  it or request two secondary targets via `needsSecondaryTargets()` for chain attacks.
+  Observed damage sums server health decreases on these targets since the last
+  start, replay or switch. Healing resets the baseline without undoing prior hits.
+- Play once on open or spell change, then hold the final frame. Play starts
+  looping; Pause freezes just your demonstration, not the game.
 - Browse enabled spells by school, search them, and switch the active preview.
 - Rotate, pan, and zoom the Ponder-style scene.
 - Show server-synchronized cast progress for charged and continuous spells.
@@ -114,11 +121,11 @@ for the complete API.
 This branch targets:
 
 - Minecraft `1.21.1`
-- NeoForge `21.1.248` (development baseline; dependency metadata remains permissive)
-- Iron's Spells 'n Spellbooks `1.21.1-3.16.3 (development baseline; dependency metadata remains permissive)`
+- NeoForge `21.1.268` (development baseline; dependency metadata remains permissive)
+- Iron's Spells 'n Spellbooks `1.21.1-3.16.4 (development baseline; dependency metadata remains permissive)`
 - Java `21`
 
-Ponder `1.0.87+mc1.21.1` and Flywheel `1.0.6` are packaged with Jar-in-Jar and do not
+Ponder `1.0.92+mc1.21.1` and Flywheel `1.0.7` are packaged with Jar-in-Jar and do not
 need to be installed separately. Iron's Spellbooks and its normal runtime
 dependencies are still required. Install this mod on both the client and server.
 
@@ -126,11 +133,13 @@ dependencies are still required. Install this mod on both the client and server.
 
 1. Open an inventory screen and hover a valid Iron's Spellbooks scroll.
 2. Hold the Ponder key shown in the tooltip.
-3. Drag to rotate the scene, use the mouse wheel to zoom, and use the movement
-   keys shown by the interface to pan the camera.
-4. Use **Pause** to stop looping after the current preview, or **Play** to resume.
-5. Click the scroll icon to search for and preview another enabled spell.
-6. Press Escape or close the screen to end the server preview session.
+3. Drag or scroll over the right-hand scene to rotate or zoom; use WASD, Space and Shift to pan.
+4. Scroll over the left text for more stats. The drop key (normally Q) hides or restores the text.
+5. Click the spell icon to search, or press Left / Right to switch spells.
+6. Click Play/Pause, click the cast status, or press P. Play resumes in a loop.
+   After 60 seconds of server pause time, Play restarts instead. R / Down
+   replays from the beginning without enabling a loop on its own.
+7. Press Escape, the inventory key or the Ponder close button to end the session.
 
 The Ponder key can be changed in Minecraft's key bindings.
 The generated `config/iss_ponder-client.toml` file provides
@@ -141,7 +150,7 @@ prompt.
 ## Safety and Compatibility
 
 Spell code is executable mod code, so automatic compatibility can never be
-absolute. The preview limits a cast to 15 seconds and isolates each player in a
+absolute. The preview limits a cast sequence to 400 ticks and isolates each player in a
 distant cell of `iss_ponder:spell_preview`. The built-in `pocket_dimension`,
 `recall`, and `portal` spells are information-only because they can change
 dimensions or persistent world state.

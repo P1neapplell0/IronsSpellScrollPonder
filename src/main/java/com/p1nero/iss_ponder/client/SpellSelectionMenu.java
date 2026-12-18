@@ -4,7 +4,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
-import net.minecraft.ChatFormatting;
+import net.createmod.catnip.gui.UIRenderHelper;
+import net.createmod.catnip.gui.element.BoxElement;
+import net.createmod.ponder.enums.PonderGuiTextures;
+import net.createmod.ponder.foundation.ui.PonderButton;
+import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -25,18 +29,17 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Consumer;
 
-/** Custom, dependency-free spell browser layered over the preview screen. */
 final class SpellSelectionMenu {
     private static final long OPEN_DURATION_MS = 180;
     private static final long CLOSE_DURATION_MS = 130;
-    private static final int GOLD = 0xFFD6B46A;
-    private static final int GOLD_DARK = 0xFF77623B;
-    private static final int PARCHMENT = 0xFFE9E2D2;
-    private static final int MUTED = 0xFFAEB4B1;
-    private static final int ARCANE = 0xFF62A99B;
+    private static final int TEXT = UIRenderHelper.COLOR_TEXT.getFirst().getRGB();
+    private static final int MUTED = UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB();
+    private static final int ACCENT = UIRenderHelper.COLOR_TEXT_ACCENT.getFirst().getRGB();
 
     private final Consumer<ResourceLocation> switchHandler;
     private final List<MenuRow> rows = new ArrayList<>();
+    private List<SpellEntry> index;
+    private int spellCount;
     private ResourceLocation selectedSpell;
     private String query = "";
     private double scroll;
@@ -96,49 +99,39 @@ final class SpellSelectionMenu {
         int modalHeight = Math.max(150, Math.min(236, screenHeight - 20));
         int modalX = (screenWidth - modalWidth) / 2;
         int modalY = (screenHeight - modalHeight) / 2 + Math.round((1.0F - progress) * 12.0F);
-        int alpha = Math.round(progress * 255.0F);
-
-        graphics.fill(0, 0, screenWidth, screenHeight, withAlpha(0xC9000000, progress));
-        graphics.fill(modalX, modalY, modalX + modalWidth, modalY + modalHeight, withAlpha(GOLD_DARK, progress));
-        graphics.fill(modalX + 1, modalY + 1, modalX + modalWidth - 1, modalY + modalHeight - 1,
-                withAlpha(0xFA0B1012, progress));
-        graphics.fill(modalX + 7, modalY + 7, modalX + modalWidth - 7, modalY + 8,
-                withAlpha(GOLD_DARK, progress));
-
-        graphics.drawString(font, Component.translatable("gui.iss_ponder.spell_browser").withStyle(ChatFormatting.BOLD),
-                modalX + 14, modalY + 14, withAlpha(GOLD, progress), false);
-        int countWidth = font.width(Integer.toString(spellCount()));
-        graphics.drawString(font, Integer.toString(spellCount()), modalX + modalWidth - 14 - countWidth,
+        graphics.fill(0, 0, screenWidth, screenHeight, withAlpha(0xDF000000, progress));
+        UIRenderHelper.streak(graphics, 0, modalX, modalY + 18, 24, modalWidth);
+        graphics.drawString(font, Component.translatable("gui.iss_ponder.spell_browser"),
+                modalX + 14, modalY + 14, withAlpha(TEXT, progress), false);
+        int countWidth = font.width(Integer.toString(spellCount));
+        graphics.drawString(font, Integer.toString(spellCount), modalX + modalWidth - 14 - countWidth,
                 modalY + 14, withAlpha(MUTED, progress), false);
 
         int searchX = modalX + 14;
         int searchY = modalY + 31;
         int searchWidth = modalWidth - 28;
-        graphics.fill(searchX, searchY, searchX + searchWidth, searchY + 20, withAlpha(GOLD_DARK, progress));
-        graphics.fill(searchX + 1, searchY + 1, searchX + searchWidth - 1, searchY + 19,
-                withAlpha(0xFF151C1D, progress));
-        graphics.drawString(font, "?", searchX + 7, searchY + 6, withAlpha(ARCANE, progress), false);
+        new BoxElement().withBackground(PonderUI.BACKGROUND_TRANSPARENT).gradientBorder(PonderUI.COLOR_IDLE)
+                .withBorderOffset(0).at(searchX + 2, searchY + 2).withBounds(searchWidth - 4, 16)
+                .withAlpha(progress).render(graphics);
+        PonderGuiTextures.ICON_PONDER_IDENTIFY.render(graphics, searchX + 2, searchY + 2);
         String visibleQuery = visibleSearchQuery(font, query, searchWidth - 30, true);
         Component searchText = query.isEmpty()
                 ? Component.literal(visibleSearchQuery(font,
                         Component.translatable("gui.iss_ponder.search").getString(), searchWidth - 30, false))
-                .withStyle(ChatFormatting.DARK_GRAY)
                 : Component.literal(visibleQuery);
         graphics.drawString(font, searchText, searchX + 20, searchY + 6,
-                withAlpha(query.isEmpty() ? MUTED : PARCHMENT, progress), false);
+                withAlpha(query.isEmpty() ? MUTED : TEXT, progress), false);
         if (closingAt < 0 && Util.getMillis() / 500L % 2L == 0L) {
             int cursorX = searchX + 20 + font.width(visibleQuery);
             graphics.fill(Math.min(cursorX, searchX + searchWidth - 6), searchY + 5,
                     Math.min(cursorX + 1, searchX + searchWidth - 5), searchY + 15,
-                    withAlpha(ARCANE, progress));
+                    withAlpha(ACCENT, progress));
         }
 
         int listTop = searchY + 27;
         int footerY = modalY + modalHeight - 31;
         int listBottom = footerY - 6;
         viewportHeight = Math.max(1, listBottom - listTop);
-        graphics.fill(modalX + 10, listTop - 3, modalX + modalWidth - 10, listBottom + 3,
-                withAlpha(0xD9101517, progress));
         graphics.enableScissor(modalX + 11, listTop, modalX + modalWidth - 11, listBottom);
         try {
             renderRows(graphics, font, modalX + 14, modalWidth - 28, listTop, mouseX, mouseY, progress);
@@ -159,8 +152,6 @@ final class SpellSelectionMenu {
                 Component.translatable("gui.iss_ponder.cancel"), true,
                 contains(mouseX, mouseY, cancelX, footerY, cancelWidth, 21), progress);
 
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha / 255.0F);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private void renderRows(GuiGraphics graphics, Font font, int x, int width, int top,
@@ -169,29 +160,27 @@ final class SpellSelectionMenu {
         int renderedTop = top - (int) scroll;
         for (MenuRow row : rows) {
             int rowY = renderedTop + logicalY;
+            logicalY += row.height;
+            if (rowY + row.height <= top) continue;
+            if (rowY >= top + viewportHeight) break;
             if (row.spell == null) {
-                graphics.fill(x, rowY + 13, x + width, rowY + 14, withAlpha(GOLD_DARK, opacity * 0.75F));
-                graphics.drawString(font, row.label.copy().withStyle(ChatFormatting.BOLD), x + 2, rowY + 2,
+                graphics.drawString(font, row.label, x + 2, rowY + 2,
                         withAlpha(row.accent, opacity), false);
             } else {
                 boolean hovered = contains(mouseX, mouseY, x, rowY, width, row.height);
                 boolean selected = row.spell.getSpellResource().equals(selectedSpell);
                 if (hovered || selected) {
-                    graphics.fill(x, rowY, x + width, rowY + row.height,
-                            withAlpha(selected ? 0xFF223631 : 0xFF1D2827, opacity));
-                    graphics.fill(x, rowY, x + 2, rowY + row.height,
-                            withAlpha(selected ? ARCANE : row.accent, opacity));
+                    UIRenderHelper.streak(graphics, 0, x, rowY + 10, 20, width);
+                    if (selected) PonderGuiTextures.ICON_CONFIRM.render(graphics, x + width - 20, rowY + 2);
                 }
                 RenderSystem.enableBlend();
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, opacity);
                 graphics.blit(row.spell.getSpellIconResource(), x + 6, rowY + 2, 0, 0, 16, 16, 16, 16);
                 RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                 graphics.drawString(font, row.label, x + 28, rowY + 6,
-                        withAlpha(selected ? PARCHMENT : MUTED, opacity), false);
+                        withAlpha(selected || hovered ? TEXT : MUTED, opacity), false);
             }
-            logicalY += row.height;
         }
-        contentHeight = logicalY;
         clampScroll();
     }
 
@@ -202,18 +191,16 @@ final class SpellSelectionMenu {
         int thumbHeight = Math.max(12, viewportHeight * viewportHeight / contentHeight);
         int travel = viewportHeight - thumbHeight;
         int thumbY = top + (int) Math.round(travel * scroll / maxScroll());
-        graphics.fill(x, top, x + 1, bottom, withAlpha(0xFF394140, opacity));
-        graphics.fill(x - 1, thumbY, x + 2, thumbY + thumbHeight, withAlpha(ARCANE, opacity));
+        graphics.fill(x - 1, thumbY, x + 2, thumbY + thumbHeight, withAlpha(ACCENT, opacity));
     }
 
     private void drawButton(GuiGraphics graphics, Font font, int x, int y, int width, int height,
                             Component label, boolean enabled, boolean hovered, float opacity) {
-        int border = enabled && hovered ? ARCANE : GOLD_DARK;
-        int fill = enabled ? (hovered ? 0xFF263B36 : 0xFF182120) : 0xFF171919;
-        graphics.fill(x, y, x + width, y + height, withAlpha(border, opacity));
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, withAlpha(fill, opacity));
+        new BoxElement().withBackground(PonderUI.BACKGROUND_FLAT)
+                .gradientBorder(!enabled ? PonderButton.COLOR_DISABLED : hovered ? PonderButton.COLOR_HOVER : PonderButton.COLOR_IDLE)
+                .withBorderOffset(0).at(x + 2, y + 2).withBounds(width - 4, height - 4).withAlpha(opacity).render(graphics);
         graphics.drawCenteredString(font, label, x + width / 2, y + 7,
-                withAlpha(enabled ? PARCHMENT : 0xFF6F7472, opacity));
+                withAlpha(enabled ? TEXT : 0xFF6F7472, opacity));
     }
 
     boolean mouseClicked(double mouseX, double mouseY, int button, int screenWidth, int screenHeight) {
@@ -223,7 +210,7 @@ final class SpellSelectionMenu {
         int modalWidth = Math.max(230, Math.min(390, screenWidth - 24));
         int modalHeight = Math.max(150, Math.min(236, screenHeight - 20));
         int modalX = (screenWidth - modalWidth) / 2;
-        int modalY = (screenHeight - modalHeight) / 2;
+        int modalY = (screenHeight - modalHeight) / 2 + Math.round((1.0F - transitionProgress()) * 12.0F);
         if (!contains(mouseX, mouseY, modalX, modalY, modalWidth, modalHeight)) {
             close();
             return true;
@@ -334,44 +321,59 @@ final class SpellSelectionMenu {
         return text.substring(start);
     }
 
+    private record SpellEntry(AbstractSpell spell, String name, String schoolKey, String nameKey) {
+    }
+
+    private List<SpellEntry> index(LocalPlayer player) {
+        if (index == null) {
+            index = new ArrayList<>();
+            for (AbstractSpell spell : SpellRegistry.getEnabledSpells()) {
+                if (spell == null || spell == SpellRegistry.none()) continue;
+                String name = spellName(spell, player);
+                index.add(new SpellEntry(spell, name, schoolName(spell).toLowerCase(Locale.ROOT),
+                        name.toLowerCase(Locale.ROOT)));
+            }
+            index.sort(Comparator.comparing(SpellEntry::schoolKey).thenComparing(SpellEntry::nameKey)
+                    .thenComparing(entry -> entry.spell.getSpellId()));
+        }
+        return index;
+    }
+
+    void selectNeighbor(LocalPlayer player, ResourceLocation current, int direction) {
+        List<SpellEntry> entries = index(player);
+        if (entries.size() < 2) return;
+        for (int position = 0; position < entries.size(); position++) {
+            if (entries.get(position).spell.getSpellResource().equals(current)) {
+                int neighbor = Math.floorMod(position + direction, entries.size());
+                switchHandler.accept(entries.get(neighbor).spell.getSpellResource());
+                return;
+            }
+        }
+    }
+
     private void rebuildRows(LocalPlayer player) {
         rows.clear();
+        spellCount = 0;
         String needle = query.toLowerCase(Locale.ROOT).trim();
-        List<AbstractSpell> spells = new ArrayList<>(SpellRegistry.getEnabledSpells());
-        spells.removeIf(spell -> spell == null || spell == SpellRegistry.none());
-        spells.sort(Comparator.comparing((AbstractSpell spell) -> schoolName(spell).toLowerCase(Locale.ROOT))
-                .thenComparing(spell -> spellName(spell, player).toLowerCase(Locale.ROOT))
-                .thenComparing(AbstractSpell::getSpellId));
-
-        Map<SchoolType, List<AbstractSpell>> grouped = new LinkedHashMap<>();
-        for (AbstractSpell spell : spells) {
-            String name = spellName(spell, player);
-            String school = schoolName(spell);
-            if (!needle.isEmpty() && !name.toLowerCase(Locale.ROOT).contains(needle)
-                    && !spell.getSpellId().toLowerCase(Locale.ROOT).contains(needle)
-                    && !school.toLowerCase(Locale.ROOT).contains(needle)) {
-                continue;
-            }
-            grouped.computeIfAbsent(spell.getSchoolType(), ignored -> new ArrayList<>()).add(spell);
+        Map<SchoolType, List<SpellEntry>> grouped = new LinkedHashMap<>();
+        for (SpellEntry entry : index(player)) {
+            if (!needle.isEmpty() && !entry.nameKey.contains(needle)
+                    && !entry.spell.getSpellId().contains(needle) && !entry.schoolKey.contains(needle)) continue;
+            grouped.computeIfAbsent(entry.spell.getSchoolType(), ignored -> new ArrayList<>()).add(entry);
+            spellCount++;
         }
-
-        for (Map.Entry<SchoolType, List<AbstractSpell>> group : grouped.entrySet()) {
+        for (var group : grouped.entrySet()) {
             Component schoolLabel = group.getKey() == null
-                    ? Component.translatable("gui.iss_ponder.unknown_school")
-                    : group.getKey().getDisplayName();
+                    ? Component.translatable("gui.iss_ponder.unknown_school") : group.getKey().getDisplayName();
             int accent = schoolColor(group.getKey());
             rows.add(new MenuRow(null, schoolLabel, 18, accent));
-            for (AbstractSpell spell : group.getValue()) {
-                rows.add(new MenuRow(spell, Component.literal(spellName(spell, player)), 20, accent));
+            for (SpellEntry entry : group.getValue()) {
+                rows.add(new MenuRow(entry.spell, Component.literal(entry.name), 20, accent));
             }
         }
         contentHeight = rows.stream().mapToInt(MenuRow::height).sum();
         clampScroll();
         dirty = false;
-    }
-
-    private int spellCount() {
-        return (int) rows.stream().filter(row -> row.spell != null).count();
     }
 
     private static String spellName(AbstractSpell spell, LocalPlayer player) {
@@ -392,7 +394,7 @@ final class SpellSelectionMenu {
 
     private static int schoolColor(SchoolType school) {
         if (school == null) {
-            return ARCANE;
+            return ACCENT;
         }
         try {
             Vector3f color = school.getTargetingColor();
@@ -400,7 +402,7 @@ final class SpellSelectionMenu {
                     | Mth.clamp(Math.round(color.y * 255), 0, 255) << 8
                     | Mth.clamp(Math.round(color.z * 255), 0, 255);
         } catch (RuntimeException ignored) {
-            return ARCANE;
+            return ACCENT;
         }
     }
 

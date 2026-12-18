@@ -2,6 +2,8 @@
   "tooltip.iss_ponder.hold_to_preview": "Утримуйте [%s], щоб переглянути заклинання",
   "gui.iss_ponder.title": "Попередній перегляд заклинання",
   "gui.iss_ponder.play": "Відтворити",
+  "gui.iss_ponder.play_loop": "Відтворювати циклічно",
+  "gui.iss_ponder.paused": "Призупинено",
   "gui.iss_ponder.pause": "Пауза",
   "gui.iss_ponder.preparing": "Підготовка перегляду",
   "gui.iss_ponder.casting": "Чаклування",

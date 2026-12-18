@@ -58,9 +58,11 @@ public record SpellPreviewContext(ServerLevel level, ServerPlayer caster, @Nulla
     public boolean removeEffectAllowDamage(Holder<MobEffect> effect) {
         boolean invulnerable = caster.isInvulnerable();
         caster.setInvulnerable(false);
-        boolean removed = caster.removeEffect(effect);
-        caster.setInvulnerable(invulnerable);
-        return removed;
+        try {
+            return caster.removeEffect(effect);
+        } finally {
+            caster.setInvulnerable(invulnerable);
+        }
     }
 
     public void moveCasterTowardPrimaryTarget(double speed) {

@@ -912,7 +912,7 @@
     "flags": [
       "cast predicate"
     ],
-    "status": "generic candidate; visual test pending"
+    "status": "adapter: let the affected mob attack a nearby villager and observe redirected damage"
   },
   {
     "artifact": "cataclysm-spellbooks",
@@ -993,7 +993,7 @@
     "flags": [
       "cast predicate"
     ],
-    "status": "generic candidate; visual test pending"
+    "status": "generic status only: upstream checks the victim for incoming damage and throws on item use with Iron 3.16.4"
   },
   {
     "artifact": "cataclysm-spellbooks",
@@ -2460,7 +2460,7 @@
     "flags": [
       "cast predicate"
     ],
-    "status": "adapter: registry-resolved exclusive weapon before original checkPreCastConditions"
+    "status": "adapter: equip the wand and follow the dying star through black hole creation"
   },
   {
     "artifact": "to-tweaks-irons-spells",
@@ -2734,7 +2734,7 @@
     "flags": [
       "cast predicate"
     ],
-    "status": "adapter: registry-resolved exclusive weapon before original checkPreCastConditions"
+    "status": "adapter: equip the gauntlet and elevate the target for impact above the floor"
   },
   {
     "artifact": "to-tweaks-irons-spells",
@@ -5128,7 +5128,7 @@
     "flags": [
       "equipment/inventory"
     ],
-    "status": "manual validation: player/inventory/world conditions; no adapter"
+    "status": "adapter: Illage 1.5.0 only; injured caster without natural regeneration, wait for healing potions"
   },
   {
     "artifact": "illage-and-spell-age",
@@ -5323,7 +5323,7 @@
     "implementation": "com.gametechbc.gtbcs_geomancy_plus.spells.geo.PetriviseSpell",
     "source": "com/gametechbc/gtbcs_geomancy_plus/spells/geo/PetriviseSpell.java",
     "flags": [],
-    "status": "generic candidate; visual test pending"
+    "status": "adapter: wait for the pillar walls to close and break"
   },
   {
     "artifact": "gtbcs-geomancy-plus",
@@ -5341,7 +5341,7 @@
     "implementation": "com.gametechbc.gtbcs_geomancy_plus.spells.geo.SeismicSurfSpell",
     "source": "com/gametechbc/gtbcs_geomancy_plus/spells/geo/SeismicSurfSpell.java",
     "flags": [],
-    "status": "generic candidate; visual test pending"
+    "status": "adapter: interact with the summoned boulder; mount the projected rider and show ascent"
   },
   {
     "artifact": "gtbcs-geomancy-plus",
@@ -5463,5 +5463,29 @@
       "player/world-sensitive"
     ],
     "status": "manual validation: player/inventory/world conditions; no adapter"
+  },
+  {
+    "artifact": "to-tweaks-irons-spells",
+    "minecraft": "1.20.1",
+    "id": "traveloptics:rift_of_the_waning_moon",
+    "implementation": "com.gametechbc.traveloptics.spells.aqua.RiftOfWaningMoonSpell",
+    "source": "com/gametechbc/traveloptics/spells/aqua/RiftOfWaningMoonSpell.class",
+    "flags": [
+      "cast predicate",
+      "equipment/inventory"
+    ],
+    "status": "adapter: T.O 7.2.0; Lament of the Moon with 100 Luna fuel"
+  },
+  {
+    "artifact": "to-tweaks-irons-spells",
+    "minecraft": "1.20.1",
+    "id": "traveloptics:descent_of_decay",
+    "implementation": "com.gametechbc.traveloptics.spells.nature.DescentOfDecaySpell",
+    "source": "com/gametechbc/traveloptics/spells/nature/DescentOfDecaySpell.class",
+    "flags": [
+      "cast predicate",
+      "equipment/inventory"
+    ],
+    "status": "adapter: T.O 7.2.0; Reckoning of the Eternal Hunger in main hand"
   }
 ]

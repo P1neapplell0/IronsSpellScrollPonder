@@ -2,6 +2,8 @@
   "tooltip.iss_ponder.hold_to_preview": "Maintenez [%s] pour prévisualiser le sort",
   "gui.iss_ponder.title": "Aperçu du sort",
   "gui.iss_ponder.play": "Lecture",
+  "gui.iss_ponder.play_loop": "Lire en boucle",
+  "gui.iss_ponder.paused": "En pause",
   "gui.iss_ponder.pause": "Pause",
   "gui.iss_ponder.preparing": "Préparation de l'aperçu",
   "gui.iss_ponder.casting": "Incantation",

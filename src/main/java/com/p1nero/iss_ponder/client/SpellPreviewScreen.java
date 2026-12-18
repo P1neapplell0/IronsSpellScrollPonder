@@ -8,7 +8,11 @@ import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.util.TooltipsUtils;
-import net.minecraft.ChatFormatting;
+import net.createmod.catnip.gui.UIRenderHelper;
+import net.createmod.catnip.gui.element.BoxElement;
+import net.createmod.ponder.enums.PonderGuiTextures;
+import net.createmod.ponder.foundation.ui.PonderButton;
+import net.createmod.ponder.foundation.ui.PonderUI;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -22,6 +26,7 @@ import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -29,19 +34,29 @@ import java.util.Locale;
 public class SpellPreviewScreen extends Screen {
     private static final long OPEN_DURATION_MS = 320;
     private static final long CLOSE_DURATION_MS = 180;
-    private static final long REPLAY_FEEDBACK_MS = 520;
     private static final int LOOP_RESTART_DELAY_TICKS = 20;
+    private static final int TEXT = UIRenderHelper.COLOR_TEXT.getFirst().getRGB();
+    private static final int MUTED = UIRenderHelper.COLOR_TEXT_DARKER.getFirst().getRGB();
+    private static final int ACCENT = UIRenderHelper.COLOR_TEXT_ACCENT.getFirst().getRGB();
+    private static final int LEFT = 21;
+    private static final int ICON_TOP = 21;
+    private static final int ICON_SIZE = 30;
+    private static final Component PONDERING = Component.translatable("ponder.ui.pondering");
 
-    private static final int BACKGROUND_TOP = 0xB8050708;
-    private static final int BACKGROUND_BOTTOM = 0xD0090D0F;
-    private static final int PANEL = 0xF20E1214;
-    private static final int PANEL_INNER = 0xE8191D1E;
-    private static final int GOLD = 0xFFD6B46A;
-    private static final int GOLD_DARK = 0xFF77623B;
-    private static final int PARCHMENT = 0xFFE9E2D2;
-    private static final int MUTED = 0xFFAEB4B1;
-    private static final int ARCANE = 0xFF62A99B;
-    private static final int CRIMSON = 0xFF7C3E49;
+    private enum Playback { ONCE, LOOP, PAUSED, STOPPED }
+
+    private PonderButton close;
+    private PonderButton playbackButton;
+    private final ArrayDeque<Runnable> inFlight = new ArrayDeque<>();
+    private List<FormattedCharSequence> titleLines;
+    private List<FormattedCharSequence> metadata;
+    private List<FormattedCharSequence> description;
+    private int streakLength;
+    private int statusTop;
+    private int statusBottom;
+    private boolean detailsVisible = true;
+    private List<StatEntry> stats;
+    private int statsAge;
 
     private ResourceLocation spellId;
     private int spellLevel;
@@ -51,12 +66,13 @@ public class SpellPreviewScreen extends Screen {
     private final SpellSelectionMenu spellMenu;
 
     private long closingAt = -1;
-    private long replayAt = -1;
     private double panelScroll;
     private int panelContentHeight;
     private int panelViewportHeight;
     private int loopRestartTicks = -1;
-    private boolean playbackEnabled = true;
+    private Playback playback = Playback.ONCE;
+    private boolean awaitingReplay;
+    private long replayRequestedAt;
     private boolean previewComplete;
     private boolean ending;
 
@@ -70,241 +86,213 @@ public class SpellPreviewScreen extends Screen {
     }
 
     @Override
+    protected void init() {
+        close = new PonderButton(detailsVisible ? width / 2 - 10 : 31, height - 51);
+        close.showing(PonderGuiTextures.ICON_PONDER_CLOSE);
+        close.withShortcut(minecraft.options.keyInventory);
+        close.withCallback(this::onClose);
+        close.enableFade(0, 5).fade(1);
+        playbackButton = new PonderButton(close.getX() + 26, close.getY());
+        playbackButton.withCallback(this::togglePlayback);
+        playbackButton.enableFade(0, 5).fade(1);
+        titleLines = null;
+        stats = null;
+    }
+
+    private void selectNeighbor(int direction) {
+        if (minecraft.player != null) spellMenu.selectNeighbor(minecraft.player, spellId, direction);
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         float progress = transitionProgress();
-        int panelWidth = panelWidth();
-        int panelX = width - panelWidth;
-        int animatedPanelX = panelX + Math.round((1.0F - progress) * 38.0F);
-        int sceneLeft = 12;
-        int sceneTop = 46;
-        int sceneRight = Math.max(sceneLeft + 1, panelX - 12);
-        int sceneBottom = Math.max(sceneTop + 1, height - 16);
-
-        graphics.fillGradient(0, 0, width, height, BACKGROUND_TOP, BACKGROUND_BOTTOM);
+        renderMenuBackground(graphics);
+        renderBackground(graphics, mouseX, mouseY, partialTick);
+        graphics.fillGradient(0, 0, width, height, 0x42000000, 0x18000000);
         RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
-        graphics.enableScissor(sceneLeft, sceneTop, sceneRight, sceneBottom);
-        PreviewProjection.render(graphics, Math.max(1, panelX), height, partialTick);
-        graphics.disableScissor();
-        if (progress < 1.0F) {
-            graphics.fill(sceneLeft, sceneTop, sceneRight, sceneBottom,
-                    withOpacity(0xFF000000, 1.0F - progress));
+        int sceneLeft = detailsVisible ? infoRight() + 10 : 0;
+        graphics.enableScissor(sceneLeft, 0, width, height);
+        graphics.pose().pushPose();
+        try {
+            graphics.pose().translate(sceneLeft, 0, 0);
+            PreviewProjection.render(graphics, width - sceneLeft, height, partialTick);
+        } catch (RuntimeException | LinkageError failure) {
+            abortPreview(failure);
+            return;
+        } finally {
+            graphics.pose().popPose();
+            graphics.disableScissor();
         }
-
-        // Ponder entities use a real depth buffer. UI is drawn in a separate layer so
-        // spell projectiles can never cover the title, panel or controls.
         RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
         RenderSystem.disableDepthTest();
         try {
-            int surfaceMouseX = spellMenu.isVisible() ? -10_000 : mouseX;
-            int surfaceMouseY = spellMenu.isVisible() ? -10_000 : mouseY;
-            renderSceneFrame(graphics, sceneLeft, sceneTop, sceneRight, sceneBottom, progress);
-            renderCameraHint(graphics, sceneLeft, sceneRight, sceneBottom, progress);
-            renderHeader(graphics, panelX, surfaceMouseX, surfaceMouseY, progress);
-            renderPanel(graphics, animatedPanelX, panelWidth, surfaceMouseX, surfaceMouseY, progress);
-            spellMenu.render(graphics, font, width, height, mouseX, mouseY);
+            if (spellMenu.isVisible()) {
+                spellMenu.render(graphics, font, width, height, mouseX, mouseY);
+                return;
+            }
+            boolean iconHovered = overIcon(mouseX, mouseY);
+            if (detailsVisible && spell != null && minecraft.player != null) {
+                int contentTop = renderTitle(graphics, iconHovered, progress);
+                renderInformation(graphics, contentTop, progress, overStatus(mouseX, mouseY));
+            }
+            close.render(graphics, mouseX, mouseY, partialTick);
+            if (simulationAllowed) renderPlayback(graphics, mouseX, mouseY, partialTick);
+            renderHint(graphics, mouseX, mouseY, iconHovered);
         } finally {
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            RenderSystem.setShaderColor(1, 1, 1, 1);
             RenderSystem.enableDepthTest();
         }
     }
 
-    private void renderSceneFrame(GuiGraphics graphics, int left, int top, int right, int bottom, float opacity) {
-        int border = withOpacity(GOLD_DARK, opacity);
-        int accent = withOpacity(GOLD, opacity * 0.78F);
-        graphics.fill(left - 1, top - 1, right + 1, top, border);
-        graphics.fill(left - 1, bottom, right + 1, bottom + 1, border);
-        graphics.fill(left - 1, top, left, bottom, border);
-        graphics.fill(right, top, right + 1, bottom, border);
-
-        drawCorner(graphics, left - 3, top - 3, 1, 1, accent);
-        drawCorner(graphics, right + 2, top - 3, -1, 1, accent);
-        drawCorner(graphics, left - 3, bottom + 2, 1, -1, accent);
-        drawCorner(graphics, right + 2, bottom + 2, -1, -1, accent);
+    private int infoRight() {
+        return Math.min(width / 2 - 30, Mth.clamp(Math.round(width * 0.35F), 176, 239));
     }
 
-    private void drawCorner(GuiGraphics graphics, int x, int y, int horizontal, int vertical, int color) {
-        int x2 = x + horizontal * 9;
-        int y2 = y + vertical * 9;
-        graphics.fill(Math.min(x, x2), y, Math.max(x, x2) + 1, y + 1, color);
-        graphics.fill(x, Math.min(y, y2), x + 1, Math.max(y, y2) + 1, color);
+    private boolean overIcon(double mouseX, double mouseY) {
+        return detailsVisible && contains(mouseX, mouseY, LEFT - 4, ICON_TOP - 4, ICON_SIZE + 8, ICON_SIZE + 8);
     }
 
-    private void renderCameraHint(GuiGraphics graphics, int sceneLeft, int sceneRight,
-                                  int sceneBottom, float opacity) {
-        Component hint = Component.translatable("gui.iss_ponder.rotate_hint");
-        int maxTextWidth = Math.max(36, sceneRight - sceneLeft - 24);
-        List<FormattedCharSequence> lines = font.split(hint, maxTextWidth);
-        if (lines.isEmpty()) {
-            return;
-        }
-        int lineCount = Math.min(2, lines.size());
-        int textWidth = 0;
-        for (int i = 0; i < lineCount; i++) {
-            textWidth = Math.max(textWidth, font.width(lines.get(i)));
-        }
-        int hintWidth = textWidth + 14;
-        int hintHeight = 7 + lineCount * 9;
-        int x = Math.max(sceneLeft + 4, (sceneLeft + sceneRight - hintWidth) / 2);
-        int y = sceneBottom - hintHeight - 4;
-        graphics.fill(x, y, Math.min(sceneRight - 4, x + hintWidth), y + hintHeight,
-                withOpacity(0xB80A0E10, opacity));
-        graphics.fill(x, y, x + 2, y + hintHeight, withOpacity(ARCANE, opacity));
-        for (int i = 0; i < lineCount; i++) {
-            graphics.drawString(font, lines.get(i), x + 7, y + 3 + i * 9,
-                    withOpacity(MUTED, opacity), false);
-        }
+    private boolean overStatus(double mouseX, double mouseY) {
+        return detailsVisible && simulationAllowed && contains(mouseX, mouseY, LEFT, statusTop,
+                infoRight() - LEFT, statusBottom - statusTop);
     }
 
-    private void renderHeader(GuiGraphics graphics, int panelX, int mouseX, int mouseY, float opacity) {
-        int offsetY = -Math.round((1.0F - opacity) * 14.0F);
-        graphics.fill(0, offsetY, panelX, offsetY + 36, withOpacity(0xE90B0E10, opacity));
-        graphics.fill(0, offsetY + 35, panelX, offsetY + 36, withOpacity(GOLD_DARK, opacity));
-        if (spell == null) {
-            return;
+    private int renderTitle(GuiGraphics graphics, boolean hovered, float opacity) {
+        int textLeft = LEFT + ICON_SIZE + 8;
+        if (titleLines == null) {
+            Component name = spell.getDisplayName(minecraft.player);
+            int limit = Math.min(180, infoRight() - textLeft);
+            titleLines = font.split(name, limit);
+            description = font.split(Component.translatable(spell.getComponentId() + ".guide"), infoRight() - LEFT);
+            streakLength = 70 + Math.min(limit, Math.max(font.width(name), font.width(PONDERING)));
+            metadata = font.split(Component.empty().append(spell.getSchoolType().getDisplayName()).append("   ")
+                    .append(Component.translatable("gui.iss_ponder.level")).append(" " + spellLevel + "   ")
+                    .append(spell.getRarity(spellLevel).getDisplayName()), infoRight() - LEFT);
         }
-
-        int iconX = 14;
-        int iconY = 5 + offsetY;
-        boolean iconHovered = !spellMenu.isVisible()
-                && contains(mouseX, mouseY, iconX - 4, iconY - 4, 32, 32);
-        graphics.fill(iconX - 3, iconY - 3, iconX + 29, iconY + 29,
-                withOpacity(iconHovered ? ARCANE : GOLD_DARK, opacity));
-        graphics.fill(iconX - 1, iconY - 1, iconX + 27, iconY + 27, withOpacity(0xFF101617, opacity));
+        int titleHeight = 26 + Math.max(1, titleLines.size()) * font.lineHeight;
+        UIRenderHelper.streak(graphics, 0, textLeft - 4, 19 + titleHeight / 2, titleHeight, (int) (streakLength * opacity));
+        UIRenderHelper.streak(graphics, 180, textLeft - 4, 19 + titleHeight / 2, titleHeight, (int) (30 * opacity));
+        new BoxElement().withBackground(PonderUI.BACKGROUND_FLAT)
+                .gradientBorder(hovered ? PonderButton.COLOR_HOVER : PonderUI.COLOR_IDLE)
+                .at(LEFT, ICON_TOP).withBounds(ICON_SIZE, ICON_SIZE).withAlpha(opacity).render(graphics);
         RenderSystem.enableBlend();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, opacity);
-        graphics.pose().pushPose();
-        float iconScale = iconHovered ? 1.1F : 1.0F;
-        graphics.pose().translate(iconX + 12, iconY + 12, 0);
-        graphics.pose().scale(iconScale, iconScale, 1.0F);
-        graphics.blit(spell.getSpellIconResource(), -12, -12, 0, 0, 24, 24, 16, 16);
-        graphics.pose().popPose();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        if (iconHovered) {
-            graphics.drawString(font, ">", iconX + 23, iconY + 18, withOpacity(ARCANE, opacity), false);
+        graphics.blit(spell.getSpellIconResource(), LEFT + 2, ICON_TOP + 2, 26, 26, 0, 0, 16, 16, 16, 16);
+        boolean showCaption = font.width(PONDERING) <= infoRight() - textLeft;
+        if (showCaption) {
+            graphics.drawString(font, PONDERING, textLeft, 25, withOpacity(MUTED, opacity), false);
         }
-
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) {
-            return;
+        int top = showCaption ? 39 : 32;
+        for (FormattedCharSequence line : titleLines) {
+            graphics.drawString(font, line, textLeft, top, withOpacity(TEXT, opacity), false);
+            top += font.lineHeight;
         }
-        int textX = 50;
-        int maxTitleWidth = Math.max(40, panelX - textX - 12);
-        List<FormattedCharSequence> titleLines = font.split(
-                spell.getDisplayName(player).copy().withStyle(ChatFormatting.BOLD), maxTitleWidth);
-        if (!titleLines.isEmpty()) {
-            graphics.drawString(font, titleLines.get(0), textX, 7 + offsetY,
-                    withOpacity(PARCHMENT, opacity), false);
+        top += 14;
+        for (FormattedCharSequence line : metadata) {
+            graphics.drawString(font, line, LEFT, top, withOpacity(TEXT, opacity));
+            top += 11;
         }
-        graphics.drawString(font, spell.getSchoolType().getDisplayName(), textX, 21 + offsetY,
-                withOpacity(ARCANE, opacity), false);
+        return top + 4;
     }
 
-    private void renderPanel(GuiGraphics graphics, int panelX, int panelWidth,
-                             int mouseX, int mouseY, float opacity) {
-        graphics.fill(panelX, 0, width, height, withOpacity(PANEL, opacity));
-        graphics.fill(panelX, 0, panelX + 1, height, withOpacity(GOLD_DARK, opacity));
-        graphics.fill(panelX + 5, 7, width - 6, 8, withOpacity(GOLD_DARK, opacity * 0.75F));
-        graphics.fill(panelX + 5, height - 8, width - 6, height - 7, withOpacity(GOLD_DARK, opacity * 0.75F));
-
-        graphics.drawString(font, title.copy().withStyle(ChatFormatting.BOLD), panelX + 15, 15,
-                withOpacity(GOLD, opacity), false);
-        graphics.fill(panelX + 15, 31, width - 15, 32, withOpacity(GOLD_DARK, opacity));
-        List<FormattedCharSequence> statusLines = font.split(ClientPreviewController.getStatus(), panelWidth - 44);
-        int statusLineCount = Math.max(1, Math.min(2, statusLines.size()));
-        graphics.fill(panelX + 15, 42, panelX + 19, 42 + statusLineCount * 10,
-                withOpacity(ARCANE, opacity));
-        for (int i = 0; i < statusLineCount && i < statusLines.size(); i++) {
-            graphics.drawString(font, statusLines.get(i), panelX + 25, 40 + i * 10,
-                    withOpacity(PARCHMENT, opacity), false);
+    private void renderInformation(GuiGraphics graphics, int top, float opacity, boolean hover) {
+        int right = infoRight();
+        int available = right - LEFT;
+        MutableComponent status = playback == Playback.PAUSED
+                ? Component.translatable("gui.iss_ponder.paused") : ClientPreviewController.getStatus().copy();
+        float progress = PreviewProjection.castProgress();
+        if (progress >= 0 && !previewComplete) status.append("  " + Math.round(progress * 100) + "%");
+        statusTop = top - 3;
+        for (FormattedCharSequence line : font.split(status, available)) {
+            graphics.drawString(font, line, LEFT, top, withOpacity(hover ? TEXT : ACCENT, opacity));
+            top += 11;
         }
-
-        float castProgress = PreviewProjection.castProgress();
-        int contentTop = 60 + (statusLineCount - 1) * 10;
-        if (castProgress >= 0.0F) {
-            int progressY = contentTop - 7;
-            String percentage = Math.round(castProgress * 100.0F) + "%";
-            int percentageWidth = font.width(percentage);
-            int barX = panelX + 25;
-            int barRight = Math.max(barX + 10, width - 21 - percentageWidth);
-            graphics.fill(barX, progressY, barRight, progressY + 5, withOpacity(GOLD_DARK, opacity));
-            graphics.fill(barX + 1, progressY + 1,
-                    barX + 1 + Math.round((barRight - barX - 2) * castProgress), progressY + 4,
-                    withOpacity(ARCANE, opacity));
-            graphics.drawString(font, percentage, width - 16 - percentageWidth, progressY - 2,
-                    withOpacity(PARCHMENT, opacity), false);
-            contentTop += 9;
+        statusBottom = top;
+        top += 7;
+        int bottom = Math.max(top + 1, height - 21);
+        panelViewportHeight = Math.max(1, bottom - top);
+        if (stats == null || !previewComplete && playing() && statsAge >= 4) {
+            stats = buildStats(minecraft.player);
+            statsAge = 0;
         }
-        int contentBottom = Math.max(contentTop + 1, height - 52);
-        panelViewportHeight = Math.max(1, contentBottom - contentTop);
-        graphics.fill(panelX + 9, contentTop - 5, width - 9, contentBottom + 3,
-                withOpacity(PANEL_INNER, opacity));
-        graphics.enableScissor(panelX + 10, contentTop - 4, width - 10, contentBottom + 2);
+        int row = top - (int) panelScroll;
+        graphics.enableScissor(LEFT, top, right + 1, bottom);
         try {
-            renderPanelContent(graphics, panelX, panelWidth, contentTop, opacity);
+            for (FormattedCharSequence line : description) {
+                graphics.drawString(font, line, LEFT, row, withOpacity(TEXT, opacity));
+                row += 11;
+            }
+            row += 8;
+            for (StatEntry stat : stats) {
+                int valueLeft = LEFT + font.width(stat.label()) + 7;
+                graphics.drawString(font, stat.label(), LEFT, row, withOpacity(MUTED, opacity));
+                if (valueLeft + font.width(stat.value()) <= right) {
+                    graphics.drawString(font, stat.value(), valueLeft, row, withOpacity(stat.color(), opacity));
+                    row += 12;
+                } else {
+                    row += 11;
+                    for (FormattedCharSequence line : font.split(stat.value(), available - 6)) {
+                        graphics.drawString(font, line, LEFT + 6, row, withOpacity(stat.color(), opacity));
+                        row += 11;
+                    }
+                }
+            }
         } finally {
             graphics.disableScissor();
         }
-        renderScrollIndicator(graphics, panelX, panelWidth, contentTop, contentBottom, opacity);
-        if (!spellMenu.isVisible()) {
-            renderFooter(graphics, panelX, panelWidth, mouseX, mouseY, opacity);
+        panelContentHeight = row + (int) panelScroll - top;
+        clampPanelScroll();
+        if (maxPanelScroll() > 0) {
+            RenderSystem.enableBlend();
+            PonderGuiTextures.ICON_SCROLL.render(graphics, LEFT, bottom + 1);
         }
     }
 
-    private void renderPanelContent(GuiGraphics graphics, int panelX, int panelWidth,
-                                    int contentTop, float opacity) {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (spell == null || player == null) {
-            panelContentHeight = 0;
+    private boolean playing() {
+        return playback == Playback.ONCE || playback == Playback.LOOP;
+    }
+
+    private void renderPlayback(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        playbackButton.render(graphics, mouseX, mouseY, partialTick);
+        int left = playbackButton.getX() + 6;
+        int top = playbackButton.getY() + 5;
+        int tint = playbackButton.isHoveredOrFocused() ? 0xFFFFFFFF : TEXT;
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, 430);
+        if (playing()) {
+            graphics.fill(left, top, left + 3, top + 10, tint);
+            graphics.fill(left + 5, top, left + 8, top + 10, tint);
+        } else {
+            for (int column = 0; column < 8; column++) {
+                int inset = (column + 1) / 2;
+                graphics.fill(left + column, top + inset, left + column + 1, top + 10 - inset, tint);
+            }
+        }
+        graphics.pose().popPose();
+    }
+
+    private void renderHint(GuiGraphics graphics, int mouseX, int mouseY, boolean iconHovered) {
+        Component hint;
+        if (close.isHoveredOrFocused()) {
+            hint = Component.translatable("ponder.ui.close");
+        } else if (simulationAllowed && (playbackButton.isHoveredOrFocused() || overStatus(mouseX, mouseY))) {
+            hint = Component.translatable(playing() ? "gui.iss_ponder.pause" : "gui.iss_ponder.play_loop")
+                    .append(" [P]    ").append(Component.translatable("ponder.ui.replay")).append(" [R]");
+        } else if (iconHovered) {
+            hint = Component.translatable("gui.iss_ponder.spell_browser").append("    ←  →");
+        } else if (!detailsVisible || (mouseX >= LEFT && mouseX <= infoRight() && mouseY <= 55)) {
+            hint = Component.translatable("gui.iss_ponder.details").append(" [")
+                    .append(minecraft.options.keyDrop.getTranslatedKeyMessage()).append("]");
+        } else if (mouseX > infoRight() && mouseY > 0) {
+            hint = Component.translatable("gui.iss_ponder.rotate_hint");
+        } else {
             return;
         }
-        int x = panelX + 17;
-        int maxWidth = panelWidth - 34;
-        int logicalY = 0;
-        int y = contentTop - (int) panelScroll;
-
-        Component description = Component.translatable(spell.getComponentId() + ".guide")
-                .withStyle(ChatFormatting.GRAY);
-        for (FormattedCharSequence line : font.split(description, maxWidth)) {
-            graphics.drawString(font, line, x, y + logicalY, withOpacity(MUTED, opacity), false);
-            logicalY += 11;
-        }
-        logicalY += 10;
-        graphics.fill(x, y + logicalY, x + maxWidth, y + logicalY + 1, withOpacity(GOLD_DARK, opacity));
-        logicalY += 9;
-        graphics.drawString(font, Component.translatable("gui.iss_ponder.details").withStyle(ChatFormatting.BOLD),
-                x, y + logicalY, withOpacity(GOLD, opacity), false);
-        logicalY += 16;
-
-        for (StatEntry stat : buildStats(player)) {
-            int rowTop = y + logicalY;
-            graphics.drawString(font, stat.label(), x, rowTop, withOpacity(MUTED, opacity), false);
-            int labelWidth = font.width(stat.label());
-            int valueWidth = font.width(stat.value());
-            if (labelWidth + valueWidth + 14 <= maxWidth) {
-                graphics.drawString(font, stat.value(), x + maxWidth - valueWidth, rowTop,
-                        withOpacity(stat.color(), opacity), false);
-                logicalY += 14;
-            } else {
-                logicalY += 11;
-                for (FormattedCharSequence line : font.split(stat.value(), maxWidth - 8)) {
-                    graphics.drawString(font, line, x + 8, y + logicalY,
-                            withOpacity(stat.color(), opacity), false);
-                    logicalY += 10;
-                }
-                logicalY += 4;
-            }
-            graphics.fill(x, y + logicalY - 3, x + maxWidth, y + logicalY - 2,
-                    withOpacity(0xFF303737, opacity * 0.65F));
-        }
-        panelContentHeight = logicalY + 5;
-        clampPanelScroll();
+        graphics.drawCenteredString(font, hint, width / 2, height - 16, MUTED);
     }
+
 
     private List<StatEntry> buildStats(LocalPlayer player) {
         List<StatEntry> stats = new ArrayList<>();
-        stats.add(stat("gui.iss_ponder.level", Component.literal(Integer.toString(spellLevel))));
-        stats.add(stat("gui.iss_ponder.rarity", spell.getRarity(spellLevel).getDisplayName()));
-        stats.add(stat("gui.iss_ponder.school", spell.getSchoolType().getDisplayName()));
 
         Component castType = spell.getCastType() == CastType.INSTANT
                 ? Component.translatable("ui.irons_spellbooks.cast_instant")
@@ -314,7 +302,7 @@ public class SpellPreviewScreen extends Screen {
         stats.add(stat("gui.iss_ponder.mana", Component.literal(Integer.toString(spell.getManaCost(spellLevel)))));
         stats.add(stat("gui.iss_ponder.cooldown", Component.literal(
                 Utils.timeFromTicks(MagicManager.getEffectiveSpellCooldown(spell, player,
-                        io.redspace.ironsspellbooks.api.spells.CastSource.SCROLL), 2) + "s")));
+                        io.redspace.ironsspellbooks.api.spells.CastSource.SCROLL), 2))));
         stats.add(stat("gui.iss_ponder.spell_power", Component.literal(format(spell.getSpellPower(spellLevel, player)))));
         stats.add(stat("gui.iss_ponder.power_multiplier", Component.literal(
                 format(spell.getEntityPowerMultiplier(player)) + "x")));
@@ -322,7 +310,7 @@ public class SpellPreviewScreen extends Screen {
 
         try {
             for (MutableComponent uniqueLine : spell.getUniqueInfo(spellLevel, player)) {
-                stats.add(new StatEntry(Component.literal("+"), uniqueLine, ARCANE));
+                stats.add(new StatEntry(Component.literal("+"), uniqueLine, ACCENT));
             }
         } catch (RuntimeException ignored) {
             // Some add-on spells assume a server entity while producing unique tooltip data.
@@ -331,69 +319,13 @@ public class SpellPreviewScreen extends Screen {
     }
 
     private StatEntry stat(String key, Component value) {
-        return new StatEntry(Component.translatable(key), value, PARCHMENT);
-    }
-
-    private void renderScrollIndicator(GuiGraphics graphics, int panelX, int panelWidth,
-                                       int top, int bottom, float opacity) {
-        int viewport = Math.max(1, bottom - top);
-        if (panelContentHeight <= viewport) {
-            return;
-        }
-        int trackX = panelX + panelWidth - 13;
-        int thumbHeight = Math.max(12, viewport * viewport / panelContentHeight);
-        int travel = viewport - thumbHeight;
-        int thumbY = top + (int) Math.round(travel * panelScroll / maxPanelScroll());
-        graphics.fill(trackX, top, trackX + 1, bottom, withOpacity(0xFF394140, opacity));
-        graphics.fill(trackX - 1, thumbY, trackX + 2, thumbY + thumbHeight, withOpacity(ARCANE, opacity));
-    }
-
-    private void renderFooter(GuiGraphics graphics, int panelX, int panelWidth,
-                              int mouseX, int mouseY, float opacity) {
-        int footerY = height - 43 + Math.round((1.0F - opacity) * 15.0F);
-        graphics.fill(panelX + 8, footerY - 5, width - 8, height - 9,
-                withOpacity(0xE8101415, opacity));
-
-        int playbackX = panelX + 15;
-        int closeX = width - 37;
-        int playbackWidth = Math.max(60, closeX - playbackX - 8);
-        boolean playbackHovered = contains(mouseX, mouseY, playbackX, footerY, playbackWidth, 22);
-        boolean closeHovered = contains(mouseX, mouseY, closeX, footerY, 22, 22);
-        float replayPulse = replayPulse();
-
-        int replayFill = simulationAllowed
-                ? blend(0xFF182120, 0xFF263B36, Math.max(playbackHovered ? 1.0F : 0.0F, replayPulse))
-                : 0xFF171919;
-        drawButton(graphics, playbackX, footerY, playbackWidth, 22,
-                replayFill, playbackHovered ? ARCANE : GOLD_DARK, opacity);
-        Component playbackLabel = Component.translatable(playbackEnabled
-                ? "gui.iss_ponder.pause" : "gui.iss_ponder.play");
-        graphics.drawCenteredString(font, playbackLabel,
-                playbackX + playbackWidth / 2, footerY + 7,
-                withOpacity(simulationAllowed ? PARCHMENT : 0xFF6F7472, opacity));
-
-        drawButton(graphics, closeX, footerY, 22, 22,
-                closeHovered ? 0xFF3A2025 : 0xFF1C1719,
-                closeHovered ? CRIMSON : GOLD_DARK, opacity);
-        graphics.drawCenteredString(font, "X", closeX + 11, footerY + 7,
-                withOpacity(PARCHMENT, opacity));
-    }
-
-    private void drawButton(GuiGraphics graphics, int x, int y, int width, int height,
-                            int fill, int border, float opacity) {
-        graphics.fill(x, y, x + width, y + height, withOpacity(border, opacity));
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, withOpacity(fill, opacity));
-        graphics.fill(x + 2, y + 2, x + width - 2, y + 3, withOpacity(0xFFB9C9C1, opacity * 0.18F));
+        return new StatEntry(Component.translatable(key), value, TEXT);
     }
 
     private String format(float value) {
         return Mth.equal(value, Math.round(value))
                 ? Integer.toString(Math.round(value))
                 : String.format(Locale.ROOT, "%.2f", value);
-    }
-
-    private int panelWidth() {
-        return Math.min(318, Math.max(190, Math.round(width * 0.34F)));
     }
 
     private float transitionProgress() {
@@ -404,14 +336,6 @@ public class SpellPreviewScreen extends Screen {
             progress *= 1.0F - smoothStep(closing);
         }
         return progress;
-    }
-
-    private float replayPulse() {
-        if (replayAt < 0) {
-            return 0.0F;
-        }
-        float elapsed = Mth.clamp((Util.getMillis() - replayAt) / (float) REPLAY_FEEDBACK_MS, 0.0F, 1.0F);
-        return (float) Math.sin(elapsed * Math.PI) * (1.0F - elapsed);
     }
 
     private static float smoothStep(float value) {
@@ -435,14 +359,6 @@ public class SpellPreviewScreen extends Screen {
         return (color & 0x00FFFFFF) | (alpha << 24);
     }
 
-    private static int blend(int first, int second, float amount) {
-        amount = Mth.clamp(amount, 0.0F, 1.0F);
-        int r = Mth.lerpInt(amount, (first >> 16) & 0xFF, (second >> 16) & 0xFF);
-        int g = Mth.lerpInt(amount, (first >> 8) & 0xFF, (second >> 8) & 0xFF);
-        int b = Mth.lerpInt(amount, first & 0xFF, second & 0xFF);
-        return 0xFF000000 | (r << 16) | (g << 8) | b;
-    }
-
     @Override
     public boolean isPauseScreen() {
         return false;
@@ -451,8 +367,20 @@ public class SpellPreviewScreen extends Screen {
     @Override
     public void tick() {
         super.tick();
-        PreviewProjection.tick();
+        try {
+            PreviewProjection.tick();
+        } catch (RuntimeException | LinkageError failure) {
+            abortPreview(failure);
+            return;
+        }
         spellMenu.tick();
+        statsAge++;
+        close.tick();
+        playbackButton.tick();
+        if (awaitingReplay && Util.getMillis() - replayRequestedAt > 5_000) {
+            finishClose();
+            return;
+        }
         tickPlaybackLoop();
         if (closingAt >= 0 && Util.getMillis() - closingAt >= CLOSE_DURATION_MS) {
             finishClose();
@@ -487,7 +415,7 @@ public class SpellPreviewScreen extends Screen {
         if (loopRestartTicks < 0) {
             return;
         }
-        if (!playbackEnabled || !simulationAllowed || closingAt >= 0) {
+        if (playback != Playback.LOOP || !simulationAllowed || closingAt >= 0) {
             loopRestartTicks = -1;
             return;
         }
@@ -510,28 +438,17 @@ public class SpellPreviewScreen extends Screen {
         if (spellMenu.isVisible()) {
             return spellMenu.mouseClicked(mouseX, mouseY, button, width, height);
         }
-        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT || closingAt >= 0) {
-            return super.mouseClicked(mouseX, mouseY, button);
-        }
-        if (contains(mouseX, mouseY, 10, 1, 36, 36)) {
+        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT || closingAt >= 0) return false;
+        if (overIcon(mouseX, mouseY)) {
             spellMenu.open(spellId);
             return true;
         }
-        float progress = transitionProgress();
-        int panelWidth = panelWidth();
-        int panelX = width - panelWidth + Math.round((1.0F - progress) * 38.0F);
-        int footerY = height - 43 + Math.round((1.0F - progress) * 15.0F);
-        int playbackX = panelX + 15;
-        int closeX = width - 37;
-        int playbackWidth = Math.max(60, closeX - playbackX - 8);
-        if (contains(mouseX, mouseY, closeX, footerY, 22, 22)) {
-            onClose();
-            return true;
-        }
-        if (simulationAllowed && contains(mouseX, mouseY, playbackX, footerY, playbackWidth, 22)) {
+        if (overStatus(mouseX, mouseY)) {
             togglePlayback();
             return true;
         }
+        if (simulationAllowed && playbackButton.mouseClicked(mouseX, mouseY, button)) return true;
+        if (close.mouseClicked(mouseX, mouseY, button)) return true;
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
@@ -540,7 +457,7 @@ public class SpellPreviewScreen extends Screen {
         if (spellMenu.isVisible()) {
             return true;
         }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && closingAt < 0 && mouseX < width - panelWidth()) {
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && closingAt < 0 && (!detailsVisible || mouseX > infoRight())) {
             ClientPreviewController.moveCamera((float) dragX * 0.35F, (float) dragY * 0.25F);
             return true;
         }
@@ -552,7 +469,7 @@ public class SpellPreviewScreen extends Screen {
         if (spellMenu.isVisible()) {
             return spellMenu.mouseScrolled(scrollY);
         }
-        if (mouseX >= width - panelWidth()) {
+        if (detailsVisible && mouseX <= infoRight()) {
             panelScroll -= scrollY * 18.0;
             clampPanelScroll();
             return true;
@@ -566,7 +483,30 @@ public class SpellPreviewScreen extends Screen {
         if (spellMenu.isVisible()) {
             return spellMenu.keyPressed(keyCode, modifiers);
         }
+        if (closingAt >= 0) return true;
+        if (minecraft.options.keyDrop.matches(keyCode, scanCode)) {
+            detailsVisible = !detailsVisible;
+            close.setX(detailsVisible ? width / 2 - 10 : 31);
+            playbackButton.setX(close.getX() + 26);
+            stats = null;
+            return true;
+        }
+        if (close.keyPressed(keyCode, scanCode, modifiers)) {
+            return true;
+        }
         switch (keyCode) {
+            case GLFW.GLFW_KEY_LEFT, GLFW.GLFW_KEY_RIGHT -> {
+                selectNeighbor(keyCode == GLFW.GLFW_KEY_LEFT ? -1 : 1);
+                return true;
+            }
+            case GLFW.GLFW_KEY_R, GLFW.GLFW_KEY_DOWN -> {
+                if (simulationAllowed) requestReplay();
+                return true;
+            }
+            case GLFW.GLFW_KEY_P -> {
+                if (simulationAllowed) togglePlayback();
+                return true;
+            }
             case GLFW.GLFW_KEY_ESCAPE -> {
                 onClose();
                 return true;
@@ -595,63 +535,134 @@ public class SpellPreviewScreen extends Screen {
         simulationAllowed = newSimulationAllowed;
         spell = SpellRegistry.getSpell(newSpellId);
         panelScroll = 0;
-        replayAt = -1;
-        loopRestartTicks = -1;
+        titleLines = null;
+        stats = null;
+        stopPlayback();
+        playback = simulationAllowed ? Playback.ONCE : Playback.STOPPED;
         previewComplete = false;
         spellMenu.closeImmediately();
     }
 
-    public void onPreviewComplete() {
-        previewComplete = true;
-        if (playbackEnabled && simulationAllowed && closingAt < 0) {
-            loopRestartTicks = LOOP_RESTART_DELAY_TICKS;
+    void stopPlayback() {
+        playback = Playback.STOPPED;
+        awaitingReplay = false;
+        loopRestartTicks = -1;
+        inFlight.clear();
+        stats = null;
+    }
+
+    void receive(Runnable update) {
+        if (ending || closingAt >= 0 || awaitingReplay || previewComplete) return;
+        if (playback != Playback.PAUSED) {
+            update.run();
+        } else if (inFlight.size() < 256) {
+            inFlight.addLast(update);
+        } else {
+            finishClose();
         }
     }
 
-    public void onReplayStarted() {
-        loopRestartTicks = -1;
-        previewComplete = false;
+    public void onPreviewComplete() {
+        previewComplete = true;
+        stats = null;
+        if (playback == Playback.LOOP && simulationAllowed && closingAt < 0) {
+            loopRestartTicks = LOOP_RESTART_DELAY_TICKS;
+        } else {
+            stopPlayback();
+        }
+    }
+
+    void onReplayStarted(double originX, double originY, double originZ) {
+        if (!awaitingReplay || ending || closingAt >= 0) return;
+        awaitingReplay = false;
+        if (playback == Playback.PAUSED) ModNetwork.sendToServer(new ModNetwork.PausePreview(true));
+        receive(() -> {
+            try {
+                PreviewProjection.resetForReplay(originX, originY, originZ);
+                stats = null;
+            } catch (RuntimeException | LinkageError failure) {
+                abortPreview(failure);
+            }
+        });
     }
 
     private void togglePlayback() {
-        playbackEnabled = !playbackEnabled;
-        if (!playbackEnabled) {
+        if (!simulationAllowed || closingAt >= 0 || ending || ClientPreviewController.isPending()) return;
+        if (playing()) {
             loopRestartTicks = -1;
-        } else if (previewComplete) {
+            if (previewComplete) {
+                stopPlayback();
+                return;
+            }
+            playback = Playback.PAUSED;
+            PreviewProjection.setPaused(true);
+            if (!awaitingReplay) ModNetwork.sendToServer(new ModNetwork.PausePreview(true));
+        } else if (playback == Playback.PAUSED) {
+            playback = Playback.LOOP;
+            if (awaitingReplay) return;
+            ModNetwork.sendToServer(new ModNetwork.PausePreview(false));
+            PreviewProjection.setPaused(false);
+            while (!inFlight.isEmpty()) inFlight.removeFirst().run();
+        } else {
+            playback = Playback.LOOP;
             requestReplay();
         }
     }
 
     private void requestReplay() {
-        onReplayStarted();
-        replayAt = Util.getMillis();
+        if (awaitingReplay || ending || closingAt >= 0 || ClientPreviewController.isPending()) return;
+        if (playback != Playback.LOOP) playback = Playback.ONCE;
+        inFlight.clear();
+        awaitingReplay = true;
+        replayRequestedAt = Util.getMillis();
+        previewComplete = false;
+        loopRestartTicks = -1;
+        PreviewProjection.setPaused(true);
         ModNetwork.sendToServer(new ModNetwork.ReplayPreview());
     }
 
     private void requestSpellSwitch(ResourceLocation newSpellId) {
-        ModNetwork.sendToServer(new ModNetwork.SwitchPreview(newSpellId, spellLevel));
+        if (ending || closingAt >= 0 || ClientPreviewController.isPending()) return;
+        stopPlayback();
+        PreviewProjection.setPaused(true);
+        ClientPreviewController.switchSpell(newSpellId, spellLevel);
     }
 
     @Override
     public void onClose() {
         if (closingAt < 0) {
             closingAt = Util.getMillis();
+            stopPlayback();
+            ClientPreviewController.cancelPending();
         }
+    }
+
+    private void abortPreview(Throwable failure) {
+        var cause = com.p1nero.iss_ponder.api.AdapterFailures.cause(failure);
+        com.p1nero.iss_ponder.ISSPonderMod.LOGGER.warn("Stopped client preview {} ({}): {}", spellId,
+                com.p1nero.iss_ponder.api.AdapterFailures.version(spellId.getNamespace()), cause.toString());
+        finishClose();
+    }
+
+    void serverEnded() {
+        ending = true;
+        minecraft.setScreen(null);
     }
 
     private void finishClose() {
         if (!ending) {
             ending = true;
-            ModNetwork.sendToServer(new ModNetwork.EndPreview());
+            if (minecraft.getConnection() != null) ModNetwork.sendToServer(new ModNetwork.EndPreview());
         }
         super.onClose();
     }
 
     @Override
     public void removed() {
+        stopPlayback();
         if (!ending) {
             ending = true;
-            ModNetwork.sendToServer(new ModNetwork.EndPreview());
+            if (minecraft.getConnection() != null) ModNetwork.sendToServer(new ModNetwork.EndPreview());
         }
         ClientPreviewController.restoreCamera();
         super.removed();

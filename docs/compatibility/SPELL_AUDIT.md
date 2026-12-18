@@ -1,5 +1,8 @@
 # Spell-by-spell static audit
 
+> [December 2026 update](DECEMBER_2026.md): current versions, exceptions and test results.
+> October versions and full-run counts below describe the previous baseline.
+
 Release 1.1.0 research snapshot: 2026-10-23. This is a source/bytecode inventory, **not a gameplay certification**.
 
 Each row identifies the implementation in the exact release JAR listed in `releases.json`. Review `onCast`,
@@ -187,7 +190,7 @@ CurseForge file: 7687059; 77 inventory rows.
 | `cataclysm_spellbooks:rewire` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.RewireSpell` | adapter: friendlySummon("cataclysm_spellbooks:summoned_watcher"); recast, cast predicate |
 | `cataclysm_spellbooks:sandstorm` | `net.acetheeldritchking.cataclysm_spellbooks.spells.nature.SandstormSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `cataclysm_spellbooks:scorched_earth` | `net.acetheeldritchking.cataclysm_spellbooks.spells.fire.ScorchedEarthSpell` | generic candidate; visual test pending; recast |
-| `cataclysm_spellbooks:shutdown` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.ShutdownSpell` | generic candidate; visual test pending; cast predicate |
+| `cataclysm_spellbooks:shutdown` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.ShutdownSpell` | adapter: let the affected mob attack a nearby villager and observe redirected damage; cast predicate |
 | `cataclysm_spellbooks:software_update` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.SoftwareUpdateSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `cataclysm_spellbooks:summon_koboleton` | `net.acetheeldritchking.cataclysm_spellbooks.spells.holy.ConjureKoboletonSpell` | generic summon; do not auto-dismiss with a recast; summon lifecycle |
 | `cataclysm_spellbooks:surveillance_drone` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.SurveillanceDroneSpell` | generic candidate; visual test pending; cast predicate |
@@ -272,7 +275,7 @@ CurseForge file: 8847070; 69 inventory rows.
 | `cataclysm_spellbooks:rewire` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.RewireSpell` | adapter: friendlySummon("cataclysm_spellbooks:summoned_watcher"); recast, cast predicate |
 | `cataclysm_spellbooks:sandstorm` | `net.acetheeldritchking.cataclysm_spellbooks.spells.nature.SandstormSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `cataclysm_spellbooks:scorched_earth` | language only | language entry only: stale/removed/unresolved; not counted as compatible; no extra source-search flags |
-| `cataclysm_spellbooks:shutdown` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.ShutdownSpell` | generic candidate; visual test pending; cast predicate |
+| `cataclysm_spellbooks:shutdown` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.ShutdownSpell` | generic status only: upstream checks the victim for incoming damage and throws on item use with Iron 3.16.4; cast predicate |
 | `cataclysm_spellbooks:software_update` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.SoftwareUpdateSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `cataclysm_spellbooks:summon_koboleton` | `net.acetheeldritchking.cataclysm_spellbooks.spells.holy.ConjureKoboletonSpell` | generic summon; do not auto-dismiss with a recast; summon lifecycle |
 | `cataclysm_spellbooks:surveillance_drone` | `net.acetheeldritchking.cataclysm_spellbooks.spells.technomancy.SurveillanceDroneSpell` | generic summon; do not auto-dismiss with a recast; summon lifecycle |
@@ -322,7 +325,7 @@ CurseForge file: 7424522; 85 inventory rows.
 | `traveloptics:eek` | `com.gametechbc.traveloptics.spells.blood.EekSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `traveloptics:em_pulse` | `com.gametechbc.traveloptics.spells.lightning.EmPulse` | generic candidate; visual test pending; no extra source-search flags |
 | `traveloptics:eternal_sentinel` | `com.gametechbc.traveloptics.spells.ender.EternalSentinelSpell` | manual validation: player/inventory/world conditions; no adapter; recast, summon lifecycle, cast predicate, player/world-sensitive |
-| `traveloptics:extinction` | `com.gametechbc.traveloptics.spells.fire.ExtinctionSpell` | adapter: registry-resolved exclusive weapon before original checkPreCastConditions; cast predicate |
+| `traveloptics:extinction` | `com.gametechbc.traveloptics.spells.fire.ExtinctionSpell` | adapter: equip the gauntlet and elevate the target for impact above the floor; cast predicate |
 | `traveloptics:flames_reborn` | `com.gametechbc.traveloptics.spells.fire.FlamesRebornSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `traveloptics:flood_slash` | `com.gametechbc.traveloptics.spells.aqua.FloodSlashSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `traveloptics:floodgate` | `com.gametechbc.traveloptics.spells.aqua.FloodgateSpell` | generic candidate; visual test pending; no extra source-search flags |
@@ -359,7 +362,7 @@ CurseForge file: 7424522; 85 inventory rows.
 | `traveloptics:sticky_steed_summon` | `com.gametechbc.traveloptics.spells.ice.StickySteedSummonSpell` | manual validation: player/inventory/world conditions; no adapter; recast, summon lifecycle, cast predicate, player/world-sensitive |
 | `traveloptics:summon_desert_dwellers` | `com.gametechbc.traveloptics.spells.holy.SummonDesertDwellers` | manual validation: player/inventory/world conditions; no adapter; recast, summon lifecycle, cast predicate, equipment/inventory, player/world-sensitive |
 | `traveloptics:sunbeam` | language only | language entry only: stale/removed/unresolved; not counted as compatible; no extra source-search flags |
-| `traveloptics:supernova` | `com.gametechbc.traveloptics.spells.ender.SupernovaSpell` | adapter: registry-resolved exclusive weapon before original checkPreCastConditions; cast predicate |
+| `traveloptics:supernova` | `com.gametechbc.traveloptics.spells.ender.SupernovaSpell` | adapter: equip the wand and follow the dying star through black hole creation; cast predicate |
 | `traveloptics:swirl` | `com.gametechbc.traveloptics.spells.nature.SwirlSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `traveloptics:sword_of_the_ancients` | `com.gametechbc.traveloptics.spells.holy.SwordOfTheAncientsSpell` | manual validation: player/inventory/world conditions; no adapter; recast, summon lifecycle, cast predicate, player/world-sensitive |
 | `traveloptics:tectonic_rift` | `com.gametechbc.traveloptics.spells.fire.TectonicRiftSpell` | adapter: registry-resolved exclusive weapon before original checkPreCastConditions; cast predicate |
@@ -644,7 +647,7 @@ CurseForge file: 7003776; 11 inventory rows.
 | `ias_spellbooks:handemic` | `com.gametechbc.iasspellbooks.spells.evocation.HandemicSpell` | restricted when removed Iron OwnerGetter API is absent; upstream gameplay incompatible, not an effect-test pass; no extra source-search flags |
 | `ias_spellbooks:hellish_horde` | `com.gametechbc.iasspellbooks.spells.evocation.HellishHordeSpell` | generic candidate; visual test pending; cast predicate |
 | `ias_spellbooks:pumpkin_spice` | `com.gametechbc.iasspellbooks.spells.nature.PumpkinSpiceSpell` | generic candidate; visual test pending; cast predicate |
-| `ias_spellbooks:restorative_rain` | `com.gametechbc.iasspellbooks.spells.evocation.RestorativeRainSpell` | manual validation: player/inventory/world conditions; no adapter; equipment/inventory |
+| `ias_spellbooks:restorative_rain` | `com.gametechbc.iasspellbooks.spells.evocation.RestorativeRainSpell` | adapter: Illage 1.5.0 only; injured caster without natural regeneration, wait for healing potions; equipment/inventory |
 | `ias_spellbooks:silken_breath` | `com.gametechbc.iasspellbooks.spells.evocation.SilkenBreathSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `ias_spellbooks:snack_attack` | `com.gametechbc.iasspellbooks.spells.ice.SnackAttackSpell` | manual validation: player/inventory/world conditions; no adapter; equipment/inventory |
 | `ias_spellbooks:spirits_chosen` | `com.gametechbc.iasspellbooks.spells.blood.SpiritsChosenSpell` | restricted when removed Iron OwnerGetter API is absent; upstream gameplay incompatible, not an effect-test pass; no extra source-search flags |
@@ -676,9 +679,9 @@ CurseForge file: 7041615; 15 inventory rows.
 | `gtbcs_geomancy_plus:eroding_boulder` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.ErodingBoulderSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `gtbcs_geomancy_plus:fissure` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.FissureSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `gtbcs_geomancy_plus:geo_conductor` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.GeoConductorSpell` | adapter: recasts(8, 12); recast |
-| `gtbcs_geomancy_plus:petrivise` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.PetriviseSpell` | generic candidate; visual test pending; no extra source-search flags |
+| `gtbcs_geomancy_plus:petrivise` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.PetriviseSpell` | adapter: wait for the pillar walls to close and break; no extra source-search flags |
 | `gtbcs_geomancy_plus:pillar_of_the_resounding_earth` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.PillarOfTheResoundingEarthSpell` | generic candidate; visual test pending; no extra source-search flags |
-| `gtbcs_geomancy_plus:seismic_surf` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.SeismicSurfSpell` | generic candidate; visual test pending; no extra source-search flags |
+| `gtbcs_geomancy_plus:seismic_surf` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.SeismicSurfSpell` | adapter: interact with the summoned boulder; mount the projected rider and show ascent; no extra source-search flags |
 | `gtbcs_geomancy_plus:solar_beam` | `com.gametechbc.gtbcs_geomancy_plus.spells.holy.SolarBeamSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `gtbcs_geomancy_plus:solar_storm` | `com.gametechbc.gtbcs_geomancy_plus.spells.holy.SolarStormSpell` | generic candidate; visual test pending; no extra source-search flags |
 | `gtbcs_geomancy_plus:tremor_spike` | `com.gametechbc.gtbcs_geomancy_plus.spells.geo.TremorSpikeSpell` | adapter: recasts(6, 12); recast |

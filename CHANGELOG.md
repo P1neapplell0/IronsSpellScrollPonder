@@ -4,6 +4,66 @@ All notable changes to Iron's Spell Scroll Ponder are documented in this file.
 
 ## 1.1.0 - 2026-10-24
 
+### Preview controls and scene (updated 2026-12-18)
+
+- Open a scroll or select another spell to play it once. The last frame stays
+  visible. Use the Ponder-style button, cast status or **P** to pause or play
+  on a loop. **R** / Down restarts without turning looping on. Switching or
+  closing clears the loop. Only the demonstration pauses; the world keeps running.
+- Read spell details, cast progress and measured damage on the left. Rotate,
+  zoom or pan the borderless scene on the right. Select the spell icon to search
+  by spell or school. The snow and white concrete base uses Ponder lighting.
+- Fixed the false 3,072 damage before impact. Each target starts at its actual
+  health. Damage sums health losses across hits and targets, resetting on replay
+  or switch. Ordinary casts use one zombie; chained and special casts keep their
+  required targets. Wait for the first target to enter the world before casting.
+- Create scenes on demand. Completion releases the server simulation, retaining
+  the projected frame and a replay reference. Close, disconnect and world change
+  release preview resources. After 1,200 paused server ticks, Play restarts
+  instead of resuming. Update both sides together (network protocol 9).
+
+### Optional compatibility and tested builds
+
+Set `enabled = true` under `[experimental]` in `config/iss_ponder-common.toml`
+and restart. The master switch defaults to `false`; individual switches under
+`[experimental.addons]` default to `true`. Leave the required mod IDs enabled.
+Disabled providers stay unloaded. Unknown builds and incompatible rules are
+skipped independently. Generic previews need no opt-in.
+
+Sampled primary effects with Iron's 3.16.4 and Ponder 1.0.92, using the
+versions below. Counts are **confirmed / sampled** with compatibility enabled,
+not whole-mod support.
+See the [per-spell comparisons](docs/compatibility/VISUAL_SAMPLES_ZH.csv) and
+[dependency versions](docs/compatibility/DECEMBER_2026.md).
+
+| Add-on | Forge 1.20.1 | NeoForge 1.21.1 |
+| --- | --- | --- |
+| T.O Magic 'n Extras | 7.2.0 (15/15) | Deprecated upstream |
+| Illage and Spell-age | 1.5.0 (4/4) | — |
+| Cataclysm: Spellbooks | 1.2.9 (6/6) | 1.1.15 (5/6) |
+| Legendary Spellbooks | 0.4.1 (5/5) | 0.4.0 (5/5) |
+| GTBC's Geomancy Plus | 2.0.0 (3/3) | 1.1.0 (7/8) |
+| Alshanex's Familiars | 4.1.2 (2/2) | 5.1 (2/2) |
+| Alex's Caves: Spellbooks | 1.2.0 (1/1) | 1.2.1 (1/1) |
+| Darker Magic / Deeper and Darker: Spellbooks | 1.4.0 (1/1) | 1.3.3 (1/1) |
+| Wind's Spellbooks | 1.0.3 (1/1) | 1.0.5 (1/1) |
+| Hazen 'N Stuff | — | 1.4.0.14 (2/2) |
+| GTBC's Spellbooks | — | 3.0.0 (3/3) |
+
+- **Forge:** 13/38 default, 38/38 enabled. Cataclysm 3.31 needs the additional
+  `[experimental]` setting `cataclysmLegacyPatch = true` (default `false`),
+  the master switch and `cataclysm_spellbooks` enabled before startup. BielGG's
+  Spells takes precedence over this patch; its own initialization blocked testing.
+  T.O needs a separate dependency set with Spell Lib 3.2.0. New examples include
+  Shutdown's retaliation, Restorative Rain's healing and Supernova's delayed burst.
+- **NeoForge:** 18/29 default, 27/29 enabled. Geomancy requires Spell Lib 2.2.0
+  in the tested set. Seismic Surf shows projected riding and ascent, not full
+  travel or landing. Cataclysm Shutdown shows its status but upstream attack and
+  item-use handling prevented confirmation of interception. The Forge legacy
+  patch has no effect here.
+- Both builds keep safety limits on persistent portals. The results above are
+  integrated-client samples; dedicated-server and multi-user coverage is pending.
+
 ### Added
 
 - Added opt-in development add-on profiles with pinned downloads and supporting
@@ -63,9 +123,9 @@ All notable changes to Iron's Spell Scroll Ponder are documented in this file.
 ### Changed
 
 - Bumped both loader artifacts to 1.1.0 and the development Iron's Spellbooks
-  baseline to 3.16.3. Optional add-ons are not bundled or mandatory dependencies.
-- Updated the NeoForge development baseline to 21.1.248 and Forge GeckoLib to
-  4.8.4 so the reviewed Familiars/FamiliarsLib releases can load. Dependency
+  baseline to 3.16.4. Optional add-ons are not bundled or mandatory dependencies.
+- Updated the NeoForge development baseline to 21.1.268 and Forge GeckoLib to
+  4.8.6 so the reviewed Familiars/FamiliarsLib releases can load. Dependency
   metadata remains permissive; these are development/test baselines.
 - Pinned complete development fixture dependencies, including undeclared
   Legendary Monsters/Mowzie's Mobs references, AzureLib 3.1.24 on Forge, and a
@@ -81,7 +141,7 @@ All notable changes to Iron's Spell Scroll Ponder are documented in this file.
 - Fixed a real-client Legendary `annihilation_beam` crash caused by entity-list
   mutation inside Ponder's tick iterator. Use snapshot traversal only in this
   mod's projected level, keeping upstream ticking and live removal behavior.
-- Added a default-off Illage safety provider: `handemic`, `spirits_chosen` and
+- Added a default-off Illage 1.1.0 safety provider: `handemic`, `spirits_chosen` and
   `venomous_reborn` are restricted when Iron's removed `OwnerGetter` API is
   absent. This prevents the observed preview server crash; it does not repair
   normal upstream gameplay or count as a successful summon-effect test.
@@ -97,7 +157,7 @@ All notable changes to Iron's Spell Scroll Ponder are documented in this file.
 - Restored simulated caster health/invulnerability in `finally` after reactive
   hit demonstrations, including when an effect handler throws.
 
-### Verification status
+### Earlier registry smoke tests (separate from visual samples)
 
 Forge's real-client registry suites recorded 149 rendered-complete cases plus
 three explicit Illage restrictions in the 152-spell main profile, and 68/68

@@ -23,6 +23,10 @@ public interface SpellPreviewAdapter {
         COMPLETE
     }
 
+    default boolean needsSecondaryTargets() {
+        return false;
+    }
+
     default boolean allowsSimulation() {
         return true;
     }

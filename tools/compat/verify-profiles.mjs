@@ -14,8 +14,10 @@ for (const match of dispatch.matchAll(/Map\.entry\("([^"]+)", "([^"]+)"\)/g)) {
     const versions = [...text.match(/super\("([^"]+)", "([^"]+)"\)/)].slice(1);
     for (const [index, minecraft] of ['1.20.1', '1.21.1'].entries()) {
         if (versions[index] === 'unavailable') continue;
-        assert(releases.some(row => row.modId === modId && row.minecraft === minecraft
-            && row.runtimeVersion === versions[index]), `${provider}: unaudited runtime version ${versions[index]}`);
+        for (const version of versions[index].split(',')) {
+            assert(releases.some(row => row.modId === modId && row.minecraft === minecraft
+                && row.runtimeVersion === version), `${provider}: unaudited runtime version ${version}`);
+        }
     }
     for (const rule of text.matchAll(/rule\("([^"]+)", "([^"]+)"/g)) {
         assert(spells.some(row => row.id === `${modId}:${rule[1]}` && row.implementation === rule[2]),

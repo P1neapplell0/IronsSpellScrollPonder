@@ -1,17 +1,19 @@
 package com.p1nero.iss_ponder.compat;
 
 import com.p1nero.iss_ponder.ISSPonderMod;
+import com.p1nero.iss_ponder.api.AdapterFailures;
 import com.p1nero.iss_ponder.api.SpellPreviewAdapter;
 import com.p1nero.iss_ponder.config.CompatConfig;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class ExperimentalCompat {
     private static final Map<String, String> PROVIDERS = Map.ofEntries(
@@ -24,39 +26,64 @@ public final class ExperimentalCompat {
             Map.entry("gametechbcs_spellbooks", "gtbc.GtbcCompat"),
             Map.entry("gtbcs_geomancy_plus", "geomancy.GeomancyCompat"),
             Map.entry("alexs_caves_spellbooks", "alexscaves.AlexsCavesCompat"));
-    private static final Map<String, CompatModule> LOADED = new HashMap<>();
-    private static final Set<String> SKIPPED = new HashSet<>();
+    private static final Map<String, Optional<CompatModule>> MODULES = new ConcurrentHashMap<>();
+    private static final Set<ResourceLocation> SKIPPED = ConcurrentHashMap.newKeySet();
 
     private ExperimentalCompat() {
     }
 
     @Nullable
     public static SpellPreviewAdapter find(ResourceLocation spellId) {
+        return find(spellId, null);
+    }
+
+    @Nullable
+    public static SpellPreviewAdapter find(ResourceLocation spellId, @Nullable AbstractSpell spell) {
         String modId = spellId.getNamespace();
-        if (!CompatConfig.enabled(modId) || !PROVIDERS.containsKey(modId)
-                || !ModList.get().isLoaded(modId) || SKIPPED.contains(modId)) {
+        if (!PROVIDERS.containsKey(modId) || SKIPPED.contains(spellId)) {
             return null;
         }
         try {
-            CompatModule module = LOADED.get(modId);
-            if (module == null) {
-                module = (CompatModule) Class.forName("com.p1nero.iss_ponder.compat." + PROVIDERS.get(modId))
-                        .getDeclaredConstructor().newInstance();
-                String version = ModList.get().getModContainerById(modId).orElseThrow()
-                        .getModInfo().getVersion().toString();
-                if (!module.supports(version)) {
-                    SKIPPED.add(modId);
-                    ISSPonderMod.LOGGER.warn("Skipping experimental {} adapters: unaudited version {}", modId, version);
-                    return null;
-                }
-                LOADED.put(modId, module);
-                ISSPonderMod.LOGGER.info("Loaded experimental preview rules for {} {}", modId, version);
+            if (!CompatConfig.enabled(modId) || !ModList.get().isLoaded(modId)) {
+                return null;
             }
-            return module.find(spellId, SpellRegistry.getSpell(spellId));
-        } catch (ReflectiveOperationException | RuntimeException | LinkageError exception) {
-            SKIPPED.add(modId);
-            ISSPonderMod.LOGGER.warn("Disabled experimental {} adapters after a compatibility failure", modId, exception);
+            CompatModule module = MODULES.computeIfAbsent(modId, ExperimentalCompat::load).orElse(null);
+            if (module == null || !module.hasRule(spellId.getPath())) {
+                return null;
+            }
+            return module.find(spellId, spell != null ? spell : SpellRegistry.getSpell(spellId));
+        } catch (Exception | LinkageError failure) {
+            Throwable cause = AdapterFailures.cause(failure);
+            if (SKIPPED.add(spellId)) {
+                ISSPonderMod.LOGGER.warn("Stopped preview adapter for {} ({} {}): {}", spellId, modId,
+                        AdapterFailures.version(modId), cause.toString());
+            }
             return null;
+        }
+    }
+
+    private static Optional<CompatModule> load(String modId) {
+        String version = AdapterFailures.version(modId);
+        if (modId.equals("ias_spellbooks") && version.equals("1.5.0-1.20.1")) {
+            return Optional.empty();
+        }
+        return discover(modId, version, "com.p1nero.iss_ponder.compat." + PROVIDERS.get(modId));
+    }
+
+    private static Optional<CompatModule> discover(String modId, String version, String provider) {
+        try {
+            CompatModule module = Class.forName(provider)
+                    .asSubclass(CompatModule.class).getDeclaredConstructor().newInstance();
+            if (!module.supports(version)) {
+                ISSPonderMod.LOGGER.warn("Skipping experimental {} adapters: unaudited version {}", modId, version);
+                return Optional.empty();
+            }
+            ISSPonderMod.LOGGER.info("Loaded experimental preview rules for {} {}", modId, version);
+            return Optional.of(module);
+        } catch (Exception | LinkageError failure) {
+            ISSPonderMod.LOGGER.warn("Stopped preview adapter discovery for {} {}: {}", modId, version,
+                    AdapterFailures.cause(failure).toString());
+            return Optional.empty();
         }
     }
 }

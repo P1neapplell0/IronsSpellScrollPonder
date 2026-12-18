@@ -1,5 +1,8 @@
 # Real-client test matrix — 1.1.0
 
+> [December 2026 update](DECEMBER_2026.md): current versions, exceptions and test results.
+> October versions and full-run counts below describe the previous baseline.
+
 Local test date: **2026-10-24**. Forge and NeoForge clients were run serially,
 never simultaneously. Both use Iron's Spellbooks **3.16.3**; NeoForge uses
 **21.1.248**, Forge **47.4.4**. Counts below are enabled runtime registry spells,
